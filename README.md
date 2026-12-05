@@ -10,7 +10,7 @@ Everything you love about the Code tab in Claude.app, rebuilt from the ground up
 a tenth of the size, instant to open, and running the official Claude Code under your own account.
 
 ![macOS 15+](https://img.shields.io/badge/macOS-15%2B-black?logo=apple)
-![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
+![Swift 6.2](https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white)
 ![Rust](https://img.shields.io/badge/daemon-Rust-B7410E?logo=rust&logoColor=white)
 ![Claude Code](https://img.shields.io/badge/runs-Claude%20Code-D97757)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
@@ -180,7 +180,7 @@ git clone https://github.com/nik1t7n/clust.git && cd clust
 ./app/install-app.sh      # installs it as /Applications/Clust.app
 ```
 
-You need Xcode 16, a Rust toolchain, Node.js and Claude Code signed in (`claude` in a terminal
+You need Xcode 26 (Swift 6.2), a Rust toolchain, Node.js and Claude Code signed in (`claude` in a terminal
 once). The design data Clust needs is in the repository, so it builds anywhere. Anthropic's own
 text and artwork are not: with Claude.app installed, the first build takes its fonts and host tools
 from your copy in under a minute, and they stay on your machine.

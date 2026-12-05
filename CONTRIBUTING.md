@@ -6,7 +6,7 @@ everything you need to build it, test it and send a change.
 
 ## Set up
 
-You need macOS 15 or later, Xcode 16 (Swift 6), a stable Rust toolchain, Python 3, Node.js and the
+You need macOS 15 or later, Xcode 26 (Swift 6.2), a stable Rust toolchain, Python 3, Node.js and the
 `claude` CLI signed in to your account. The generated design data is in the repository. Install
 Claude.app too: the first build then takes its fonts and host tools from your copy
 (`tools/re/ensure-generated.sh`), and `tools/re/update.sh` refreshes everything after Claude.app
