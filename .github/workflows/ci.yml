@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      # Anthropic's own text and the maintainer's private notes stay out of git (NOTICE.md)
+      - name: No Claude.app text or private notes committed
+        run: |
+          if git ls-files daemon/assets design/snapshot docs/history docs/reports tools/search/gold.jsonl | grep .; then
+            echo "these paths must stay local, see docs/CLAUDE_APP_DATA.md"; exit 1
+          fi
+      - name: View and token lints
+        run: |
+          python3 tools/re/zoomlint.py
+          python3 tools/re/prefslint.py
+          python3 tools/re/colorlint.py
+          python3 tools/re/uilint.py
+
+  daemon:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: daemon
+      - name: Test clauded
+        working-directory: daemon
+        run: cargo test --release
+
+  app:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 16
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app || true
+      - name: Build the app
+        working-directory: app
+        run: swift build -c debug -Xswiftc -O --build-path .build-fast

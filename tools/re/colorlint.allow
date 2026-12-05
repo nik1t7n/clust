@@ -1,0 +1,5 @@
+# Raw colour literals that exist today (tools/re/colorlint.py): file, how many lines, why.
+# This is a ratchet: counts may only go down. Fix a file, then run `colorlint.py --update`
+# (it keeps the reasons). Every entry is a defect or a decision to review, not a licence: the
+# rule is that colours come from Claude.app's tokens (ClaudeTheme.* / DT.C.*).
+

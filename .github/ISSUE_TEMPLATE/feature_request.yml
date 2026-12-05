@@ -1,0 +1,20 @@
+name: Feature request
+description: An idea for Clust, or something Claude.app has that Clust lacks
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to do
+      description: The problem or the workflow, in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How it could work
+  - type: dropdown
+    id: parity
+    attributes:
+      label: Does Claude.app do this?
+      options: ["Yes, Clust should match it", "No, this would be new", "Not sure"]

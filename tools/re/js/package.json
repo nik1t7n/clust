@@ -1,0 +1,1 @@
+{"name":"clust-re-snapshot","private":true,"version":"1.0.0","description":"JS side of tools/re/snapshot.py (parser only)","dependencies":{"acorn":"8.14.0"}}

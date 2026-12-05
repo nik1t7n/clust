@@ -1,0 +1,4 @@
+{
+ "doc": "Hand-kept. Anchors that Swift comments do not cite but that Clust implements. Each entry: swift = path of the Swift file, line = optional, anchor = kind:value with kind one of i18n (the message id), class, text, svg, attr, id, ipc, cssvar, or unit:<fingerprint>. tools/re/snapshot.py ported merges these into ported.json. Prefer citing a stable anchor in the Swift comment over adding an entry here.",
+ "entries": []
+}

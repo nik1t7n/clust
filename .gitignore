@@ -1,0 +1,30 @@
+.DS_Store
+daemon/target/
+app/.build/
+app/.build-fast/
+dist/
+reference/
+audit/
+tools/re/.venv/
+tools/ax/ax_stress_test
+tools/ax/hover_probe
+tools/ax/ui_driver
+tools/ax/multi_size_stress
+tools/ax/axq
+.test/
+tools/bench/imgdiff
+.build-fast/
+tools/re/js/node_modules/
+__pycache__/
+.claude/
+*.profraw
+
+# Anthropic's own text, generated on each machine from the installed Claude.app and never committed
+# (NOTICE.md): host instructions and host tool descriptions, and the full snapshot of the app's
+# strings and styles that the drift check compares against.
+daemon/assets/
+design/snapshot/
+
+# Private working material of the maintainer
+docs/history/
+docs/reports/

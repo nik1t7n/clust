@@ -1,0 +1,34 @@
+{
+ "dark": {
+  "scheme": "dark",
+  "classes": [
+   "cds-root"
+  ],
+  "attrs": {
+   "data-color-version": "v2",
+   "data-theme": "claude",
+   "data-mode": "dark",
+   "data-app-host": "",
+   "data-dframe": "",
+   "data-mac-lights": "right",
+   "data-font": "system",
+   "data-system-font": ""
+  }
+ },
+ "light": {
+  "scheme": "light",
+  "classes": [
+   "cds-root"
+  ],
+  "attrs": {
+   "data-color-version": "v2",
+   "data-theme": "claude",
+   "data-mode": "light",
+   "data-app-host": "",
+   "data-dframe": "",
+   "data-mac-lights": "right",
+   "data-font": "system",
+   "data-system-font": ""
+  }
+ }
+}

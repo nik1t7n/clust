@@ -1,0 +1,10343 @@
+{
+ "anchors": {
+  "-Ypg_Wi2": [
+   [
+    "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+    160
+   ]
+  ],
+  "-gAgjUdB": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    1087
+   ],
+   [
+    "app/Sources/ClaudeNative/ModalsView.swift",
+    339
+   ],
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    234
+   ]
+  ],
+  "-oXNiOUa": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    524
+   ]
+  ],
+  "-pxajmiL": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    414
+   ],
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    327
+   ],
+   [
+    "app/Sources/ClaudeNative/RunInBackgroundButton.swift",
+    4
+   ]
+  ],
+  "04rnvAib": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+    116
+   ]
+  ],
+  "0F_ldE__": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    81
+   ],
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    93
+   ]
+  ],
+  "0FkxMS5n": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    228
+   ]
+  ],
+  "0FpQHGYp": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    642
+   ]
+  ],
+  "0GYOwn81": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    283
+   ]
+  ],
+  "0JVvWiIZ": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    151
+   ],
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    84
+   ],
+   [
+    "app/Sources/ClaudeNative/TestHooks.swift",
+    72
+   ]
+  ],
+  "0KDlvCX1": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    96
+   ]
+  ],
+  "0KVP-BPM": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    531
+   ]
+  ],
+  "0LciqiqB": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    228
+   ]
+  ],
+  "0_fJQPDh": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    4
+   ],
+   [
+    "app/Sources/ClaudeNative/RunInBackgroundButton.swift",
+    8
+   ]
+  ],
+  "0fdFIpmV": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    525
+   ],
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    1018
+   ]
+  ],
+  "0pl82C_d": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    559
+   ]
+  ],
+  "0sikBH_r": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    698
+   ]
+  ],
+  "12dRTcJV": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    80
+   ]
+  ],
+  "1Buvm8HC": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    504
+   ]
+  ],
+  "1HklKWEj": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    268
+   ]
+  ],
+  "1SfLOlbI": [
+   [
+    "app/Sources/ClaudeNative/HostSlashSession.swift",
+    127
+   ]
+  ],
+  "1UktD0Ha": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    159
+   ]
+  ],
+  "1WcRRORB": [
+   [
+    "app/Sources/ClaudeNative/HostSlashSession.swift",
+    113
+   ]
+  ],
+  "1lArjU4n": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+    306
+   ]
+  ],
+  "1uicc8PC": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    97
+   ],
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    30
+   ]
+  ],
+  "1z1Z7Dkd": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    146
+   ],
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    76
+   ]
+  ],
+  "27MCHYVs": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    572
+   ]
+  ],
+  "2LvOuirC": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    117
+   ]
+  ],
+  "2Su3Su8L": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    1015
+   ]
+  ],
+  "2UReHsTD": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    349
+   ]
+  ],
+  "2sc0kAPu": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    544
+   ]
+  ],
+  "2z8cN_a4": [
+   [
+    "app/Sources/ClaudeNative/SideChat.swift",
+    155
+   ]
+  ],
+  "34A5gO1z": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    237
+   ]
+  ],
+  "3C1qr2Gl": [
+   [
+    "app/Sources/ClaudeNative/RewindPicker.swift",
+    5
+   ],
+   [
+    "app/Sources/ClaudeNative/RewindPicker.swift",
+    55
+   ]
+  ],
+  "3KqyteDg": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    219
+   ]
+  ],
+  "3OL4DSHa": [
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    85
+   ]
+  ],
+  "3T0F-HZK": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    539
+   ]
+  ],
+  "3UK1ccBZ": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    297
+   ]
+  ],
+  "3gW78bme": [
+   [
+    "app/Sources/ClaudeNative/TitlebarNav.swift",
+    40
+   ]
+  ],
+  "3gfzx-B0": [
+   [
+    "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+    188
+   ]
+  ],
+  "3kx26ka4": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    1181
+   ],
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    416
+   ],
+   [
+    "app/Sources/ClaudeNative/ModelCatalog.swift",
+    130
+   ]
+  ],
+  "3nj14O-g": [
+   [
+    "app/Sources/ClaudeNative/HostSettingsViews.swift",
+    24
+   ]
+  ],
+  "3pFFJrr7": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    413
+   ]
+  ],
+  "3qZzUIcg": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    494
+   ]
+  ],
+  "4ADTqvBP": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    523
+   ]
+  ],
+  "4BHTnT55": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    228
+   ]
+  ],
+  "4NIp7Hv3": [
+   [
+    "app/Sources/ClaudeNative/TitlebarNav.swift",
+    40
+   ]
+  ],
+  "4QRcfqjk": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    221
+   ]
+  ],
+  "4WcvrzS5": [
+   [
+    "app/Sources/ClaudeNative/RewindUndo.swift",
+    5
+   ],
+   [
+    "app/Sources/ClaudeNative/RewindUndo.swift",
+    35
+   ],
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    202
+   ]
+  ],
+  "4drf9KiQ": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    522
+   ]
+  ],
+  "4luFQzEE": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    135
+   ]
+  ],
+  "4w7U_nEw": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    312
+   ]
+  ],
+  "50XLLNdX": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    455
+   ],
+   [
+    "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+    60
+   ]
+  ],
+  "56xUwt3e": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    127
+   ],
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    548
+   ]
+  ],
+  "5flS9kOf": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    585
+   ],
+   [
+    "app/Sources/ClaudeNative/ModalsView.swift",
+    254
+   ],
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    1071
+   ]
+  ],
+  "5iRlAvPf": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    143
+   ],
+   [
+    "app/Sources/ClaudeNative/HostViews.swift",
+    37
+   ]
+  ],
+  "60SWrfpk": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    341
+   ]
+  ],
+  "6198d8ai": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    379
+   ],
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    21
+   ]
+  ],
+  "6Mx0ACDc": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    216
+   ]
+  ],
+  "6iEkchcx": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+    173
+   ]
+  ],
+  "7NMUmeIr": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    681
+   ]
+  ],
+  "7QnZIyJE": [
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    146
+   ]
+  ],
+  "7Sc0Oo6W": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    585
+   ],
+   [
+    "app/Sources/ClaudeNative/ModalsView.swift",
+    254
+   ],
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    1071
+   ]
+  ],
+  "7VlbQmxp": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    229
+   ]
+  ],
+  "7ZjDRaKd": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    558
+   ]
+  ],
+  "7fNoCiZ_": [
+   [
+    "app/Sources/ClaudeNative/ClaudeIcon.swift",
+    7
+   ],
+   [
+    "app/Sources/ClaudeNative/Interaction.swift",
+    547
+   ],
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    1194
+   ],
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    191
+   ]
+  ],
+  "8-LilfpE": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    533
+   ]
+  ],
+  "830KcGLp": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    96
+   ],
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    235
+   ]
+  ],
+  "87mz8SQs": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    234
+   ]
+  ],
+  "8Md5Gvmm": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    870
+   ]
+  ],
+  "8QVrA6NF": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    69
+   ]
+  ],
+  "8SnPU9bl": [
+   [
+    "app/Sources/ClaudeNative/HostSlashSession.swift",
+    298
+   ]
+  ],
+  "8WpkZhp4": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    17
+   ]
+  ],
+  "8b0eJ8Q2": [
+   [
+    "app/Sources/ClaudeNative/Overlays.swift",
+    11
+   ]
+  ],
+  "8r6ErSXM": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    563
+   ]
+  ],
+  "8yzZbaVC": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    603
+   ]
+  ],
+  "9D1P7y6y": [
+   [
+    "app/Sources/ClaudeNative/HostWatch.swift",
+    7
+   ]
+  ],
+  "9GafT2hA": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    853
+   ],
+   [
+    "app/Sources/ClaudeNative/CLIControl.swift",
+    37
+   ],
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    418
+   ],
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    488
+   ],
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    127
+   ],
+   [
+    "app/Sources/ClaudeNative/RewindUndo.swift",
+    54
+   ],
+   [
+    "app/Sources/ClaudeNative/Search.swift",
+    37
+   ],
+   [
+    "app/Sources/ClaudeNative/SearchMock.swift",
+    39
+   ],
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    207
+   ],
+   [
+    "app/Sources/ClaudeNative/StartupPrefetch.swift",
+    90
+   ],
+   [
+    "app/Sources/ClaudeNative/Titles.swift",
+    8
+   ]
+  ],
+  "9ZY5Ir2F": [
+   [
+    "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+    265
+   ]
+  ],
+  "A2ocAgJi": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+    306
+   ]
+  ],
+  "ABnJiKQO": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    9
+   ],
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    193
+   ]
+  ],
+  "AKmf6yRF": [
+   [
+    "app/Sources/ClaudeNative/ClaudeVoice.swift",
+    10
+   ],
+   [
+    "app/Sources/ClaudeNative/Dictation.swift",
+    11
+   ]
+  ],
+  "AXwFFg9R": [
+   [
+    "app/Sources/ClaudeNative/Dictation.swift",
+    276
+   ]
+  ],
+  "AdeNKYlp": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    524
+   ]
+  ],
+  "AkwHlpU6": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    77
+   ]
+  ],
+  "AlTwRgqN": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    181
+   ]
+  ],
+  "B8xDSNlw": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    302
+   ]
+  ],
+  "BDQ_XHzk": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    96
+   ],
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    235
+   ]
+  ],
+  "BZxRGdPn": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    4
+   ]
+  ],
+  "Bd4cxzWO": [
+   [
+    "app/Sources/ClaudeNative/FeedBench.swift",
+    476
+   ]
+  ],
+  "BySdiza2": [
+   [
+    "app/Sources/ClaudeNative/SideChat.swift",
+    40
+   ]
+  ],
+  "C9UHpHju": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    900
+   ]
+  ],
+  "CKh7I6W5": [
+   [
+    "app/Sources/ClaudeNative/Search.swift",
+    75
+   ],
+   [
+    "app/Sources/ClaudeNative/SearchMock.swift",
+    104
+   ]
+  ],
+  "CU_N-Qz3": [
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    130
+   ],
+   [
+    "app/Sources/ClaudeNative/Search.swift",
+    38
+   ],
+   [
+    "app/Sources/ClaudeNative/SearchMock.swift",
+    41
+   ]
+  ],
+  "D-xXvZKB": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    155
+   ],
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    48
+   ]
+  ],
+  "DHF3RDHX": [
+   [
+    "app/Sources/ClaudeNative/HostSettingsViews.swift",
+    6
+   ],
+   [
+    "app/Sources/ClaudeNative/SandboxSetting.swift",
+    8
+   ]
+  ],
+  "DOFWDGNq": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    245
+   ],
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    193
+   ]
+  ],
+  "DUeGk7Wl": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    77
+   ]
+  ],
+  "DopYDY_8": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    64
+   ]
+  ],
+  "DwQVJq0b": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    96
+   ],
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    235
+   ]
+  ],
+  "ECjSqQOQ": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    317
+   ]
+  ],
+  "ERt_wK91": [
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    499
+   ]
+  ],
+  "EhDq8Y-7": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    117
+   ]
+  ],
+  "F26CTRq0": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    214
+   ]
+  ],
+  "Fg7bByau": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    63
+   ]
+  ],
+  "Fwz6tEeE": [
+   [
+    "app/Sources/ClaudeNative/ClaudeIcon.swift",
+    7
+   ]
+  ],
+  "G2yBybpK": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    547
+   ],
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    314
+   ]
+  ],
+  "GN5q1kXA": [
+   [
+    "app/Sources/ClaudeNative/UnreadLine.swift",
+    87
+   ]
+  ],
+  "GfHzU9Xh": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    438
+   ],
+   [
+    "app/Sources/ClaudeNative/Search.swift",
+    76
+   ],
+   [
+    "app/Sources/ClaudeNative/SearchMock.swift",
+    109
+   ],
+   [
+    "app/Sources/ClaudeNative/StartupPrefetch.swift",
+    67
+   ]
+  ],
+  "GoDug5Hd": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    219
+   ]
+  ],
+  "GuW-Ysw5": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    84
+   ]
+  ],
+  "GvktdhYf": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    578
+   ]
+  ],
+  "Ha1GmDMH": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    6
+   ]
+  ],
+  "HeKgjdTA": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    69
+   ]
+  ],
+  "HgEJaynZ": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    383
+   ]
+  ],
+  "HnrvMkSW": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    920
+   ]
+  ],
+  "I42IycGc": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    17
+   ]
+  ],
+  "IGkA75X3": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+    347
+   ]
+  ],
+  "ILDcjTJz": [
+   [
+    "app/Sources/ClaudeNative/Dictation.swift",
+    154
+   ]
+  ],
+  "IOkS2-Qw": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    279
+   ]
+  ],
+  "ITXXz6mN": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    117
+   ]
+  ],
+  "IhZGWiai": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    17
+   ]
+  ],
+  "Im70KWN-": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    398
+   ],
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    206
+   ],
+   [
+    "app/Sources/ClaudeNative/SandboxSetting.swift",
+    75
+   ]
+  ],
+  "InuMDawT": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    117
+   ]
+  ],
+  "ItdUDXIO": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    855
+   ],
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    489
+   ],
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    83
+   ],
+   [
+    "app/Sources/ClaudeNative/Search.swift",
+    37
+   ],
+   [
+    "app/Sources/ClaudeNative/SearchMock.swift",
+    39
+   ],
+   [
+    "app/Sources/ClaudeNative/StartupPrefetch.swift",
+    90
+   ]
+  ],
+  "IxyoATpu": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    125
+   ]
+  ],
+  "JJ4oWdUw": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    1241
+   ],
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    103
+   ],
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    312
+   ]
+  ],
+  "JJbEstwJ": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    253
+   ]
+  ],
+  "K15kAl40": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    349
+   ]
+  ],
+  "KTitEA_m": [
+   [
+    "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+    265
+   ]
+  ],
+  "KbQL44pT": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    334
+   ]
+  ],
+  "KgfP-46P": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    62
+   ]
+  ],
+  "Ko3G0-fh": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    336
+   ]
+  ],
+  "KopN34o-": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    311
+   ]
+  ],
+  "KqodiFR4": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    117
+   ]
+  ],
+  "KriYOgBH": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    572
+   ]
+  ],
+  "KxPMOP5a": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1608
+   ]
+  ],
+  "LFlwgu1-": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    76
+   ]
+  ],
+  "LYPCAIdm": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    900
+   ]
+  ],
+  "Ljyzdye0": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    117
+   ]
+  ],
+  "LkcNImey": [
+   [
+    "app/Sources/ClaudeNative/Search.swift",
+    714
+   ]
+  ],
+  "LxqaUFN3": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    239
+   ]
+  ],
+  "LymFtwRn": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    1174
+   ],
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    413
+   ]
+  ],
+  "M1YDBN_k": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    141
+   ]
+  ],
+  "M2_s2wzR": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    5
+   ],
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    198
+   ]
+  ],
+  "M4kW2A-I": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    17
+   ]
+  ],
+  "M7g_bR1s": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    1180
+   ],
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    415
+   ],
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    504
+   ],
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    134
+   ]
+  ],
+  "MBo0jOUe": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1919
+   ]
+  ],
+  "MIinSbEr": [
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    135
+   ]
+  ],
+  "MWGXN4i0": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    403
+   ]
+  ],
+  "MYWhZhea": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    8
+   ]
+  ],
+  "Meo41pfv": [
+   [
+    "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+    188
+   ]
+  ],
+  "Mfp6YKZ6": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    57
+   ]
+  ],
+  "MxWmnwmX": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    87
+   ]
+  ],
+  "Mz-vo5TE": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    91
+   ]
+  ],
+  "N71tIBgS": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    507
+   ]
+  ],
+  "NIHUvZ2d": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1605
+   ],
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    92
+   ]
+  ],
+  "NKAEomsN": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    159
+   ]
+  ],
+  "NZ7zY4e7": [
+   [
+    "app/Sources/ClaudeNative/UnreadLine.swift",
+    9
+   ]
+  ],
+  "Ntk89Y9o": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    1084
+   ],
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    116
+   ],
+   [
+    "app/Sources/ClaudeNative/TitlebarNav.swift",
+    81
+   ]
+  ],
+  "Nz0gIlMh": [
+   [
+    "app/Sources/ClaudeNative/HostViews.swift",
+    20
+   ]
+  ],
+  "NzoysImf": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    167
+   ]
+  ],
+  "O-nurMve": [
+   [
+    "app/Sources/ClaudeNative/Search.swift",
+    424
+   ]
+  ],
+  "O0G_ku_l": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    427
+   ]
+  ],
+  "O2-6vXfT": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    286
+   ]
+  ],
+  "O29l9tIl": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    113
+   ],
+   [
+    "app/Sources/ClaudeNative/HostViews.swift",
+    16
+   ]
+  ],
+  "O8TXIXu_": [
+   [
+    "app/Sources/ClaudeNative/HostSlashSession.swift",
+    160
+   ]
+  ],
+  "OHH5Hy-d": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    164
+   ]
+  ],
+  "OKr6LB4L": [
+   [
+    "app/Sources/ClaudeNative/SelectionPill.swift",
+    185
+   ]
+  ],
+  "OMpy8Oeq": [
+   [
+    "app/Sources/ClaudeNative/RewindPicker.swift",
+    5
+   ],
+   [
+    "app/Sources/ClaudeNative/RewindPicker.swift",
+    58
+   ]
+  ],
+  "OYchJxku": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    53
+   ]
+  ],
+  "OesMMBOs": [
+   [
+    "app/Sources/ClaudeNative/SideChat.swift",
+    161
+   ]
+  ],
+  "P9pC5oHV": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    396
+   ]
+  ],
+  "PCNsKTES": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    23
+   ]
+  ],
+  "PDHi5NCQ": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    219
+   ]
+  ],
+  "PTR90TMP": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    526
+   ],
+   [
+    "app/Sources/ClaudeNative/HostViews.swift",
+    153
+   ],
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    418
+   ]
+  ],
+  "PfjOzpMJ": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    80
+   ]
+  ],
+  "PhJ9Zf_y": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    455
+   ],
+   [
+    "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+    60
+   ]
+  ],
+  "Pl8UIAdr": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    721
+   ]
+  ],
+  "PmrGg2d-": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    347
+   ]
+  ],
+  "PoigKFrl": [
+   [
+    "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+    719
+   ]
+  ],
+  "Q1ET9ReD": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    352
+   ]
+  ],
+  "Q9ktvrxf": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    238
+   ]
+  ],
+  "QByqkeKQ": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    510
+   ]
+  ],
+  "QH1wdGqx": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    316
+   ]
+  ],
+  "QUB9lbCp": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    341
+   ]
+  ],
+  "QZ017Irj": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    110
+   ]
+  ],
+  "Q_1dU_8H": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    117
+   ]
+  ],
+  "QenAAUUv": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    360
+   ]
+  ],
+  "Qf0aoa_x": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    1084
+   ],
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    116
+   ],
+   [
+    "app/Sources/ClaudeNative/TitlebarNav.swift",
+    81
+   ]
+  ],
+  "Qy5quaRA": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    117
+   ]
+  ],
+  "R9_KMoxx": [
+   [
+    "app/Sources/ClaudeNative/HostSlashSession.swift",
+    300
+   ]
+  ],
+  "RA5n9L1l": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    142
+   ]
+  ],
+  "RC7pTmg4": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    407
+   ]
+  ],
+  "RONifCDj": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    518
+   ],
+   [
+    "app/Sources/ClaudeNative/HostSlashSession.swift",
+    207
+   ]
+  ],
+  "ROxfRdWe": [
+   [
+    "app/Sources/ClaudeNative/FeedBench.swift",
+    479
+   ]
+  ],
+  "R_BWw8d7": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    15
+   ]
+  ],
+  "Rg2PJJSL": [
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    332
+   ]
+  ],
+  "Rq6Avvlb": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    130
+   ]
+  ],
+  "RyoAr2JK": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    222
+   ]
+  ],
+  "S1DopUeo": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    94
+   ]
+  ],
+  "SRhH_8DR": [
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    169
+   ],
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    679
+   ]
+  ],
+  "SS_Kyqt1": [
+   [
+    "app/Sources/ClaudeNative/HostSettingsViews.swift",
+    8
+   ],
+   [
+    "app/Sources/ClaudeNative/HostSlashSession.swift",
+    193
+   ]
+  ],
+  "SahSjc1U": [
+   [
+    "app/Sources/ClaudeNative/SideChat.swift",
+    246
+   ]
+  ],
+  "SbjiBAEn": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    499
+   ]
+  ],
+  "Scm1rduP": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    65
+   ]
+  ],
+  "SgP-3MyG": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    31
+   ]
+  ],
+  "SrNUg8yO": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    507
+   ]
+  ],
+  "SvrWG2Eb": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    247
+   ]
+  ],
+  "Sxek2mbg": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    75
+   ]
+  ],
+  "T0I0vA8y": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    222
+   ]
+  ],
+  "T0Wj0Ga5": [
+   [
+    "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+    373
+   ]
+  ],
+  "T4bJk35Z": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    509
+   ],
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    396
+   ]
+  ],
+  "T8XK9Jn_": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    436
+   ]
+  ],
+  "TK3f3Ovc": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    870
+   ]
+  ],
+  "TRdbWPRz": [
+   [
+    "app/Sources/ClaudeNative/RewindUndo.swift",
+    17
+   ]
+  ],
+  "TvhXTk0Q": [
+   [
+    "app/Sources/ClaudeNative/SideChat.swift",
+    146
+   ],
+   [
+    "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+    247
+   ]
+  ],
+  "U25wRIOe": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    16
+   ]
+  ],
+  "UCkRCOLE": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    1037
+   ],
+   [
+    "app/Sources/ClaudeNative/SearchMock.swift",
+    16
+   ]
+  ],
+  "UG7OEuHO": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    123
+   ]
+  ],
+  "UHsyND-2": [
+   [
+    "app/Sources/ClaudeNative/PermissionBannerView.swift",
+    66
+   ]
+  ],
+  "UIV2Wtdx": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    481
+   ]
+  ],
+  "UK9EanH7": [
+   [
+    "app/Sources/ClaudeNative/SelectionPill.swift",
+    174
+   ]
+  ],
+  "UN4_yEbm": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    18
+   ]
+  ],
+  "UVNE0eXr": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    222
+   ]
+  ],
+  "Uc7rP0xp": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    427
+   ]
+  ],
+  "UsqnVooo": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    79
+   ]
+  ],
+  "VDtLwcCY": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    219
+   ]
+  ],
+  "VH2mRVFz": [
+   [
+    "app/Sources/ClaudeNative/Search.swift",
+    713
+   ]
+  ],
+  "VRJhFsIN": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    18
+   ]
+  ],
+  "VUqJZmgD": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    81
+   ]
+  ],
+  "VkIadqvO": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    499
+   ]
+  ],
+  "WAEq-Hwl": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    1240
+   ],
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    542
+   ],
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    414
+   ]
+  ],
+  "WJrql-Bz": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    206
+   ]
+  ],
+  "WKCVOaZS": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1364
+   ]
+  ],
+  "WZrENa_H": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    229
+   ]
+  ],
+  "W_DDzKI9": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    439
+   ]
+  ],
+  "WbRTYzPR": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    525
+   ],
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    1018
+   ]
+  ],
+  "WgTfcdCN": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    514
+   ]
+  ],
+  "WsvhhsCV": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    243
+   ]
+  ],
+  "WxKuYkRk": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    559
+   ]
+  ],
+  "X-qCFQ-R": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    117
+   ]
+  ],
+  "XIC9CkGQ": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    109
+   ]
+  ],
+  "XL8XpGMm": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    368
+   ],
+   [
+    "app/Sources/ClaudeNative/Search.swift",
+    37
+   ],
+   [
+    "app/Sources/ClaudeNative/SearchMock.swift",
+    40
+   ]
+  ],
+  "XhEzfsr6": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    101
+   ],
+   [
+    "app/Sources/ClaudeNative/RewindPicker.swift",
+    31
+   ]
+  ],
+  "Xpr_gdSZ": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    111
+   ]
+  ],
+  "XymNu9V2": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    10
+   ],
+   [
+    "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+    15
+   ]
+  ],
+  "Y0sEqtJf": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    545
+   ],
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    339
+   ]
+  ],
+  "Y1CfNSYo": [
+   [
+    "app/Sources/ClaudeNative/HostWatch.swift",
+    7
+   ]
+  ],
+  "Y1Orlwuz": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    868
+   ]
+  ],
+  "Y9z8-7P4": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    41
+   ]
+  ],
+  "YGu00TSs": [
+   [
+    "app/Sources/ClaudeNative/RewindUndo.swift",
+    5
+   ],
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    202
+   ]
+  ],
+  "YIEKXQG9": [
+   [
+    "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+    188
+   ]
+  ],
+  "YL8vF425": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    680
+   ]
+  ],
+  "YS2uk2OO": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    11
+   ]
+  ],
+  "Y_NniqKN": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    1128
+   ],
+   [
+    "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+    709
+   ]
+  ],
+  "YakA09Zk": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    900
+   ]
+  ],
+  "Yc5gNrek": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    932
+   ]
+  ],
+  "YsX4AM_X": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    683
+   ]
+  ],
+  "YzVCxboB": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    436
+   ],
+   [
+    "app/Sources/ClaudeNative/Search.swift",
+    127
+   ],
+   [
+    "app/Sources/ClaudeNative/StartupPrefetch.swift",
+    67
+   ]
+  ],
+  "YzhNjpet": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    297
+   ]
+  ],
+  "ZNOC2MCz": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    17
+   ]
+  ],
+  "ZQEb9X3Z": [
+   [
+    "app/Sources/ClaudeNative/SandboxSetting.swift",
+    67
+   ]
+  ],
+  "ZVGmkpGQ": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    524
+   ]
+  ],
+  "ZaFB3FWL": [
+   [
+    "app/Sources/ClaudeNative/RewindPicker.swift",
+    5
+   ]
+  ],
+  "ZeYVeda5": [
+   [
+    "app/Sources/ClaudeNative/Titles.swift",
+    5
+   ]
+  ],
+  "ZhfpLZvE": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    391
+   ]
+  ],
+  "Zn59xyXh": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    25
+   ]
+  ],
+  "ZrvGcp8i": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    102
+   ],
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    95
+   ]
+  ],
+  "Zs5Cg_46": [
+   [
+    "app/Sources/ClaudeNative/Interaction.swift",
+    547
+   ]
+  ],
+  "Zy5_QUOu": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    151
+   ]
+  ],
+  "_BbWpLzx": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    523
+   ]
+  ],
+  "_Cssfwb7": [
+   [
+    "app/Sources/ClaudeNative/RunInBackgroundButton.swift",
+    29
+   ]
+  ],
+  "_JexXgzV": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    521
+   ],
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    416
+   ]
+  ],
+  "_YVRvYTW": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1614
+   ]
+  ],
+  "_fBMFU4a": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    19
+   ]
+  ],
+  "_fEd8RdJ": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    523
+   ]
+  ],
+  "_s0eqBan": [
+   [
+    "app/Sources/ClaudeNative/TitlebarNav.swift",
+    40
+   ]
+  ],
+  "a4HdF8TH": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    98
+   ]
+  ],
+  "a864LxzN": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    549
+   ],
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    1044
+   ]
+  ],
+  "aD0DXmql": [
+   [
+    "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+    574
+   ]
+  ],
+  "aKMtaULD": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    455
+   ],
+   [
+    "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+    60
+   ]
+  ],
+  "aKeGlhvz": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    878
+   ]
+  ],
+  "aL8sQcAs": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    251
+   ]
+  ],
+  "aTP1sadu": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    214
+   ]
+  ],
+  "aXmC914w": [
+   [
+    "app/Sources/ClaudeNative/FeedBench.swift",
+    463
+   ]
+  ],
+  "aab2fYPX": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    12
+   ],
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    575
+   ],
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    21
+   ]
+  ],
+  "aevP82w_": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    239
+   ]
+  ],
+  "azHHp-lc": [
+   [
+    "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+    433
+   ]
+  ],
+  "b4RuI83k": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    283
+   ]
+  ],
+  "bDBs2ddl": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    24
+   ]
+  ],
+  "baZsr_Bk": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    124
+   ]
+  ],
+  "bptUylaX": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    61
+   ]
+  ],
+  "cB-sAa0s": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    212
+   ]
+  ],
+  "cdD-iftT": [
+   [
+    "app/Sources/ClaudeNative/RewindUndo.swift",
+    16
+   ]
+  ],
+  "cfR5CJcI": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    545
+   ],
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    339
+   ]
+  ],
+  "chTAoO1W": [
+   [
+    "app/Sources/ClaudeNative/UnreadLine.swift",
+    87
+   ]
+  ],
+  "cmCo1eVw": [
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    141
+   ]
+  ],
+  "cy04tc15": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    18
+   ]
+  ],
+  "d2LV4LF9": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    150
+   ]
+  ],
+  "dCJl-v2Y": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    95
+   ]
+  ],
+  "dDBs-Vj-": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    327
+   ]
+  ],
+  "dV5qbJiU": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    6
+   ],
+   [
+    "app/Sources/ClaudeNative/RunInBackgroundButton.swift",
+    4
+   ]
+  ],
+  "dX2o8qE0": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    549
+   ]
+  ],
+  "ddD5V0JF": [
+   [
+    "app/Sources/ClaudeNative/UnreadLine.swift",
+    8
+   ]
+  ],
+  "djUySh-D": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    99
+   ]
+  ],
+  "dqgy8H13": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    239
+   ]
+  ],
+  "dskuvghJ": [
+   [
+    "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+    188
+   ]
+  ],
+  "eSQ4LFDd": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    518
+   ],
+   [
+    "app/Sources/ClaudeNative/HostSlashSession.swift",
+    207
+   ]
+  ],
+  "ehqCEr6z": [
+   [
+    "app/Sources/ClaudeNative/Titles.swift",
+    82
+   ]
+  ],
+  "eksmOZ08": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    14
+   ]
+  ],
+  "f13xWCNc": [
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    171
+   ],
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    671
+   ]
+  ],
+  "fLFly1oz": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    809
+   ]
+  ],
+  "fLNziiSA": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    313
+   ]
+  ],
+  "fP1Z2Iru": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    8
+   ]
+  ],
+  "fRNUsqPd": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    227
+   ]
+  ],
+  "fTVpHacu": [
+   [
+    "app/Sources/ClaudeNative/ModalsView.swift",
+    146
+   ]
+  ],
+  "fUUj6d0_": [
+   [
+    "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+    35
+   ],
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    246
+   ],
+   [
+    "app/Sources/ClaudeNative/PermissionBannerView.swift",
+    109
+   ]
+  ],
+  "far8zv84": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    142
+   ]
+  ],
+  "flaS0qWA": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    540
+   ]
+  ],
+  "foKd5iO8": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    222
+   ]
+  ],
+  "fyCItxMY": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    97
+   ],
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    30
+   ]
+  ],
+  "fyhp1JYQ": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    514
+   ]
+  ],
+  "g7OnMfoY": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    250
+   ]
+  ],
+  "g8sw_l_b": [
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    144
+   ]
+  ],
+  "g95vJzvU": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    61
+   ]
+  ],
+  "gMV7_m8k": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    1069
+   ]
+  ],
+  "gW1cufR6": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    360
+   ]
+  ],
+  "gYqdf-EW": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    135
+   ]
+  ],
+  "g_otmuYz": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    111
+   ]
+  ],
+  "gaiWNBL1": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    516
+   ]
+  ],
+  "gboFFTBl": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    210
+   ]
+  ],
+  "gyK8bpOd": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    5
+   ]
+  ],
+  "gyNwSQro": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    17
+   ]
+  ],
+  "hKyYYSgy": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    377
+   ]
+  ],
+  "hQgCiRBN": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    1019
+   ]
+  ],
+  "hXufFkVA": [
+   [
+    "app/Sources/ClaudeNative/UnreadLine.swift",
+    10
+   ]
+  ],
+  "hYFP9X6K": [
+   [
+    "app/Sources/ClaudeNative/TitlebarNav.swift",
+    40
+   ]
+  ],
+  "hmge0_9K": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    900
+   ]
+  ],
+  "hpXyYpWv": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    249
+   ]
+  ],
+  "hst453p7": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    900
+   ]
+  ],
+  "hzfPFeO3": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    66
+   ]
+  ],
+  "i4Lr6wxN": [
+   [
+    "app/Sources/ClaudeNative/HostSlashSession.swift",
+    192
+   ]
+  ],
+  "i6xYGrJz": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    40
+   ]
+  ],
+  "iCiJxbTX": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    200
+   ],
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    167
+   ]
+  ],
+  "iDqM2KGG": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    530
+   ]
+  ],
+  "iWPs7qAk": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    102
+   ]
+  ],
+  "if2CM1JS": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    238
+   ]
+  ],
+  "ivGdoZ1K": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    503
+   ]
+  ],
+  "ivNV5TFN": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    117
+   ]
+  ],
+  "ixqzTLdO": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1364
+   ]
+  ],
+  "jB9Qb8aB": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    698
+   ]
+  ],
+  "jEG-YcyR": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1647
+   ]
+  ],
+  "jcXd7GL-": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    46
+   ]
+  ],
+  "jhPTXVUE": [
+   [
+    "app/Sources/ClaudeNative/ModalsView.swift",
+    182
+   ]
+  ],
+  "jmBoGbwp": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    472
+   ],
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    117
+   ],
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    189
+   ]
+  ],
+  "jpuPYsiI": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    238
+   ]
+  ],
+  "jt3JLKtm": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    194
+   ]
+  ],
+  "k2K86kGT": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    22
+   ]
+  ],
+  "k9zfOeRs": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    66
+   ]
+  ],
+  "kEB6oQaX": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    7
+   ]
+  ],
+  "kLdcGrTT": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    1085
+   ]
+  ],
+  "kYLYWri7": [
+   [
+    "app/Sources/ClaudeNative/Titles.swift",
+    9
+   ]
+  ],
+  "kbHqY6iO": [
+   [
+    "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+    265
+   ]
+  ],
+  "kiCBnSq9": [
+   [
+    "app/Sources/ClaudeNative/HostSlashSession.swift",
+    301
+   ]
+  ],
+  "krlh-hf_": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    333
+   ]
+  ],
+  "l5EMPP2_": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    6
+   ]
+  ],
+  "l5smJgFj": [
+   [
+    "app/Sources/ClaudeNative/SandboxSetting.swift",
+    99
+   ]
+  ],
+  "lTUoIwvQ": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    439
+   ]
+  ],
+  "lc3KmSLu": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    671
+   ]
+  ],
+  "lgNBQmNI": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    117
+   ]
+  ],
+  "lhVuVgil": [
+   [
+    "app/Sources/ClaudeNative/SideChat.swift",
+    106
+   ]
+  ],
+  "lj4r2J0I": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    495
+   ]
+  ],
+  "m9WUKZm5": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    222
+   ]
+  ],
+  "mEakjrHA": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    16
+   ]
+  ],
+  "mOqSSvQJ": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    73
+   ]
+  ],
+  "mSiJCOgR": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    680
+   ]
+  ],
+  "mUclpcaX": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    360
+   ]
+  ],
+  "mWSuW6ef": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    117
+   ]
+  ],
+  "mea9xVdr": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    30
+   ]
+  ],
+  "mnzxaCnG": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    11
+   ]
+  ],
+  "mpLzYg0V": [
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    427
+   ],
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    7
+   ],
+   [
+    "app/Sources/ClaudeNative/StartupPrefetch.swift",
+    64
+   ]
+  ],
+  "mq-AUiio": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    455
+   ],
+   [
+    "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+    60
+   ]
+  ],
+  "msDR0QQ6": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    252
+   ]
+  ],
+  "n69Ciw2k": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    111
+   ]
+  ],
+  "n6hf1CnX": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    104
+   ]
+  ],
+  "n8sDVhfg": [
+   [
+    "app/Sources/ClaudeNative/FeedBench.swift",
+    476
+   ]
+  ],
+  "nKP30o4T": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbing.swift",
+    306
+   ]
+  ],
+  "nLQOmq4-": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    533
+   ]
+  ],
+  "nengTMJG": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    274
+   ]
+  ],
+  "nfb20o5F": [
+   [
+    "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+    265
+   ]
+  ],
+  "nhFbrya0": [
+   [
+    "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+    140
+   ]
+  ],
+  "nidFqnKq": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    439
+   ]
+  ],
+  "nl2AInr3": [
+   [
+    "app/Sources/ClaudeNative/RewindUndo.swift",
+    5
+   ],
+   [
+    "app/Sources/ClaudeNative/RewindUndo.swift",
+    13
+   ]
+  ],
+  "nsFgVCJl": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1364
+   ]
+  ],
+  "nvtF3rZF": [
+   [
+    "app/Sources/ClaudeNative/App.swift",
+    204
+   ],
+   [
+    "app/Sources/ClaudeNative/ClaudeVoice.swift",
+    4
+   ],
+   [
+    "app/Sources/ClaudeNative/Dictation.swift",
+    4
+   ],
+   [
+    "app/Sources/ClaudeNative/ModalsView.swift",
+    318
+   ]
+  ],
+  "oE6Qu1uv": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    581
+   ],
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    899
+   ]
+  ],
+  "oXw5xO1C": [
+   [
+    "app/Sources/ClaudeNative/PermissionBannerView.swift",
+    66
+   ]
+  ],
+  "obhNzfak": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    262
+   ]
+  ],
+  "oohi_zMb": [
+   [
+    "app/Sources/ClaudeNative/SandboxSetting.swift",
+    68
+   ]
+  ],
+  "opEcRHHj": [
+   [
+    "app/Sources/ClaudeNative/FeedBench.swift",
+    556
+   ]
+  ],
+  "oqQs9l8c": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    19
+   ]
+  ],
+  "p5ax2FrU": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    309
+   ]
+  ],
+  "pBXUdtfk": [
+   [
+    "app/Sources/ClaudeNative/ImageLightbox.swift",
+    183
+   ]
+  ],
+  "penclhSb": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    783
+   ]
+  ],
+  "pgpugbmM": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    45
+   ]
+  ],
+  "pk8bFb35": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    1019
+   ]
+  ],
+  "pvI9lTak": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    440
+   ]
+  ],
+  "pxMKyrYz": [
+   [
+    "app/Sources/ClaudeNative/Models.swift",
+    138
+   ]
+  ],
+  "pxY_jA3F": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    191
+   ]
+  ],
+  "q-1B3ICn": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    6
+   ],
+   [
+    "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+    350
+   ]
+  ],
+  "q-yM3Awf": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    62
+   ]
+  ],
+  "q5br1v9_": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    212
+   ]
+  ],
+  "qE6Hah_R": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    481
+   ]
+  ],
+  "qT8cumot": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    418
+   ]
+  ],
+  "qhf4LgDO": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    222
+   ]
+  ],
+  "r1983l5g": [
+   [
+    "app/Sources/ClaudeNative/SideChat.swift",
+    7
+   ]
+  ],
+  "r26QGqB9": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+    24
+   ]
+  ],
+  "rBZC6qIE": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    226
+   ]
+  ],
+  "rl6CMJHW": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    243
+   ]
+  ],
+  "sFX2bk_5": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    152
+   ],
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    175
+   ]
+  ],
+  "sL2bLXxS": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    111
+   ]
+  ],
+  "sXdrjwnW": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    362
+   ]
+  ],
+  "skLkh6dI": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    503
+   ]
+  ],
+  "su1UhiWA": [
+   [
+    "app/Sources/ClaudeNative/RewindUndo.swift",
+    5
+   ],
+   [
+    "app/Sources/ClaudeNative/RewindUndo.swift",
+    13
+   ]
+  ],
+  "suoxUkvw": [
+   [
+    "app/Sources/ClaudeNative/Titles.swift",
+    8
+   ]
+  ],
+  "tB7U0-us": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    96
+   ],
+   [
+    "app/Sources/ClaudeNative/UserEdit.swift",
+    4
+   ],
+   [
+    "app/Sources/ClaudeNative/UserEdit.swift",
+    71
+   ]
+  ],
+  "tU6BPxw_": [
+   [
+    "app/Sources/ClaudeNative/ImageLightbox.swift",
+    190
+   ]
+  ],
+  "twJuEDb3": [
+   [
+    "app/Sources/ClaudeNative/HostWatch.swift",
+    31
+   ]
+  ],
+  "uK9Rq2YH": [
+   [
+    "app/Sources/ClaudeNative/ModelCatalog.swift",
+    6
+   ]
+  ],
+  "uPtX5pHm": [
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    161
+   ]
+  ],
+  "uRozsj5p": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    8
+   ]
+  ],
+  "uVRYgxAV": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    399
+   ]
+  ],
+  "uXrWVbJG": [
+   [
+    "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+    265
+   ]
+  ],
+  "ujHnYT0L": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    299
+   ],
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    105
+   ]
+  ],
+  "uxuyHp0V": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    96
+   ],
+   [
+    "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+    235
+   ]
+  ],
+  "uy5Q_d-H": [
+   [
+    "app/Sources/ClaudeNative/HostSettingsViews.swift",
+    8
+   ],
+   [
+    "app/Sources/ClaudeNative/HostWatch.swift",
+    7
+   ]
+  ],
+  "v38DIWZ7": [
+   [
+    "app/Sources/ClaudeNative/Dictation.swift",
+    228
+   ]
+  ],
+  "v5vVOC0c": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    64
+   ]
+  ],
+  "vBBW5uuR": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    218
+   ]
+  ],
+  "vBKUoWDQ": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    976
+   ]
+  ],
+  "vFIZ_zJZ": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    518
+   ],
+   [
+    "app/Sources/ClaudeNative/HostSlashSession.swift",
+    207
+   ]
+  ],
+  "vOoHnG7B": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    191
+   ]
+  ],
+  "vPwH5KHB": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    132
+   ]
+  ],
+  "vbOrW6d3": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    397
+   ]
+  ],
+  "vfWypClL": [
+   [
+    "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+    554
+   ]
+  ],
+  "vlsX9wSY": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    870
+   ]
+  ],
+  "vmSzCTYD": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    52
+   ]
+  ],
+  "vwM0v2YJ": [
+   [
+    "app/Sources/ClaudeNative/Theme.swift",
+    169
+   ]
+  ],
+  "wAPf90LC": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    1063
+   ]
+  ],
+  "wPgWf5I5": [
+   [
+    "app/Sources/ClaudeNative/ModelCatalog.swift",
+    137
+   ]
+  ],
+  "wePZkHWj": [
+   [
+    "app/Sources/ClaudeNative/ComposerStore.swift",
+    220
+   ]
+  ],
+  "wsDssnwh": [
+   [
+    "app/Sources/ClaudeNative/Rewind.swift",
+    226
+   ]
+  ],
+  "wz8QqBV3": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    819
+   ]
+  ],
+  "xJ8ROwLk": [
+   [
+    "app/Sources/ClaudeNative/ModalsView.swift",
+    14
+   ]
+  ],
+  "xdLv3pRN": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    54
+   ]
+  ],
+  "xnY4Bj4g": [
+   [
+    "app/Sources/ClaudeNative/DaemonClient.swift",
+    456
+   ],
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    258
+   ]
+  ],
+  "xrrOOYmD": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    328
+   ]
+  ],
+  "y6aOK8tI": [
+   [
+    "app/Sources/ClaudeNative/App.swift",
+    147
+   ],
+   [
+    "app/Sources/ClaudeNative/AppState.swift",
+    116
+   ],
+   [
+    "app/Sources/ClaudeNative/ModalsView.swift",
+    302
+   ]
+  ],
+  "yEh5CKEa": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    141
+   ]
+  ],
+  "yGRm0sTq": [
+   [
+    "app/Sources/ClaudeNative/HostSettingsViews.swift",
+    23
+   ],
+   [
+    "app/Sources/ClaudeNative/HostSlashSession.swift",
+    340
+   ]
+  ],
+  "y_rC4-Wv": [
+   [
+    "app/Sources/ClaudeNative/HostSlashSession.swift",
+    261
+   ]
+  ],
+  "ysIyS1Sy": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    142
+   ]
+  ],
+  "zGArtVy7": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    63
+   ]
+  ],
+  "zZ1hjQQH": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    385
+   ]
+  ],
+  "zgOg3OFg": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    341
+   ]
+  ],
+  "zgQaMuNH": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    197
+   ]
+  ],
+  "zrlzrOLY": [
+   [
+    "app/Sources/ClaudeNative/Search.swift",
+    75
+   ],
+   [
+    "app/Sources/ClaudeNative/SearchMock.swift",
+    105
+   ]
+  ],
+  "zyeBTtS1": [
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    42
+   ]
+  ]
+ },
+ "carried": 0,
+ "citations": [
+  {
+   "anchors": [
+    "y6aOK8tI"
+   ],
+   "c": "Navigation",
+   "f": "app/Sources/ClaudeNative/App.swift",
+   "l": 147,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [
+    "nvtF3rZF"
+   ],
+   "c": "Dictation",
+   "f": "app/Sources/ClaudeNative/App.swift",
+   "l": 204,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [
+    "0F_ldE__"
+   ],
+   "c": "PlanUsage",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 81,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [
+    "y6aOK8tI"
+   ],
+   "c": "Navigation",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 116,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [
+    "mpLzYg0V"
+   ],
+   "c": "get_info",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 427,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "YzVCxboB"
+   ],
+   "c": "list_sessions",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 436,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "GfHzU9Xh"
+   ],
+   "c": "include_archived",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 438,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "1Buvm8HC"
+   ],
+   "c": "sidebar_edit",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 504,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "9GafT2hA"
+   ],
+   "c": "session_id",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 853,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ItdUDXIO"
+   ],
+   "c": "project_id",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 855,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "Y1Orlwuz"
+   ],
+   "c": "create_section",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 868,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "aKeGlhvz"
+   ],
+   "c": "delete_session",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 878,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "UCkRCOLE"
+   ],
+   "c": "has_more",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 1037,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "Y_NniqKN"
+   ],
+   "c": "list_files",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 1128,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "LymFtwRn"
+   ],
+   "c": "send_message",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 1174,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "M7g_bR1s"
+   ],
+   "c": "permission_mode",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 1180,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "3kx26ka4"
+   ],
+   "c": "fast_mode",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 1181,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "WAEq-Hwl"
+   ],
+   "c": "request_id",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 1240,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "JJ4oWdUw"
+   ],
+   "c": "tool_use_id",
+   "f": "app/Sources/ClaudeNative/AppState.swift",
+   "l": 1241,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "BZxRGdPn"
+   ],
+   "c": "task_progress",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 4,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "0_fJQPDh"
+   ],
+   "c": "task_started",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 4,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "M2_s2wzR"
+   ],
+   "c": "task_notification",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 5,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "gyK8bpOd"
+   ],
+   "c": "task_updated",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 5,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "dV5qbJiU"
+   ],
+   "c": "background_tasks",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 6,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "q-1B3ICn"
+   ],
+   "c": "get_task_output",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 6,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "Ha1GmDMH"
+   ],
+   "c": "stop_task",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 6,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [],
+   "c": "ce461fba7",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 9,
+   "units": [
+    "IQBzJjH48tE",
+    "ONwCJik8HU0"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "mEakjrHA"
+   ],
+   "c": "local_bash",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 16,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "gyNwSQro"
+   ],
+   "c": "in_process_teammate",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 17,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ZNOC2MCz"
+   ],
+   "c": "local_agent",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 17,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "M4kW2A-I"
+   ],
+   "c": "remote_agent",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 17,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "UN4_yEbm"
+   ],
+   "c": "local_workflow",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 18,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "oqQs9l8c"
+   ],
+   "c": "monitor_mcp",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 19,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "_fBMFU4a"
+   ],
+   "c": "monitor_ws",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 19,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "JJ4oWdUw"
+   ],
+   "c": "tool_use_id",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 103,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "XIC9CkGQ"
+   ],
+   "c": "task_id",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 109,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "IxyoATpu"
+   ],
+   "c": "last_tool_name",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 125,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "56xUwt3e"
+   ],
+   "c": "duration_ms",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 127,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "zgQaMuNH"
+   ],
+   "c": "Failed to stop task",
+   "f": "app/Sources/ClaudeNative/BackgroundTasks.swift",
+   "l": 197,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "c9bd7af9c",
+   "f": "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+   "l": 4,
+   "units": [
+    "4Shx_Tm8QdU",
+    "HBOGEJTNynA",
+    "X4rQaZjktXU",
+    "Z-G5acWqAEg",
+    "lVSpAY8IONw",
+    "q7Wo-uPSh9k"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "r26QGqB9"
+   ],
+   "c": "Background tasks appear here",
+   "f": "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+   "l": 24,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "04rnvAib"
+   ],
+   "c": "Clear finished tasks",
+   "f": "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+   "l": 116,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "6iEkchcx"
+   ],
+   "c": "Stop this task",
+   "f": "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+   "l": 173,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "A2ocAgJi"
+   ],
+   "c": "No output captured.",
+   "f": "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+   "l": 306,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "1lArjU4n"
+   ],
+   "c": "No output yet",
+   "f": "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+   "l": 306,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "IGkA75X3"
+   ],
+   "c": "Failed to run subagent",
+   "f": "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+   "l": 347,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "q-1B3ICn"
+   ],
+   "c": "get_task_output",
+   "f": "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+   "l": 350,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "9GafT2hA"
+   ],
+   "c": "session_id",
+   "f": "app/Sources/ClaudeNative/CLIControl.swift",
+   "l": 37,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "7fNoCiZ_"
+   ],
+   "c": "data-cds",
+   "f": "app/Sources/ClaudeNative/ClaudeIcon.swift",
+   "l": 7,
+   "units": [],
+   "via": "attr"
+  },
+  {
+   "anchors": [
+    "Fwz6tEeE"
+   ],
+   "c": "data-cds=Icon",
+   "f": "app/Sources/ClaudeNative/ClaudeIcon.swift",
+   "l": 7,
+   "units": [],
+   "via": "attr"
+  },
+  {
+   "anchors": [
+    "nvtF3rZF"
+   ],
+   "c": "Dictation",
+   "f": "app/Sources/ClaudeNative/ClaudeVoice.swift",
+   "l": 4,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [
+    "AKmf6yRF"
+   ],
+   "c": "voice_stream",
+   "f": "app/Sources/ClaudeNative/ClaudeVoice.swift",
+   "l": 10,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "0FkxMS5n",
+    "4BHTnT55"
+   ],
+   "c": "More models",
+   "f": "app/Sources/ClaudeNative/ComposerMenus.swift",
+   "l": 228,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "nengTMJG"
+   ],
+   "c": "data-number-key",
+   "f": "app/Sources/ClaudeNative/ComposerMenus.swift",
+   "l": 274,
+   "units": [],
+   "via": "attr"
+  },
+  {
+   "anchors": [
+    "60SWrfpk",
+    "QUB9lbCp",
+    "zgOg3OFg"
+   ],
+   "c": "Fast mode",
+   "f": "app/Sources/ClaudeNative/ComposerMenus.swift",
+   "l": 341,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "2UReHsTD",
+    "K15kAl40"
+   ],
+   "c": "Enable fast mode",
+   "f": "app/Sources/ClaudeNative/ComposerMenus.swift",
+   "l": 349,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Q1ET9ReD"
+   ],
+   "c": "Requires usage credits",
+   "f": "app/Sources/ClaudeNative/ComposerMenus.swift",
+   "l": 352,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "QenAAUUv",
+    "gW1cufR6",
+    "mUclpcaX"
+   ],
+   "c": "Buy credits",
+   "f": "app/Sources/ClaudeNative/ComposerMenus.swift",
+   "l": 360,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "UIV2Wtdx",
+    "qE6Hah_R"
+   ],
+   "c": "Context window",
+   "f": "app/Sources/ClaudeNative/ComposerMenus.swift",
+   "l": 481,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "c030972c1",
+   "f": "app/Sources/ClaudeNative/ComposerMenus.swift",
+   "l": 541,
+   "units": [
+    "X1RZ5hZz0xw"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [],
+   "c": "c080e4a8b",
+   "f": "app/Sources/ClaudeNative/ComposerMenus.swift",
+   "l": 554,
+   "units": [
+    "mcv9snDmNKM"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "7ZjDRaKd"
+   ],
+   "c": "Auto-compacts soon",
+   "f": "app/Sources/ClaudeNative/ComposerMenus.swift",
+   "l": 558,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "mpLzYg0V"
+   ],
+   "c": "get_info",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 7,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "XymNu9V2"
+   ],
+   "c": "get_context_usage",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 10,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "mnzxaCnG"
+   ],
+   "c": "get_usage",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 11,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "YS2uk2OO"
+   ],
+   "c": "rate_limit_event",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 11,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "aab2fYPX"
+   ],
+   "c": "command_lifecycle",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 12,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "0F_ldE__"
+   ],
+   "c": "PlanUsage",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 93,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [
+    "dCJl-v2Y"
+   ],
+   "c": "extra_usage",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 95,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "UG7OEuHO"
+   ],
+   "c": "set_model",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 123,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "sFX2bk_5"
+   ],
+   "c": "Extra high",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 152,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "6Mx0ACDc"
+   ],
+   "c": "Claude handles permission decisions",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 216,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "vBBW5uuR"
+   ],
+   "c": "Always ask before making changes",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 218,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "GoDug5Hd",
+    "PDHi5NCQ",
+    "VDtLwcCY"
+   ],
+   "c": "Accept edits",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 219,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "3KqyteDg"
+   ],
+   "c": "Automatically accept all file edits",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 219,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "wePZkHWj"
+   ],
+   "c": "Create a plan before making changes",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 220,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "foKd5iO8"
+   ],
+   "c": "Accepts all permissions",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 222,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "RyoAr2JK",
+    "T0I0vA8y",
+    "UVNE0eXr",
+    "m9WUKZm5",
+    "qhf4LgDO"
+   ],
+   "c": "Bypass permissions",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 222,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "XL8XpGMm"
+   ],
+   "c": "message_uuid",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 368,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "6198d8ai"
+   ],
+   "c": "cancel_async_message",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 379,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "LymFtwRn"
+   ],
+   "c": "send_message",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 413,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "M7g_bR1s"
+   ],
+   "c": "permission_mode",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 415,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "3kx26ka4"
+   ],
+   "c": "fast_mode",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 416,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "9GafT2hA"
+   ],
+   "c": "session_id",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 418,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "jmBoGbwp"
+   ],
+   "c": "Account",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 472,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [
+    "4ADTqvBP",
+    "_fEd8RdJ"
+   ],
+   "c": "5-hour limit",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 523,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "-oXNiOUa"
+   ],
+   "c": "weekly_all",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 524,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "PTR90TMP"
+   ],
+   "c": "display_name",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 526,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "iDqM2KGG"
+   ],
+   "c": "resets_at",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 530,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "nLQOmq4-"
+   ],
+   "c": "five_hour",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 533,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "8-LilfpE"
+   ],
+   "c": "seven_day",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 533,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "flaS0qWA"
+   ],
+   "c": "is_enabled",
+   "f": "app/Sources/ClaudeNative/ComposerStore.swift",
+   "l": 540,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "UsqnVooo"
+   ],
+   "c": "Describe something to build, change, or fix",
+   "f": "app/Sources/ClaudeNative/ComposerView.swift",
+   "l": 79,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "12dRTcJV"
+   ],
+   "c": "Type / for commands",
+   "f": "app/Sources/ClaudeNative/ComposerView.swift",
+   "l": 80,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "VUqJZmgD"
+   ],
+   "c": "Describe a task or ask a question",
+   "f": "app/Sources/ClaudeNative/ComposerView.swift",
+   "l": 81,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "cc3935490",
+   "f": "app/Sources/ClaudeNative/ComposerView.swift",
+   "l": 282,
+   "units": [
+    "E3qM6wbk8HY"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "O0G_ku_l",
+    "Uc7rP0xp"
+   ],
+   "c": "Send message",
+   "f": "app/Sources/ClaudeNative/ComposerView.swift",
+   "l": 427,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "T8XK9Jn_"
+   ],
+   "c": "bg-surface-popover rounded-composer shadow-composer",
+   "f": "app/Sources/ClaudeNative/ComposerView.swift",
+   "l": 436,
+   "units": [],
+   "via": "class"
+  },
+  {
+   "anchors": [
+    "50XLLNdX",
+    "PhJ9Zf_y",
+    "aKMtaULD",
+    "mq-AUiio"
+   ],
+   "c": "This computer",
+   "f": "app/Sources/ClaudeNative/ComposerView.swift",
+   "l": 455,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "fyhp1JYQ"
+   ],
+   "c": "Add files or photos",
+   "f": "app/Sources/ClaudeNative/ComposerView.swift",
+   "l": 514,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "RONifCDj",
+    "eSQ4LFDd",
+    "vFIZ_zJZ"
+   ],
+   "c": "Add folder",
+   "f": "app/Sources/ClaudeNative/ComposerView.swift",
+   "l": 518,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "4drf9KiQ"
+   ],
+   "c": "Slash commands",
+   "f": "app/Sources/ClaudeNative/ComposerView.swift",
+   "l": 522,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "shared-36",
+   "f": "app/Sources/ClaudeNative/ComposerView.swift",
+   "l": 686,
+   "units": [
+    "_3d4mKf2r54"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [],
+   "c": "shared-21",
+   "f": "app/Sources/ClaudeNative/ComposerView.swift",
+   "l": 1051,
+   "units": [
+    "mLUQPdL_060",
+    "qzNaIzuhQ8k"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "0JVvWiIZ"
+   ],
+   "c": "Launch",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 151,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [
+    "xnY4Bj4g"
+   ],
+   "c": "mcp_reconnect",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 456,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "9GafT2hA"
+   ],
+   "c": "session_id",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 488,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ItdUDXIO"
+   ],
+   "c": "project_id",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 489,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "3qZzUIcg"
+   ],
+   "c": "session_status",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 494,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "M7g_bR1s"
+   ],
+   "c": "permission_mode",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 504,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "T4bJk35Z"
+   ],
+   "c": "parent_tool_use_id",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 509,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "WgTfcdCN"
+   ],
+   "c": "content_block_start",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 514,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "_JexXgzV"
+   ],
+   "c": "tool_name",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 521,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "_BbWpLzx"
+   ],
+   "c": "message_complete",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 523,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "0KVP-BPM"
+   ],
+   "c": "permission_request",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 531,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "3T0F-HZK"
+   ],
+   "c": "permission_resolved",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 539,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "WAEq-Hwl"
+   ],
+   "c": "request_id",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 542,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "2sc0kAPu"
+   ],
+   "c": "turn_complete",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 544,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "G2yBybpK"
+   ],
+   "c": "is_error",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 547,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "56xUwt3e"
+   ],
+   "c": "duration_ms",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 548,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "dX2o8qE0"
+   ],
+   "c": "total_cost_usd",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 549,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "8r6ErSXM"
+   ],
+   "c": "session_error",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 563,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "aab2fYPX"
+   ],
+   "c": "command_lifecycle",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 575,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "GvktdhYf"
+   ],
+   "c": "command_uuid",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 578,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "oE6Qu1uv"
+   ],
+   "c": "rate_limit",
+   "f": "app/Sources/ClaudeNative/DaemonClient.swift",
+   "l": 581,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "nvtF3rZF"
+   ],
+   "c": "Dictation",
+   "f": "app/Sources/ClaudeNative/Dictation.swift",
+   "l": 4,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [],
+   "c": "c6faa370e",
+   "f": "app/Sources/ClaudeNative/Dictation.swift",
+   "l": 6,
+   "units": [
+    "UoSLyx2ptPw",
+    "YmoDt03BqPc",
+    "fBFNrCLING4"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [
+    "AKmf6yRF"
+   ],
+   "c": "voice_stream",
+   "f": "app/Sources/ClaudeNative/Dictation.swift",
+   "l": 11,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ILDcjTJz"
+   ],
+   "c": "Dictation stopped because it heard no words for 1 minute.",
+   "f": "app/Sources/ClaudeNative/Dictation.swift",
+   "l": 154,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "v38DIWZ7"
+   ],
+   "c": "Microphone is in use by another application",
+   "f": "app/Sources/ClaudeNative/Dictation.swift",
+   "l": 228,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "AXwFFg9R"
+   ],
+   "c": "Finish dictating",
+   "f": "app/Sources/ClaudeNative/Dictation.swift",
+   "l": 276,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "XymNu9V2"
+   ],
+   "c": "get_context_usage",
+   "f": "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+   "l": 15,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "fUUj6d0_"
+   ],
+   "c": "file_path",
+   "f": "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+   "l": 35,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "50XLLNdX",
+    "PhJ9Zf_y",
+    "aKMtaULD",
+    "mq-AUiio"
+   ],
+   "c": "This computer",
+   "f": "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+   "l": 60,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "nhFbrya0"
+   ],
+   "c": "Keep awake",
+   "f": "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+   "l": 140,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "nfb20o5F",
+    "uXrWVbJG"
+   ],
+   "c": "Show less",
+   "f": "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+   "l": 265,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "9ZY5Ir2F",
+    "KTitEA_m",
+    "kbHqY6iO"
+   ],
+   "c": "Show more",
+   "f": "app/Sources/ClaudeNative/EnvironmentPanelView.swift",
+   "l": 265,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "aXmC914w"
+   ],
+   "c": "stream_open",
+   "f": "app/Sources/ClaudeNative/FeedBench.swift",
+   "l": 463,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "Bd4cxzWO",
+    "n8sDVhfg"
+   ],
+   "c": "Ran a command",
+   "f": "app/Sources/ClaudeNative/FeedBench.swift",
+   "l": 476,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "ROxfRdWe"
+   ],
+   "c": "tool_row",
+   "f": "app/Sources/ClaudeNative/FeedBench.swift",
+   "l": 479,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "opEcRHHj"
+   ],
+   "c": "stream_end",
+   "f": "app/Sources/ClaudeNative/FeedBench.swift",
+   "l": 556,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [],
+   "c": "cc183b3ab",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 5,
+   "units": [
+    "2RdtU_6Im54",
+    "Md3pCjTTl24",
+    "MxxH9OZTlaE",
+    "cPLM_QKHPng",
+    "pdF8zpMNy6A",
+    "toa4yn-88r8"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [
+    "HeKgjdTA"
+   ],
+   "c": "get_plan",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 69,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "S1DopUeo"
+   ],
+   "c": "Session info is available once the session starts.",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 94,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "a4HdF8TH"
+   ],
+   "c": "Session info is available when Claude finishes this turn.",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 98,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "O29l9tIl"
+   ],
+   "c": "Session info",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 113,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "jmBoGbwp"
+   ],
+   "c": "Account",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 117,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [],
+   "c": "c1c1ec7b9",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 117,
+   "units": [
+    "2RdtU_6Im54"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "4luFQzEE",
+    "gYqdf-EW"
+   ],
+   "c": "Claude Code",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 135,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "5iRlAvPf"
+   ],
+   "c": "Session ID",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 143,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "1z1Z7Dkd"
+   ],
+   "c": "MCP servers",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 146,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "d2LV4LF9"
+   ],
+   "c": "Signed in as",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 150,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "c41507aab",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 173,
+   "units": [
+    "AAzXzESjc2w",
+    "UYrGNixZzQI",
+    "XOsYCwUP15U",
+    "XeO_a_CRsME",
+    "jJo-7C1jB1c",
+    "tDQS7FmsrrA",
+    "tJkBVWbplRc",
+    "vGTEazpL9nY"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [
+    "sFX2bk_5"
+   ],
+   "c": "Extra high",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 175,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "cd19fedd2",
+   "f": "app/Sources/ClaudeNative/HostSettingsViews.swift",
+   "l": 3,
+   "units": [
+    "bQmnB_pCgBM"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [
+    "DHF3RDHX"
+   ],
+   "c": "update_settings",
+   "f": "app/Sources/ClaudeNative/HostSettingsViews.swift",
+   "l": 6,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "SS_Kyqt1"
+   ],
+   "c": "get_settings",
+   "f": "app/Sources/ClaudeNative/HostSettingsViews.swift",
+   "l": 8,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "uy5Q_d-H"
+   ],
+   "c": "reload_output_styles",
+   "f": "app/Sources/ClaudeNative/HostSettingsViews.swift",
+   "l": 8,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "yGRm0sTq"
+   ],
+   "c": "Output style",
+   "f": "app/Sources/ClaudeNative/HostSettingsViews.swift",
+   "l": 23,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "3nj14O-g"
+   ],
+   "c": "How Claude structures its responses in Code sessions. Applies to new sessions; t",
+   "f": "app/Sources/ClaudeNative/HostSettingsViews.swift",
+   "l": 24,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "cc183b3ab",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 4,
+   "units": [
+    "2RdtU_6Im54",
+    "Md3pCjTTl24",
+    "MxxH9OZTlaE",
+    "cPLM_QKHPng",
+    "pdF8zpMNy6A",
+    "toa4yn-88r8"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [
+    "Zn59xyXh"
+   ],
+   "c": "Ask a quick side question without adding to the session",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 25,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "mea9xVdr"
+   ],
+   "c": "Rename this session",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 30,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "SgP-3MyG"
+   ],
+   "c": "Rewind the session to an earlier message",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 31,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "i6xYGrJz"
+   ],
+   "c": "Edit CLAUDE.md files",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 40,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Y9z8-7P4"
+   ],
+   "c": "Browse and manage your skills",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 41,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "zyeBTtS1"
+   ],
+   "c": "Open Claude Code settings",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 42,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "pgpugbmM"
+   ],
+   "c": "Open Claude Code sandbox settings",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 45,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "jcXd7GL-"
+   ],
+   "c": "Change the permission mode",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 46,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "OYchJxku"
+   ],
+   "c": "Set the model for this session",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 53,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "xdLv3pRN"
+   ],
+   "c": "Set the effort level for this session",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 54,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Mfp6YKZ6"
+   ],
+   "c": "Fork this session into a new one",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 57,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "bptUylaX"
+   ],
+   "c": "Get help and support",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 61,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "KgfP-46P"
+   ],
+   "c": "Show plan usage and rate limits",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 62,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Fg7bByau"
+   ],
+   "c": "Show context usage or set when auto-compact runs",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 63,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "hzfPFeO3"
+   ],
+   "c": "Set the appearance (system, light, or dark)",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 66,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "8QVrA6NF"
+   ],
+   "c": "Browse workflow history (running and completed)",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 69,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "mOqSSvQJ"
+   ],
+   "c": "Search and continue a Claude Code session from this computer",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 73,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "LFlwgu1-"
+   ],
+   "c": "Add another folder to this session",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 76,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "AkwHlpU6"
+   ],
+   "c": "Set the output style for this session",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 77,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "PfjOzpMJ"
+   ],
+   "c": "Let Claude consult a stronger model at key moments",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 80,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "0JVvWiIZ"
+   ],
+   "c": "Launch",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 84,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [
+    "GuW-Ysw5"
+   ],
+   "c": "Launch a remote Ultrareview session for this repository",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 84,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "MxWmnwmX"
+   ],
+   "c": "Send feedback, report a bug, or share your session",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 87,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Mz-vo5TE"
+   ],
+   "c": "Move this session to a new working directory",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 91,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "830KcGLp",
+    "BDQ_XHzk",
+    "DwQVJq0b",
+    "uxuyHp0V"
+   ],
+   "c": "Claude in Chrome",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 96,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "1uicc8PC",
+    "fyCItxMY"
+   ],
+   "c": "Remote Control",
+   "f": "app/Sources/ClaudeNative/HostSlash.swift",
+   "l": 97,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "c360a9e1c",
+   "f": "app/Sources/ClaudeNative/HostSlashSession.swift",
+   "l": 6,
+   "units": [
+    "GLn04Eyt5l8"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "1WcRRORB"
+   ],
+   "c": "Claude is still replying. Send /copy when the reply is done.",
+   "f": "app/Sources/ClaudeNative/HostSlashSession.swift",
+   "l": 113,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "1SfLOlbI"
+   ],
+   "c": "Reply copied to clipboard.",
+   "f": "app/Sources/ClaudeNative/HostSlashSession.swift",
+   "l": 127,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "O8TXIXu_"
+   ],
+   "c": "Context settings work once this session starts. Send your first message to start",
+   "f": "app/Sources/ClaudeNative/HostSlashSession.swift",
+   "l": 160,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "i4Lr6wxN"
+   ],
+   "c": "apply_flag_settings",
+   "f": "app/Sources/ClaudeNative/HostSlashSession.swift",
+   "l": 192,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "SS_Kyqt1"
+   ],
+   "c": "get_settings",
+   "f": "app/Sources/ClaudeNative/HostSlashSession.swift",
+   "l": 193,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "RONifCDj",
+    "eSQ4LFDd",
+    "vFIZ_zJZ"
+   ],
+   "c": "Add folder",
+   "f": "app/Sources/ClaudeNative/HostSlashSession.swift",
+   "l": 207,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "y_rC4-Wv"
+   ],
+   "c": "Output styles work once this session starts. Send your first message to start it",
+   "f": "app/Sources/ClaudeNative/HostSlashSession.swift",
+   "l": 261,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "8SnPU9bl"
+   ],
+   "c": "Let Claude consult a stronger model at key moments.",
+   "f": "app/Sources/ClaudeNative/HostSlashSession.swift",
+   "l": 298,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "R9_KMoxx"
+   ],
+   "c": "Advisor model",
+   "f": "app/Sources/ClaudeNative/HostSlashSession.swift",
+   "l": 300,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "kiCBnSq9"
+   ],
+   "c": "Choose a model",
+   "f": "app/Sources/ClaudeNative/HostSlashSession.swift",
+   "l": 301,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "yGRm0sTq"
+   ],
+   "c": "Output style",
+   "f": "app/Sources/ClaudeNative/HostSlashSession.swift",
+   "l": 340,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "O29l9tIl"
+   ],
+   "c": "Session info",
+   "f": "app/Sources/ClaudeNative/HostViews.swift",
+   "l": 16,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Nz0gIlMh"
+   ],
+   "c": "Copy session info",
+   "f": "app/Sources/ClaudeNative/HostViews.swift",
+   "l": 20,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "5iRlAvPf"
+   ],
+   "c": "Session ID",
+   "f": "app/Sources/ClaudeNative/HostViews.swift",
+   "l": 37,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "PTR90TMP"
+   ],
+   "c": "display_name",
+   "f": "app/Sources/ClaudeNative/HostViews.swift",
+   "l": 153,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "uy5Q_d-H"
+   ],
+   "c": "reload_output_styles",
+   "f": "app/Sources/ClaudeNative/HostWatch.swift",
+   "l": 7,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "Y1CfNSYo"
+   ],
+   "c": "reload_plugins",
+   "f": "app/Sources/ClaudeNative/HostWatch.swift",
+   "l": 7,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "9D1P7y6y"
+   ],
+   "c": "reload_skills",
+   "f": "app/Sources/ClaudeNative/HostWatch.swift",
+   "l": 7,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "twJuEDb3"
+   ],
+   "c": "set_max_thinking_tokens",
+   "f": "app/Sources/ClaudeNative/HostWatch.swift",
+   "l": 31,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "pBXUdtfk"
+   ],
+   "c": "Previous image",
+   "f": "app/Sources/ClaudeNative/ImageLightbox.swift",
+   "l": 183,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "tU6BPxw_"
+   ],
+   "c": "Next image",
+   "f": "app/Sources/ClaudeNative/ImageLightbox.swift",
+   "l": 190,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "c1bda80f2",
+   "f": "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+   "l": 6,
+   "units": [
+    "oxE8k0gcNI8"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [],
+   "c": "cde7c3a92",
+   "f": "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+   "l": 6,
+   "units": [
+    "11K_63-RkdE",
+    "5antvpnf41Q",
+    "H9c4OUN8Zi4",
+    "NPtGjqB4WhI",
+    "QXx9ycsjWSQ",
+    "cbAOycjQ4nA",
+    "k80_DxNn_j8",
+    "yJtnPazDv8E",
+    "ydp6mLf5znM"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [],
+   "c": "ce8e3a8c1",
+   "f": "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+   "l": 6,
+   "units": [
+    "psSpQX9ZfYg"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [
+    "Ko3G0-fh"
+   ],
+   "c": "New York",
+   "f": "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+   "l": 336,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Pl8UIAdr"
+   ],
+   "c": "Mermaid diagram",
+   "f": "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+   "l": 721,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "cc43287c9",
+   "f": "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+   "l": 878,
+   "units": [
+    "HfjGYdtXNUY",
+    "VtGvtSrxK84",
+    "W8cLYOxVs0o",
+    "fJPfg8ekx2A"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [],
+   "c": "c9a7cd7a4",
+   "f": "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+   "l": 880,
+   "units": [
+    "0oKnJsQ7MDU",
+    "AJFAZzZ-Q8I",
+    "lq_jZYqI4KA"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [],
+   "c": "ccc416cfd",
+   "f": "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+   "l": 881,
+   "units": [
+    "Beoi63Rz3Xc",
+    "C23FbcT7HCM",
+    "TptOTRlsiO8",
+    "VtGvtSrxK84",
+    "fz4bYPLX3AE",
+    "gAuq5jn2b0c",
+    "nl3slAFuWmU"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [],
+   "c": "c1c1ec7b9",
+   "f": "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+   "l": 940,
+   "units": [
+    "Lb-xMEdcymk",
+    "QSf8F9McvhY"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "7fNoCiZ_"
+   ],
+   "c": "data-cds",
+   "f": "app/Sources/ClaudeNative/Interaction.swift",
+   "l": 547,
+   "units": [],
+   "via": "attr"
+  },
+  {
+   "anchors": [
+    "Zs5Cg_46"
+   ],
+   "c": "data-cds=Switch",
+   "f": "app/Sources/ClaudeNative/Interaction.swift",
+   "l": 547,
+   "units": [],
+   "via": "attr"
+  },
+  {
+   "anchors": [
+    "fP1Z2Iru"
+   ],
+   "c": "mcp_status",
+   "f": "app/Sources/ClaudeNative/MCPServers.swift",
+   "l": 8,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [],
+   "c": "c9081d688",
+   "f": "app/Sources/ClaudeNative/MCPServers.swift",
+   "l": 33,
+   "units": [
+    "8L_lQubBf4E",
+    "Ekagvr4dd8w",
+    "JNyVVoz-gEs",
+    "VuHlVEINM_w",
+    "ZHGkT3dSeF8",
+    "_KF0Cq3A-Ek",
+    "aenGlR8OWRg",
+    "kwc6OEKjU4w",
+    "mH6QOEEAuAE"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [],
+   "c": "caa47d26c",
+   "f": "app/Sources/ClaudeNative/MCPServers.swift",
+   "l": 53,
+   "units": [
+    "3fg7ghAPKio",
+    "4yKpYwxc5fs",
+    "8yXjpV5Bql8",
+    "9zit93AjgS0",
+    "aHaO9g7idBU",
+    "irqccvbaQw8",
+    "qkWdLufsmc0",
+    "uZUS-ciYLcQ",
+    "v6AJERsndfY"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [
+    "D-xXvZKB"
+   ],
+   "c": "Clear authentication",
+   "f": "app/Sources/ClaudeNative/MCPServers.swift",
+   "l": 155,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "xnY4Bj4g"
+   ],
+   "c": "mcp_reconnect",
+   "f": "app/Sources/ClaudeNative/MCPServers.swift",
+   "l": 258,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "YzhNjpet"
+   ],
+   "c": "mcp_toggle",
+   "f": "app/Sources/ClaudeNative/MCPServers.swift",
+   "l": 297,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "fLNziiSA"
+   ],
+   "c": "mcp_clear_auth",
+   "f": "app/Sources/ClaudeNative/MCPServers.swift",
+   "l": 313,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [],
+   "c": "ce38f2fa6",
+   "f": "app/Sources/ClaudeNative/MCPServers.swift",
+   "l": 325,
+   "units": [
+    "0yaWiSuMQLw",
+    "5BCLrqAMSFs",
+    "5S6jhDxgUtM",
+    "9Mdqz5TVl_E",
+    "X1ggMnt8QAw",
+    "X3LPua9zlUs",
+    "fQZ3ESDKStA",
+    "idbZfhKaNsU",
+    "j6OUGM_JzEA",
+    "q5g4bPOIHDs",
+    "tS94PbmpZbg",
+    "ukv9cCg35lw"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [
+    "dDBs-Vj-"
+   ],
+   "c": "mcp_authenticate",
+   "f": "app/Sources/ClaudeNative/MCPServers.swift",
+   "l": 327,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "xrrOOYmD"
+   ],
+   "c": "mcp_oauth_callback_url",
+   "f": "app/Sources/ClaudeNative/MCPServers.swift",
+   "l": 328,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ZhfpLZvE"
+   ],
+   "c": "mcp_read_resource",
+   "f": "app/Sources/ClaudeNative/MCPServers.swift",
+   "l": 391,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "uVRYgxAV"
+   ],
+   "c": "mcp_set_servers",
+   "f": "app/Sources/ClaudeNative/MCPServers.swift",
+   "l": 399,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "RC7pTmg4"
+   ],
+   "c": "set_mcp_permission_mode_override",
+   "f": "app/Sources/ClaudeNative/MCPServers.swift",
+   "l": 407,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "3pFFJrr7"
+   ],
+   "c": "channel_enable",
+   "f": "app/Sources/ClaudeNative/MCPServers.swift",
+   "l": 413,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [],
+   "c": "cff0db614",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 5,
+   "units": [
+    "PRFBPIFBoQQ",
+    "bk232LPVDzo"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "D-xXvZKB"
+   ],
+   "c": "Clear authentication",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 48,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "vmSzCTYD"
+   ],
+   "c": "The stored credentials for this server are revoked and deleted. You can authenti",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 52,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "DopYDY_8"
+   ],
+   "c": "All servers",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 64,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "1z1Z7Dkd"
+   ],
+   "c": "MCP servers",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 76,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "0KDlvCX1"
+   ],
+   "c": "Manage connectors",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 96,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "djUySh-D"
+   ],
+   "c": "Reload servers",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 99,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "iWPs7qAk"
+   ],
+   "c": "Available when the current turn finishes",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 102,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "2LvOuirC",
+    "EhDq8Y-7",
+    "ITXXz6mN",
+    "InuMDawT",
+    "KqodiFR4",
+    "Ljyzdye0",
+    "Q_1dU_8H",
+    "Qy5quaRA",
+    "X-qCFQ-R",
+    "ivNV5TFN",
+    "lgNBQmNI",
+    "mWSuW6ef"
+   ],
+   "c": "Try again",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 117,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "vPwH5KHB"
+   ],
+   "c": "Connect apps to give Claude more tools in this session.",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 132,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "WZrENa_H"
+   ],
+   "c": "Turned off",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 229,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "caa47d26c",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 310,
+   "units": [
+    "9zit93AjgS0",
+    "qkWdLufsmc0"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "HgEJaynZ"
+   ],
+   "c": "Needs authentication",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 383,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "zZ1hjQQH"
+   ],
+   "c": "Failed to connect",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 385,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "P9pC5oHV"
+   ],
+   "c": "Configured in your Claude Code user settings (~/.claude.json)",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 396,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "vbOrW6d3"
+   ],
+   "c": "Configured for this project in your Claude Code settings (~/.claude.json)",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 397,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Im70KWN-"
+   ],
+   "c": "Managed by your organization",
+   "f": "app/Sources/ClaudeNative/MCPServersDialog.swift",
+   "l": 398,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "QByqkeKQ"
+   ],
+   "c": "Visual Studio Code",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 510,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "0fdFIpmV"
+   ],
+   "c": "Mark as read",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 525,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "WbRTYzPR"
+   ],
+   "c": "Mark as unread",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 525,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "a864LxzN"
+   ],
+   "c": "Move to section",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 549,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "27MCHYVs",
+    "KriYOgBH"
+   ],
+   "c": "Transcript view",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 572,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "5flS9kOf",
+    "7Sc0Oo6W"
+   ],
+   "c": "Keep computer awake",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 585,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "cf74bc599",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 779,
+   "units": [
+    "CyKXiCiJV-c"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "penclhSb"
+   ],
+   "c": "max-h-full max-w-[320px] min-w-[232px] overflow-y-auto py-sm rounded-lg w-max",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 783,
+   "units": [],
+   "via": "class"
+  },
+  {
+   "anchors": [
+    "wz8QqBV3"
+   ],
+   "c": "Session chapters",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 819,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "HnrvMkSW"
+   ],
+   "c": "Choose folder…",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 920,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Yc5gNrek"
+   ],
+   "c": "Choose environment",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 932,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "hQgCiRBN",
+    "pk8bFb35"
+   ],
+   "c": "Rename session",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 1019,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Ntk89Y9o",
+    "Qf0aoa_x"
+   ],
+   "c": "New session",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 1084,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "kLdcGrTT"
+   ],
+   "c": "Open folder…",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 1085,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "-gAgjUdB"
+   ],
+   "c": "Keyboard shortcuts",
+   "f": "app/Sources/ClaudeNative/MainWindowView.swift",
+   "l": 1087,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "c33497182",
+   "f": "app/Sources/ClaudeNative/MemoryDialog.swift",
+   "l": 4,
+   "units": [
+    "B7mQ9PuyPEE",
+    "FngF3BW698E",
+    "LYwnGKqBtK8",
+    "M9xY35VxiCs",
+    "cn7t6NYfdmM"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [
+    "M1YDBN_k",
+    "yEh5CKEa"
+   ],
+   "c": "Discard unsaved changes?",
+   "f": "app/Sources/ClaudeNative/MemoryDialog.swift",
+   "l": 141,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "RA5n9L1l",
+    "ysIyS1Sy"
+   ],
+   "c": "Keep editing",
+   "f": "app/Sources/ClaudeNative/MemoryDialog.swift",
+   "l": 142,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "1UktD0Ha",
+    "NKAEomsN"
+   ],
+   "c": "Memory files",
+   "f": "app/Sources/ClaudeNative/MemoryDialog.swift",
+   "l": 159,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "OHH5Hy-d"
+   ],
+   "c": "No memory files yet.",
+   "f": "app/Sources/ClaudeNative/MemoryDialog.swift",
+   "l": 164,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Im70KWN-"
+   ],
+   "c": "Managed by your organization",
+   "f": "app/Sources/ClaudeNative/MemoryDialog.swift",
+   "l": 206,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "WJrql-Bz"
+   ],
+   "c": "view only",
+   "f": "app/Sources/ClaudeNative/MemoryDialog.swift",
+   "l": 206,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "cB-sAa0s",
+    "q5br1v9_"
+   ],
+   "c": "Open in files pane",
+   "f": "app/Sources/ClaudeNative/MemoryDialog.swift",
+   "l": 212,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "fRNUsqPd"
+   ],
+   "c": "not created yet",
+   "f": "app/Sources/ClaudeNative/MemoryDialog.swift",
+   "l": 227,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "7VlbQmxp"
+   ],
+   "c": "Create file",
+   "f": "app/Sources/ClaudeNative/MemoryDialog.swift",
+   "l": 229,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "kEB6oQaX"
+   ],
+   "c": "in_progress",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 7,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [],
+   "c": "c1c1ec7b9",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 164,
+   "units": [
+    "H4Db5LIsIQI",
+    "f12dcxY10UI",
+    "ny9le_rSLPQ"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "jt3JLKtm"
+   ],
+   "c": "side_session",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 194,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "M2_s2wzR"
+   ],
+   "c": "task_notification",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 198,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "iCiJxbTX"
+   ],
+   "c": "[Request interrupted by user",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 200,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "ce60b45fd",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 202,
+   "units": [
+    "W-Hf57-Mq2U",
+    "qhKCs0rEB80",
+    "sFwP9OPfO-E"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [],
+   "c": "c06cf64bb",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 202,
+   "units": [
+    "Vz5yo-YCD50"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "WsvhhsCV"
+   ],
+   "c": "read_me",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 243,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "fUUj6d0_"
+   ],
+   "c": "file_path",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 246,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "g7OnMfoY"
+   ],
+   "c": "show_widget",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 250,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "aL8sQcAs"
+   ],
+   "c": "widget_code",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 251,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "1HklKWEj"
+   ],
+   "c": "wrap_up",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 268,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "IOkS2-Qw"
+   ],
+   "c": "recap_only",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 279,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "O2-6vXfT"
+   ],
+   "c": "update_plan",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 286,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "3UK1ccBZ"
+   ],
+   "c": "mark_chapter",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 297,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "p5ax2FrU"
+   ],
+   "c": "subagent_type",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 309,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "4w7U_nEw"
+   ],
+   "c": "run_in_background",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 312,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "PmrGg2d-"
+   ],
+   "c": "notebook_path",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 347,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "-pxajmiL"
+   ],
+   "c": "tool_use",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 414,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "AdeNKYlp",
+    "ZVGmkpGQ"
+   ],
+   "c": "Just now",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 524,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Y0sEqtJf",
+    "cfR5CJcI"
+   ],
+   "c": "Thought process",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 545,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "0pl82C_d"
+   ],
+   "c": "new_string",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 559,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "WxKuYkRk"
+   ],
+   "c": "old_string",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 559,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [],
+   "c": "c3a6295ec",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 1261,
+   "units": [
+    "JZVMsWjxlT0"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [],
+   "c": "cb6930dae",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 1261,
+   "units": [
+    "awsVRFk9pBI",
+    "eDPDlEFFgEM",
+    "mBIEZUCKQFg"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [],
+   "c": "c19e90103",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 1357,
+   "units": [
+    "3D8LqeVw1QE",
+    "LKT28qEcegc",
+    "YOm8wt4xDZ4"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "WKCVOaZS",
+    "ixqzTLdO",
+    "nsFgVCJl"
+   ],
+   "c": "Copy code",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 1364,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "NIHUvZ2d"
+   ],
+   "c": "Copy message",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 1605,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "KxPMOP5a"
+   ],
+   "c": "Fork session",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 1608,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "_YVRvYTW"
+   ],
+   "c": "Pin session",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 1614,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "cd19fedd2",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 1646,
+   "units": [
+    "bQmnB_pCgBM"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [
+    "jEG-YcyR"
+   ],
+   "c": "data-transcript-width",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 1647,
+   "units": [],
+   "via": "attr"
+  },
+  {
+   "anchors": [],
+   "c": "c360a9e1c",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 1659,
+   "units": [
+    "MJe51_bA1jA",
+    "pUdtTlfHKqI"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "MBo0jOUe"
+   ],
+   "c": "Longer than usual",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 1919,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "xJ8ROwLk"
+   ],
+   "c": "Desktop app",
+   "f": "app/Sources/ClaudeNative/ModalsView.swift",
+   "l": 14,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "fTVpHacu"
+   ],
+   "c": "Default transcript view",
+   "f": "app/Sources/ClaudeNative/ModalsView.swift",
+   "l": 146,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "jhPTXVUE"
+   ],
+   "c": "Transcript width",
+   "f": "app/Sources/ClaudeNative/ModalsView.swift",
+   "l": 182,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "5flS9kOf",
+    "7Sc0Oo6W"
+   ],
+   "c": "Keep computer awake",
+   "f": "app/Sources/ClaudeNative/ModalsView.swift",
+   "l": 254,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "y6aOK8tI"
+   ],
+   "c": "Navigation",
+   "f": "app/Sources/ClaudeNative/ModalsView.swift",
+   "l": 302,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [
+    "nvtF3rZF"
+   ],
+   "c": "Dictation",
+   "f": "app/Sources/ClaudeNative/ModalsView.swift",
+   "l": 318,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [
+    "-gAgjUdB"
+   ],
+   "c": "Keyboard shortcuts",
+   "f": "app/Sources/ClaudeNative/ModalsView.swift",
+   "l": 339,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "uK9Rq2YH"
+   ],
+   "c": "model_selector",
+   "f": "app/Sources/ClaudeNative/ModelCatalog.swift",
+   "l": 6,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "3kx26ka4"
+   ],
+   "c": "fast_mode",
+   "f": "app/Sources/ClaudeNative/ModelCatalog.swift",
+   "l": 130,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "wPgWf5I5"
+   ],
+   "c": "disabled_reason",
+   "f": "app/Sources/ClaudeNative/ModelCatalog.swift",
+   "l": 137,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "6198d8ai"
+   ],
+   "c": "cancel_async_message",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 21,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "aab2fYPX"
+   ],
+   "c": "command_lifecycle",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 21,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ItdUDXIO"
+   ],
+   "c": "project_id",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 83,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "3OL4DSHa"
+   ],
+   "c": "session_count",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 85,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "9GafT2hA"
+   ],
+   "c": "session_id",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 127,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "CU_N-Qz3"
+   ],
+   "c": "project_name",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 130,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "M7g_bR1s"
+   ],
+   "c": "permission_mode",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 134,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "MIinSbEr"
+   ],
+   "c": "parent_session_id",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 135,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "pxMKyrYz"
+   ],
+   "c": "created_at",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 138,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "cmCo1eVw"
+   ],
+   "c": "pr_count",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 141,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "g8sw_l_b"
+   ],
+   "c": "is_archived",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 144,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "7QnZIyJE"
+   ],
+   "c": "updated_at",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 146,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "SRhH_8DR"
+   ],
+   "c": "sort_by",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 169,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "f13xWCNc"
+   ],
+   "c": "group_by",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 171,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "JJ4oWdUw"
+   ],
+   "c": "tool_use_id",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 312,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "G2yBybpK"
+   ],
+   "c": "is_error",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 314,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "-pxajmiL"
+   ],
+   "c": "tool_use",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 327,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "Rg2PJJSL"
+   ],
+   "c": "tool_result",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 332,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "T4bJk35Z"
+   ],
+   "c": "parent_tool_use_id",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 396,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "WAEq-Hwl"
+   ],
+   "c": "request_id",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 414,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "_JexXgzV"
+   ],
+   "c": "tool_name",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 416,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "PTR90TMP"
+   ],
+   "c": "display_name",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 418,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ERt_wK91"
+   ],
+   "c": "subscription_type",
+   "f": "app/Sources/ClaudeNative/Models.swift",
+   "l": 499,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "8b0eJ8Q2"
+   ],
+   "c": "Toast",
+   "f": "app/Sources/ClaudeNative/Overlays.swift",
+   "l": 11,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [
+    "UHsyND-2",
+    "oXw5xO1C"
+   ],
+   "c": "Always allow",
+   "f": "app/Sources/ClaudeNative/PermissionBannerView.swift",
+   "l": 66,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "fUUj6d0_"
+   ],
+   "c": "file_path",
+   "f": "app/Sources/ClaudeNative/PermissionBannerView.swift",
+   "l": 109,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "l5EMPP2_"
+   ],
+   "c": "rewind_files",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 6,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "uRozsj5p"
+   ],
+   "c": "rewind_conversation",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 8,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "k2K86kGT"
+   ],
+   "c": "Code and conversation",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 22,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "PCNsKTES"
+   ],
+   "c": "Conversation only",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 23,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "bDBs2ddl"
+   ],
+   "c": "Code only",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 24,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "XhEzfsr6"
+   ],
+   "c": "Rewind is unavailable while Claude is working",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 101,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "ZrvGcp8i"
+   ],
+   "c": "Edit is unavailable while Claude is working.",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 102,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Zy5_QUOu"
+   ],
+   "c": "dry_run",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 151,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "vOoHnG7B"
+   ],
+   "c": "Code restored",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 191,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "rBZC6qIE"
+   ],
+   "c": "Rewind and send this edit?",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 226,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "wsDssnwh"
+   ],
+   "c": "Rewind to this message?",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 226,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "0LciqiqB"
+   ],
+   "c": "Your edit replaces the original message and takes everything after it out of the",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 228,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "if2CM1JS"
+   ],
+   "c": "Rewind and send",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 238,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "SvrWG2Eb"
+   ],
+   "c": "bg-neutral px-lg py-md rounded-card text-heading",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 247,
+   "units": [],
+   "via": "class"
+  },
+  {
+   "anchors": [
+    "ujHnYT0L"
+   ],
+   "c": "Takes this message and everything after it out of the conversation.",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 299,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "B8xDSNlw"
+   ],
+   "c": "This rewinds only the conversation, not your files.",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 302,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "KbQL44pT"
+   ],
+   "c": "These files are replaced or deleted. Later changes to them are lost, including y",
+   "f": "app/Sources/ClaudeNative/Rewind.swift",
+   "l": 334,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "ZaFB3FWL"
+   ],
+   "c": "O8rEfJhp62",
+   "f": "app/Sources/ClaudeNative/RewindPicker.swift",
+   "l": 5,
+   "units": [],
+   "via": "i18n"
+  },
+  {
+   "anchors": [
+    "3C1qr2Gl"
+   ],
+   "c": "Oh8plICBtw",
+   "f": "app/Sources/ClaudeNative/RewindPicker.swift",
+   "l": 5,
+   "units": [],
+   "via": "i18n"
+  },
+  {
+   "anchors": [
+    "OMpy8Oeq"
+   ],
+   "c": "ew8PW2k7VZ",
+   "f": "app/Sources/ClaudeNative/RewindPicker.swift",
+   "l": 5,
+   "units": [],
+   "via": "i18n"
+  },
+  {
+   "anchors": [],
+   "c": "ce21b32e2",
+   "f": "app/Sources/ClaudeNative/RewindPicker.swift",
+   "l": 5,
+   "units": [
+    "3dszMbmS_B4",
+    "gMEQjyfOkSY"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "XhEzfsr6"
+   ],
+   "c": "Rewind is unavailable while Claude is working",
+   "f": "app/Sources/ClaudeNative/RewindPicker.swift",
+   "l": 31,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "3C1qr2Gl"
+   ],
+   "c": "Restore the session to an earlier message.",
+   "f": "app/Sources/ClaudeNative/RewindPicker.swift",
+   "l": 55,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "OMpy8Oeq"
+   ],
+   "c": "Nothing to rewind to yet",
+   "f": "app/Sources/ClaudeNative/RewindPicker.swift",
+   "l": 58,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "c1c1ec7b9",
+   "f": "app/Sources/ClaudeNative/RewindUndo.swift",
+   "l": 4,
+   "units": [
+    "yqMWhMoOANM"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "YGu00TSs"
+   ],
+   "c": "8l4p7Zweml",
+   "f": "app/Sources/ClaudeNative/RewindUndo.swift",
+   "l": 5,
+   "units": [],
+   "via": "i18n"
+  },
+  {
+   "anchors": [
+    "nl2AInr3"
+   ],
+   "c": "im2F2fpm1Z",
+   "f": "app/Sources/ClaudeNative/RewindUndo.swift",
+   "l": 5,
+   "units": [],
+   "via": "i18n"
+  },
+  {
+   "anchors": [
+    "su1UhiWA"
+   ],
+   "c": "uZwjel6reg",
+   "f": "app/Sources/ClaudeNative/RewindUndo.swift",
+   "l": 5,
+   "units": [],
+   "via": "i18n"
+  },
+  {
+   "anchors": [
+    "4WcvrzS5"
+   ],
+   "c": "zsWxNXrClX",
+   "f": "app/Sources/ClaudeNative/RewindUndo.swift",
+   "l": 5,
+   "units": [],
+   "via": "i18n"
+  },
+  {
+   "anchors": [
+    "nl2AInr3"
+   ],
+   "c": "Redo rewind",
+   "f": "app/Sources/ClaudeNative/RewindUndo.swift",
+   "l": 13,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "su1UhiWA"
+   ],
+   "c": "Undo rewind",
+   "f": "app/Sources/ClaudeNative/RewindUndo.swift",
+   "l": 13,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "cdD-iftT"
+   ],
+   "c": "Brings back the messages this rewind took out of the conversation. The ones from",
+   "f": "app/Sources/ClaudeNative/RewindUndo.swift",
+   "l": 16,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "TRdbWPRz"
+   ],
+   "c": "Brings back the messages this rewind took out of the conversation. Your files st",
+   "f": "app/Sources/ClaudeNative/RewindUndo.swift",
+   "l": 17,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "4WcvrzS5"
+   ],
+   "c": "Rewound here",
+   "f": "app/Sources/ClaudeNative/RewindUndo.swift",
+   "l": 35,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "9GafT2hA"
+   ],
+   "c": "session_id",
+   "f": "app/Sources/ClaudeNative/RewindUndo.swift",
+   "l": 54,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "dV5qbJiU"
+   ],
+   "c": "background_tasks",
+   "f": "app/Sources/ClaudeNative/RunInBackgroundButton.swift",
+   "l": 4,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "-pxajmiL"
+   ],
+   "c": "tool_use",
+   "f": "app/Sources/ClaudeNative/RunInBackgroundButton.swift",
+   "l": 4,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [],
+   "c": "cb6930dae",
+   "f": "app/Sources/ClaudeNative/RunInBackgroundButton.swift",
+   "l": 4,
+   "units": [
+    "7mssT8vmPBs",
+    "C5_Sj1FE-LI"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "0_fJQPDh"
+   ],
+   "c": "task_started",
+   "f": "app/Sources/ClaudeNative/RunInBackgroundButton.swift",
+   "l": 8,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "_Cssfwb7"
+   ],
+   "c": "Run in background",
+   "f": "app/Sources/ClaudeNative/RunInBackgroundButton.swift",
+   "l": 29,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "DHF3RDHX"
+   ],
+   "c": "update_settings",
+   "f": "app/Sources/ClaudeNative/SandboxSetting.swift",
+   "l": 8,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ZQEb9X3Z"
+   ],
+   "c": "Local sandbox",
+   "f": "app/Sources/ClaudeNative/SandboxSetting.swift",
+   "l": 67,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "oohi_zMb"
+   ],
+   "c": "Runs commands from Claude Code in an isolated sandbox. Applies to new sessions.",
+   "f": "app/Sources/ClaudeNative/SandboxSetting.swift",
+   "l": 68,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Im70KWN-"
+   ],
+   "c": "Managed by your organization",
+   "f": "app/Sources/ClaudeNative/SandboxSetting.swift",
+   "l": 75,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "l5smJgFj"
+   ],
+   "c": "get_sandbox_dialog",
+   "f": "app/Sources/ClaudeNative/SandboxSetting.swift",
+   "l": 99,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "XL8XpGMm"
+   ],
+   "c": "message_uuid",
+   "f": "app/Sources/ClaudeNative/Search.swift",
+   "l": 37,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ItdUDXIO"
+   ],
+   "c": "project_id",
+   "f": "app/Sources/ClaudeNative/Search.swift",
+   "l": 37,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "9GafT2hA"
+   ],
+   "c": "session_id",
+   "f": "app/Sources/ClaudeNative/Search.swift",
+   "l": 37,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "CU_N-Qz3"
+   ],
+   "c": "project_name",
+   "f": "app/Sources/ClaudeNative/Search.swift",
+   "l": 38,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "CKh7I6W5"
+   ],
+   "c": "project_ids",
+   "f": "app/Sources/ClaudeNative/Search.swift",
+   "l": 75,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "zrlzrOLY"
+   ],
+   "c": "session_ids",
+   "f": "app/Sources/ClaudeNative/Search.swift",
+   "l": 75,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "GfHzU9Xh"
+   ],
+   "c": "include_archived",
+   "f": "app/Sources/ClaudeNative/Search.swift",
+   "l": 76,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "YzVCxboB"
+   ],
+   "c": "list_sessions",
+   "f": "app/Sources/ClaudeNative/Search.swift",
+   "l": 127,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "O-nurMve"
+   ],
+   "c": "This project",
+   "f": "app/Sources/ClaudeNative/Search.swift",
+   "l": 424,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "VH2mRVFz"
+   ],
+   "c": "Previous match",
+   "f": "app/Sources/ClaudeNative/Search.swift",
+   "l": 713,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "LkcNImey"
+   ],
+   "c": "Next match",
+   "f": "app/Sources/ClaudeNative/Search.swift",
+   "l": 714,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "UCkRCOLE"
+   ],
+   "c": "has_more",
+   "f": "app/Sources/ClaudeNative/SearchMock.swift",
+   "l": 16,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ItdUDXIO"
+   ],
+   "c": "project_id",
+   "f": "app/Sources/ClaudeNative/SearchMock.swift",
+   "l": 39,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "9GafT2hA"
+   ],
+   "c": "session_id",
+   "f": "app/Sources/ClaudeNative/SearchMock.swift",
+   "l": 39,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "XL8XpGMm"
+   ],
+   "c": "message_uuid",
+   "f": "app/Sources/ClaudeNative/SearchMock.swift",
+   "l": 40,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "CU_N-Qz3"
+   ],
+   "c": "project_name",
+   "f": "app/Sources/ClaudeNative/SearchMock.swift",
+   "l": 41,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "CKh7I6W5"
+   ],
+   "c": "project_ids",
+   "f": "app/Sources/ClaudeNative/SearchMock.swift",
+   "l": 104,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "zrlzrOLY"
+   ],
+   "c": "session_ids",
+   "f": "app/Sources/ClaudeNative/SearchMock.swift",
+   "l": 105,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "GfHzU9Xh"
+   ],
+   "c": "include_archived",
+   "f": "app/Sources/ClaudeNative/SearchMock.swift",
+   "l": 109,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [],
+   "c": "c91441d19",
+   "f": "app/Sources/ClaudeNative/SelectionPill.swift",
+   "l": 6,
+   "units": [
+    "mRDK44fopuU"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [],
+   "c": "cc43287c9",
+   "f": "app/Sources/ClaudeNative/SelectionPill.swift",
+   "l": 6,
+   "units": [
+    "HkJc9edaQI0",
+    "x9fER9mhvwQ"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "UK9EanH7"
+   ],
+   "c": "Ask in side chat",
+   "f": "app/Sources/ClaudeNative/SelectionPill.swift",
+   "l": 174,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "OKr6LB4L"
+   ],
+   "c": "Dictate a reply",
+   "f": "app/Sources/ClaudeNative/SelectionPill.swift",
+   "l": 185,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "MYWhZhea"
+   ],
+   "c": "remote_control",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 8,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ABnJiKQO"
+   ],
+   "c": "set_cwd",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 9,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "eksmOZ08"
+   ],
+   "c": "set_prompt_suggestions_paused",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 14,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "R_BWw8d7"
+   ],
+   "c": "ultrareview_launch",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 15,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "U25wRIOe"
+   ],
+   "c": "submit_feedback",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 16,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "I42IycGc"
+   ],
+   "c": "get_chrome_browsers",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 17,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "IhZGWiai"
+   ],
+   "c": "get_chrome_dialog",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 17,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "8WpkZhp4"
+   ],
+   "c": "select_chrome_browser",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 17,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "9GafT2hA"
+   ],
+   "c": "session_id",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 207,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "34A5gO1z"
+   ],
+   "c": "Failed to turn on Remote Control",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 237,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Q9ktvrxf",
+    "jpuPYsiI"
+   ],
+   "c": "Failed to update Remote Control setting. You can try again.",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 238,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "DOFWDGNq"
+   ],
+   "c": "needs_trust",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 245,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "hpXyYpWv"
+   ],
+   "c": "Choose a folder for this session first.",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 249,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "0GYOwn81",
+    "b4RuI83k"
+   ],
+   "c": "Choose folder",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 283,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "nKP30o4T"
+   ],
+   "c": "needs_confirmation",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 306,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "KopN34o-"
+   ],
+   "c": "billing_note",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 311,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "QH1wdGqx"
+   ],
+   "c": "not_git_repo",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 316,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ECjSqQOQ"
+   ],
+   "c": "Ultrareview needs a Git repository. Choose a folder inside one.",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 317,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "krlh-hf_"
+   ],
+   "c": "Open a session to send feedback.",
+   "f": "app/Sources/ClaudeNative/SessionPlumbing.swift",
+   "l": 333,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "VRJhFsIN",
+    "cy04tc15"
+   ],
+   "c": "Turning off Remote Control",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 18,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "1uicc8PC",
+    "fyCItxMY"
+   ],
+   "c": "Remote Control",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 30,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Xpr_gdSZ",
+    "g_otmuYz",
+    "n69Ciw2k",
+    "sL2bLXxS"
+   ],
+   "c": "Send feedback",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 111,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "baZsr_Bk"
+   ],
+   "c": "Submitting this report will send your feedback and diagnostic logs to Anthropic ",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 124,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Rq6Avvlb"
+   ],
+   "c": "Sending feedback",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 130,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "far8zv84"
+   ],
+   "c": "Write your feedback first.",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 142,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "uPtX5pHm"
+   ],
+   "c": "Run ultrareview in the cloud?",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 161,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "NzoysImf"
+   ],
+   "c": "Finds and verifies bugs using a multi-agent review fleet. Runs in a cloud sessio",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 167,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "AlTwRgqN"
+   ],
+   "c": "Run ultrareview",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 181,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "DOFWDGNq"
+   ],
+   "c": "needs_trust",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 193,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ABnJiKQO"
+   ],
+   "c": "set_cwd",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 193,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "gboFFTBl"
+   ],
+   "c": "Trust workspace",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 210,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "830KcGLp",
+    "BDQ_XHzk",
+    "DwQVJq0b",
+    "uxuyHp0V"
+   ],
+   "c": "Claude in Chrome",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 235,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "LxqaUFN3",
+    "aevP82w_"
+   ],
+   "c": "Connected browsers",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 239,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "rl6CMJHW"
+   ],
+   "c": "No browsers connected",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 243,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "JJbEstwJ"
+   ],
+   "c": "device_name",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 253,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "obhNzfak"
+   ],
+   "c": "Refresh browser list",
+   "f": "app/Sources/ClaudeNative/SessionPlumbingViews.swift",
+   "l": 262,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "ca2ef848d",
+   "f": "app/Sources/ClaudeNative/SideChat.swift",
+   "l": 5,
+   "units": [
+    "MS__-LyL08w"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "r1983l5g"
+   ],
+   "c": "side_question",
+   "f": "app/Sources/ClaudeNative/SideChat.swift",
+   "l": 7,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "BySdiza2"
+   ],
+   "c": "Side chat is available once this session starts. Send your first message to star",
+   "f": "app/Sources/ClaudeNative/SideChat.swift",
+   "l": 40,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "lhVuVgil"
+   ],
+   "c": "Ask on the side without touching the main chat. Claude sees the full context, an",
+   "f": "app/Sources/ClaudeNative/SideChat.swift",
+   "l": 106,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "TvhXTk0Q"
+   ],
+   "c": "Side chat",
+   "f": "app/Sources/ClaudeNative/SideChat.swift",
+   "l": 146,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "2z8cN_a4"
+   ],
+   "c": "Clear side chat",
+   "f": "app/Sources/ClaudeNative/SideChat.swift",
+   "l": 155,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "OesMMBOs"
+   ],
+   "c": "Close side chat",
+   "f": "app/Sources/ClaudeNative/SideChat.swift",
+   "l": 161,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "SahSjc1U"
+   ],
+   "c": "Copy answer",
+   "f": "app/Sources/ClaudeNative/SideChat.swift",
+   "l": 246,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Ntk89Y9o",
+    "Qf0aoa_x"
+   ],
+   "c": "New session",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 116,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "jmBoGbwp"
+   ],
+   "c": "Account",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 189,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [
+    "-gAgjUdB"
+   ],
+   "c": "Keyboard shortcuts",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 234,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "shared-47",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 365,
+   "units": [
+    "SnmmscIT9vk",
+    "VzTwMkzKTsQ",
+    "p7ryU6HHgV4"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "hKyYYSgy"
+   ],
+   "c": "Show nested sessions",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 377,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "pvI9lTak"
+   ],
+   "c": "Needs input",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 440,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "8yzZbaVC"
+   ],
+   "c": "data-row-action",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 603,
+   "units": [],
+   "via": "attr"
+  },
+  {
+   "anchors": [],
+   "c": "c9dcacf2a",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 603,
+   "units": [
+    "6jp5mz-jFLw"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [
+    "0FpQHGYp"
+   ],
+   "c": "Group and sort",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 642,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "f13xWCNc"
+   ],
+   "c": "group_by",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 671,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "lc3KmSLu"
+   ],
+   "c": "Group by",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 671,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "SRhH_8DR"
+   ],
+   "c": "sort_by",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 679,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "YL8vF425",
+    "mSiJCOgR"
+   ],
+   "c": "Last updated",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 680,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "7NMUmeIr"
+   ],
+   "c": "Date created",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 681,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "YsX4AM_X"
+   ],
+   "c": "Your order",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 683,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "0sikBH_r",
+    "jB9Qb8aB"
+   ],
+   "c": "Reset to defaults",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 698,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "fLFly1oz"
+   ],
+   "c": "Hide nested sessions",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 809,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "8Md5Gvmm",
+    "TK3f3Ovc",
+    "vlsX9wSY"
+   ],
+   "c": "More options",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 870,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "shared-45",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 894,
+   "units": [
+    "AKVaJ0P4XmE",
+    "NQ9N_uWyRpI",
+    "qC1-vqezOCo",
+    "z2BNf30Rbcw"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "oE6Qu1uv"
+   ],
+   "c": "rate_limit",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 899,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "hmge0_9K"
+   ],
+   "c": "bridge_computer_unreachable",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 900,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "hst453p7"
+   ],
+   "c": "bridge_host_exit",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 900,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "C9UHpHju"
+   ],
+   "c": "bridge_offline",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 900,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "LYPCAIdm"
+   ],
+   "c": "network_error",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 900,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "YakA09Zk"
+   ],
+   "c": "session_host_waiting",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 900,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "vBKUoWDQ"
+   ],
+   "c": "Resize sidebar",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 976,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "2Su3Su8L"
+   ],
+   "c": "Mark as completed",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 1015,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "0fdFIpmV"
+   ],
+   "c": "Mark as read",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 1018,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "WbRTYzPR"
+   ],
+   "c": "Mark as unread",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 1018,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "a864LxzN"
+   ],
+   "c": "Move to section",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 1044,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "wAPf90LC"
+   ],
+   "c": "Detach to top level",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 1063,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "gMV7_m8k"
+   ],
+   "c": "Continue in cloud",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 1069,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "5flS9kOf",
+    "7Sc0Oo6W"
+   ],
+   "c": "Keep computer awake",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 1071,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "7fNoCiZ_"
+   ],
+   "c": "data-cds",
+   "f": "app/Sources/ClaudeNative/SidebarView.swift",
+   "l": 1194,
+   "units": [],
+   "via": "attr"
+  },
+  {
+   "anchors": [
+    "mpLzYg0V"
+   ],
+   "c": "get_info",
+   "f": "app/Sources/ClaudeNative/StartupPrefetch.swift",
+   "l": 64,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "GfHzU9Xh"
+   ],
+   "c": "include_archived",
+   "f": "app/Sources/ClaudeNative/StartupPrefetch.swift",
+   "l": 67,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "YzVCxboB"
+   ],
+   "c": "list_sessions",
+   "f": "app/Sources/ClaudeNative/StartupPrefetch.swift",
+   "l": 67,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ItdUDXIO"
+   ],
+   "c": "project_id",
+   "f": "app/Sources/ClaudeNative/StartupPrefetch.swift",
+   "l": 90,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "9GafT2hA"
+   ],
+   "c": "session_id",
+   "f": "app/Sources/ClaudeNative/StartupPrefetch.swift",
+   "l": 90,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [],
+   "c": "ce461fba7",
+   "f": "app/Sources/ClaudeNative/TaskNotification.swift",
+   "l": 5,
+   "units": [
+    "ONwCJik8HU0"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "0JVvWiIZ"
+   ],
+   "c": "Launch",
+   "f": "app/Sources/ClaudeNative/TestHooks.swift",
+   "l": 72,
+   "units": [],
+   "via": "ipc"
+  },
+  {
+   "anchors": [
+    "vwM0v2YJ"
+   ],
+   "c": "Anthropic Sans",
+   "f": "app/Sources/ClaudeNative/Theme.swift",
+   "l": 169,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "3gW78bme",
+    "4NIp7Hv3"
+   ],
+   "c": "Hide sidebar",
+   "f": "app/Sources/ClaudeNative/TitlebarNav.swift",
+   "l": 40,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "_s0eqBan",
+    "hYFP9X6K"
+   ],
+   "c": "Show sidebar",
+   "f": "app/Sources/ClaudeNative/TitlebarNav.swift",
+   "l": 40,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Ntk89Y9o",
+    "Qf0aoa_x"
+   ],
+   "c": "New session",
+   "f": "app/Sources/ClaudeNative/TitlebarNav.swift",
+   "l": 81,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "ZeYVeda5"
+   ],
+   "c": "generate_session_title",
+   "f": "app/Sources/ClaudeNative/Titles.swift",
+   "l": 5,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "suoxUkvw"
+   ],
+   "c": "rename_session",
+   "f": "app/Sources/ClaudeNative/Titles.swift",
+   "l": 8,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "9GafT2hA"
+   ],
+   "c": "session_id",
+   "f": "app/Sources/ClaudeNative/Titles.swift",
+   "l": 8,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "kYLYWri7"
+   ],
+   "c": "export_conversation",
+   "f": "app/Sources/ClaudeNative/Titles.swift",
+   "l": 9,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "ehqCEr6z"
+   ],
+   "c": "Failed to export session. You can try again.",
+   "f": "app/Sources/ClaudeNative/Titles.swift",
+   "l": 82,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "c24951e9f",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 21,
+   "units": [
+    "JW8wOjU79CY",
+    "S-a9hxF3n2U",
+    "S-db5Pj5uQ8"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "g95vJzvU"
+   ],
+   "c": "tried to read",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 61,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "q-yM3Awf"
+   ],
+   "c": "tried to write",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 62,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "zGArtVy7"
+   ],
+   "c": "tried to edit",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 63,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "v5vVOC0c"
+   ],
+   "c": "tried to run",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 64,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Scm1rduP"
+   ],
+   "c": "tried to search",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 65,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "k9zfOeRs"
+   ],
+   "c": "tried to fetch",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 66,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Sxek2mbg"
+   ],
+   "c": "a command",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 75,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "DUeGk7Wl"
+   ],
+   "c": "for files",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 77,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "cb6930dae",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 146,
+   "units": [
+    "J3NyA_m_8h4"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "iCiJxbTX"
+   ],
+   "c": "[Request interrupted by user",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 167,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "YGu00TSs"
+   ],
+   "c": "Rewind undone",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 202,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "4WcvrzS5"
+   ],
+   "c": "Rewound here",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 202,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "F26CTRq0"
+   ],
+   "c": "too_many",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 214,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "aTP1sadu"
+   ],
+   "c": "Too many files to copy",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 214,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "4QRcfqjk"
+   ],
+   "c": "Session moved to",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 221,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "c80ec48f8",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 224,
+   "units": [
+    "P4MNJoqWJXs",
+    "dFSZrRu3pyI"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "87mz8SQs"
+   ],
+   "c": "Compacted session",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 234,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "dqgy8H13"
+   ],
+   "c": "Still trying",
+   "f": "app/Sources/ClaudeNative/ToolSteps.swift",
+   "l": 239,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "c4d199b75",
+   "f": "app/Sources/ClaudeNative/TranscriptText.swift",
+   "l": 63,
+   "units": [
+    "6LlgbjgTWoA",
+    "iEMclu1rIS4",
+    "ju4Ddq5gU_E"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [],
+   "c": "c7c73e786",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 6,
+   "units": [
+    "3H7UZwm0x_g"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "NIHUvZ2d"
+   ],
+   "c": "Copy message",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 92,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "ZrvGcp8i"
+   ],
+   "c": "Edit is unavailable while Claude is working.",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 95,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "tB7U0-us"
+   ],
+   "c": "Saving sends this as your latest message and restarts from here.",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 96,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "n6hf1CnX"
+   ],
+   "c": "Rewind to here",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 104,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "ujHnYT0L"
+   ],
+   "c": "Takes this message and everything after it out of the conversation.",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 105,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "QZ017Irj"
+   ],
+   "c": "Fork from here",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 110,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "7fNoCiZ_"
+   ],
+   "c": "data-cds",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 191,
+   "units": [],
+   "via": "attr"
+  },
+  {
+   "anchors": [
+    "pxY_jA3F"
+   ],
+   "c": "data-cds=UserMessage",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 191,
+   "units": [],
+   "via": "attr"
+  },
+  {
+   "anchors": [],
+   "c": "c1c1ec7b9",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 229,
+   "units": [
+    "MMCBEh-3SQg",
+    "yqqBzS7B8Bw"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [],
+   "c": "c80ec48f8",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 229,
+   "units": [
+    "4O7zCVY0m6s"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "msDR0QQ6"
+   ],
+   "c": "divide-y flex flex-col overflow-y-clip rounded-card shadow-card-ring",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 252,
+   "units": [],
+   "via": "class"
+  },
+  {
+   "anchors": [
+    "Y0sEqtJf",
+    "cfR5CJcI"
+   ],
+   "c": "Thought process",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 339,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "sXdrjwnW"
+   ],
+   "c": "Copy as quote",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 362,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "cb6930dae",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 372,
+   "units": [
+    "_0-kSBTrtf8",
+    "jBZYKay08IE"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "MWGXN4i0"
+   ],
+   "c": "Copy output",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 403,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "qT8cumot"
+   ],
+   "c": "Copy command",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 418,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "W_DDzKI9",
+    "lTUoIwvQ",
+    "nidFqnKq"
+   ],
+   "c": "No output",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 439,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "c81c42cdb",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 474,
+   "units": [
+    "igg5CVF-8gw"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "lj4r2J0I"
+   ],
+   "c": "Runs after this turn",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 495,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "SbjiBAEn",
+    "VkIadqvO"
+   ],
+   "c": "Edit in composer",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 499,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "ivGdoZ1K",
+    "skLkh6dI"
+   ],
+   "c": "Remove from queue",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 503,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "N71tIBgS",
+    "SrNUg8yO"
+   ],
+   "c": "Send now",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 507,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "gaiWNBL1"
+   ],
+   "c": "Queued message actions",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 516,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [],
+   "c": "c1c1ec7b9",
+   "f": "app/Sources/ClaudeNative/UnreadLine.swift",
+   "l": 7,
+   "units": [
+    "4NWOUj5nweA",
+    "KRG6GCBSuxI",
+    "LAnbScCDOPo",
+    "cfBieqqkEMw"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "ddD5V0JF"
+   ],
+   "c": "role=separator",
+   "f": "app/Sources/ClaudeNative/UnreadLine.swift",
+   "l": 8,
+   "units": [],
+   "via": "attr"
+  },
+  {
+   "anchors": [
+    "NZ7zY4e7"
+   ],
+   "c": "aria-label",
+   "f": "app/Sources/ClaudeNative/UnreadLine.swift",
+   "l": 9,
+   "units": [],
+   "via": "attr"
+  },
+  {
+   "anchors": [],
+   "c": "c78058115",
+   "f": "app/Sources/ClaudeNative/UnreadLine.swift",
+   "l": 10,
+   "units": [
+    "4NWOUj5nweA",
+    "SBEgo357MfY"
+   ],
+   "via": "chunk"
+  },
+  {
+   "anchors": [
+    "hXufFkVA"
+   ],
+   "c": "M0 2.5 Q3 0.5 6 2.5 T12 2.5",
+   "f": "app/Sources/ClaudeNative/UnreadLine.swift",
+   "l": 10,
+   "units": [],
+   "via": "svg"
+  },
+  {
+   "anchors": [
+    "GN5q1kXA",
+    "chTAoO1W"
+   ],
+   "c": "New messages",
+   "f": "app/Sources/ClaudeNative/UnreadLine.swift",
+   "l": 87,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "tB7U0-us"
+   ],
+   "c": "4DHkqcnzeZ",
+   "f": "app/Sources/ClaudeNative/UserEdit.swift",
+   "l": 4,
+   "units": [],
+   "via": "i18n"
+  },
+  {
+   "anchors": [],
+   "c": "ce461fba7",
+   "f": "app/Sources/ClaudeNative/UserEdit.swift",
+   "l": 4,
+   "units": [
+    "BToAZ6sVo4o",
+    "ae4d8sS1wCY"
+   ],
+   "via": "name"
+  },
+  {
+   "anchors": [
+    "tB7U0-us"
+   ],
+   "c": "Saving sends this as your latest message and restarts from here.",
+   "f": "app/Sources/ClaudeNative/UserEdit.swift",
+   "l": 71,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "-Ypg_Wi2"
+   ],
+   "c": "Background tasks",
+   "f": "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+   "l": 160,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "3gfzx-B0",
+    "Meo41pfv",
+    "YIEKXQG9",
+    "dskuvghJ"
+   ],
+   "c": "Close panel",
+   "f": "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+   "l": 188,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "TvhXTk0Q"
+   ],
+   "c": "Side chat",
+   "f": "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+   "l": 247,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "T0Wj0Ga5"
+   ],
+   "c": "Open file",
+   "f": "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+   "l": 373,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "azHHp-lc"
+   ],
+   "c": "Add comment",
+   "f": "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+   "l": 433,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "vfWypClL"
+   ],
+   "c": "Open files appear here",
+   "f": "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+   "l": 554,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "aD0DXmql"
+   ],
+   "c": "Filter files…",
+   "f": "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+   "l": 574,
+   "units": [],
+   "via": "text"
+  },
+  {
+   "anchors": [
+    "Y_NniqKN"
+   ],
+   "c": "list_files",
+   "f": "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+   "l": 709,
+   "units": [],
+   "via": "id"
+  },
+  {
+   "anchors": [
+    "PoigKFrl"
+   ],
+   "c": "read_file",
+   "f": "app/Sources/ClaudeNative/WorkspaceDrawerView.swift",
+   "l": 719,
+   "units": [],
+   "via": "id"
+  }
+ ],
+ "doc": "Generated by tools/re/snapshot.py ported from app/Sources and design/re/ported.overrides.json. Maps anchors and unit fingerprints of the snapshot to the Swift files and lines that cite them. Not hand-edited.",
+ "snapshot": "18.21953.0",
+ "units": {
+  "0oKnJsQ7MDU": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    880
+   ]
+  ],
+  "0yaWiSuMQLw": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    325
+   ]
+  ],
+  "11K_63-RkdE": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    6
+   ]
+  ],
+  "2RdtU_6Im54": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    5
+   ],
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    117
+   ],
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    4
+   ]
+  ],
+  "3D8LqeVw1QE": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1357
+   ]
+  ],
+  "3H7UZwm0x_g": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    6
+   ]
+  ],
+  "3dszMbmS_B4": [
+   [
+    "app/Sources/ClaudeNative/RewindPicker.swift",
+    5
+   ]
+  ],
+  "3fg7ghAPKio": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    53
+   ]
+  ],
+  "4NWOUj5nweA": [
+   [
+    "app/Sources/ClaudeNative/UnreadLine.swift",
+    7
+   ],
+   [
+    "app/Sources/ClaudeNative/UnreadLine.swift",
+    10
+   ]
+  ],
+  "4O7zCVY0m6s": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    229
+   ]
+  ],
+  "4Shx_Tm8QdU": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+    4
+   ]
+  ],
+  "4yKpYwxc5fs": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    53
+   ]
+  ],
+  "5BCLrqAMSFs": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    325
+   ]
+  ],
+  "5S6jhDxgUtM": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    325
+   ]
+  ],
+  "5antvpnf41Q": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    6
+   ]
+  ],
+  "6LlgbjgTWoA": [
+   [
+    "app/Sources/ClaudeNative/TranscriptText.swift",
+    63
+   ]
+  ],
+  "6jp5mz-jFLw": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    603
+   ]
+  ],
+  "7mssT8vmPBs": [
+   [
+    "app/Sources/ClaudeNative/RunInBackgroundButton.swift",
+    4
+   ]
+  ],
+  "8L_lQubBf4E": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    33
+   ]
+  ],
+  "8yXjpV5Bql8": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    53
+   ]
+  ],
+  "9Mdqz5TVl_E": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    325
+   ]
+  ],
+  "9zit93AjgS0": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    53
+   ],
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    310
+   ]
+  ],
+  "AAzXzESjc2w": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    173
+   ]
+  ],
+  "AJFAZzZ-Q8I": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    880
+   ]
+  ],
+  "AKVaJ0P4XmE": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    894
+   ]
+  ],
+  "B7mQ9PuyPEE": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    4
+   ]
+  ],
+  "BToAZ6sVo4o": [
+   [
+    "app/Sources/ClaudeNative/UserEdit.swift",
+    4
+   ]
+  ],
+  "Beoi63Rz3Xc": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    881
+   ]
+  ],
+  "C23FbcT7HCM": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    881
+   ]
+  ],
+  "C5_Sj1FE-LI": [
+   [
+    "app/Sources/ClaudeNative/RunInBackgroundButton.swift",
+    4
+   ]
+  ],
+  "CyKXiCiJV-c": [
+   [
+    "app/Sources/ClaudeNative/MainWindowView.swift",
+    779
+   ]
+  ],
+  "E3qM6wbk8HY": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    282
+   ]
+  ],
+  "Ekagvr4dd8w": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    33
+   ]
+  ],
+  "FngF3BW698E": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    4
+   ]
+  ],
+  "GLn04Eyt5l8": [
+   [
+    "app/Sources/ClaudeNative/HostSlashSession.swift",
+    6
+   ]
+  ],
+  "H4Db5LIsIQI": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    164
+   ]
+  ],
+  "H9c4OUN8Zi4": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    6
+   ]
+  ],
+  "HBOGEJTNynA": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+    4
+   ]
+  ],
+  "HfjGYdtXNUY": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    878
+   ]
+  ],
+  "HkJc9edaQI0": [
+   [
+    "app/Sources/ClaudeNative/SelectionPill.swift",
+    6
+   ]
+  ],
+  "IQBzJjH48tE": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    9
+   ]
+  ],
+  "J3NyA_m_8h4": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    146
+   ]
+  ],
+  "JNyVVoz-gEs": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    33
+   ]
+  ],
+  "JW8wOjU79CY": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    21
+   ]
+  ],
+  "JZVMsWjxlT0": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1261
+   ]
+  ],
+  "KRG6GCBSuxI": [
+   [
+    "app/Sources/ClaudeNative/UnreadLine.swift",
+    7
+   ]
+  ],
+  "LAnbScCDOPo": [
+   [
+    "app/Sources/ClaudeNative/UnreadLine.swift",
+    7
+   ]
+  ],
+  "LKT28qEcegc": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1357
+   ]
+  ],
+  "LYwnGKqBtK8": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    4
+   ]
+  ],
+  "Lb-xMEdcymk": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    940
+   ]
+  ],
+  "M9xY35VxiCs": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    4
+   ]
+  ],
+  "MJe51_bA1jA": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1659
+   ]
+  ],
+  "MMCBEh-3SQg": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    229
+   ]
+  ],
+  "MS__-LyL08w": [
+   [
+    "app/Sources/ClaudeNative/SideChat.swift",
+    5
+   ]
+  ],
+  "Md3pCjTTl24": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    5
+   ],
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    4
+   ]
+  ],
+  "MxxH9OZTlaE": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    5
+   ],
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    4
+   ]
+  ],
+  "NPtGjqB4WhI": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    6
+   ]
+  ],
+  "NQ9N_uWyRpI": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    894
+   ]
+  ],
+  "ONwCJik8HU0": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasks.swift",
+    9
+   ],
+   [
+    "app/Sources/ClaudeNative/TaskNotification.swift",
+    5
+   ]
+  ],
+  "P4MNJoqWJXs": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    224
+   ]
+  ],
+  "PRFBPIFBoQQ": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    5
+   ]
+  ],
+  "QSf8F9McvhY": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    940
+   ]
+  ],
+  "QXx9ycsjWSQ": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    6
+   ]
+  ],
+  "S-a9hxF3n2U": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    21
+   ]
+  ],
+  "S-db5Pj5uQ8": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    21
+   ]
+  ],
+  "SBEgo357MfY": [
+   [
+    "app/Sources/ClaudeNative/UnreadLine.swift",
+    10
+   ]
+  ],
+  "SnmmscIT9vk": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    365
+   ]
+  ],
+  "TptOTRlsiO8": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    881
+   ]
+  ],
+  "UYrGNixZzQI": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    173
+   ]
+  ],
+  "UoSLyx2ptPw": [
+   [
+    "app/Sources/ClaudeNative/Dictation.swift",
+    6
+   ]
+  ],
+  "VtGvtSrxK84": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    878
+   ],
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    881
+   ]
+  ],
+  "VuHlVEINM_w": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    33
+   ]
+  ],
+  "Vz5yo-YCD50": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    202
+   ]
+  ],
+  "VzTwMkzKTsQ": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    365
+   ]
+  ],
+  "W-Hf57-Mq2U": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    202
+   ]
+  ],
+  "W8cLYOxVs0o": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    878
+   ]
+  ],
+  "X1RZ5hZz0xw": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    541
+   ]
+  ],
+  "X1ggMnt8QAw": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    325
+   ]
+  ],
+  "X3LPua9zlUs": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    325
+   ]
+  ],
+  "X4rQaZjktXU": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+    4
+   ]
+  ],
+  "XOsYCwUP15U": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    173
+   ]
+  ],
+  "XeO_a_CRsME": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    173
+   ]
+  ],
+  "YOm8wt4xDZ4": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1357
+   ]
+  ],
+  "YmoDt03BqPc": [
+   [
+    "app/Sources/ClaudeNative/Dictation.swift",
+    6
+   ]
+  ],
+  "Z-G5acWqAEg": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+    4
+   ]
+  ],
+  "ZHGkT3dSeF8": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    33
+   ]
+  ],
+  "_0-kSBTrtf8": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    372
+   ]
+  ],
+  "_3d4mKf2r54": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    686
+   ]
+  ],
+  "_KF0Cq3A-Ek": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    33
+   ]
+  ],
+  "aHaO9g7idBU": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    53
+   ]
+  ],
+  "ae4d8sS1wCY": [
+   [
+    "app/Sources/ClaudeNative/UserEdit.swift",
+    4
+   ]
+  ],
+  "aenGlR8OWRg": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    33
+   ]
+  ],
+  "awsVRFk9pBI": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1261
+   ]
+  ],
+  "bQmnB_pCgBM": [
+   [
+    "app/Sources/ClaudeNative/HostSettingsViews.swift",
+    3
+   ],
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1646
+   ]
+  ],
+  "bk232LPVDzo": [
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    5
+   ]
+  ],
+  "cPLM_QKHPng": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    5
+   ],
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    4
+   ]
+  ],
+  "cbAOycjQ4nA": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    6
+   ]
+  ],
+  "cfBieqqkEMw": [
+   [
+    "app/Sources/ClaudeNative/UnreadLine.swift",
+    7
+   ]
+  ],
+  "cn7t6NYfdmM": [
+   [
+    "app/Sources/ClaudeNative/MemoryDialog.swift",
+    4
+   ]
+  ],
+  "dFSZrRu3pyI": [
+   [
+    "app/Sources/ClaudeNative/ToolSteps.swift",
+    224
+   ]
+  ],
+  "eDPDlEFFgEM": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1261
+   ]
+  ],
+  "f12dcxY10UI": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    164
+   ]
+  ],
+  "fBFNrCLING4": [
+   [
+    "app/Sources/ClaudeNative/Dictation.swift",
+    6
+   ]
+  ],
+  "fJPfg8ekx2A": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    878
+   ]
+  ],
+  "fQZ3ESDKStA": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    325
+   ]
+  ],
+  "fz4bYPLX3AE": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    881
+   ]
+  ],
+  "gAuq5jn2b0c": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    881
+   ]
+  ],
+  "gMEQjyfOkSY": [
+   [
+    "app/Sources/ClaudeNative/RewindPicker.swift",
+    5
+   ]
+  ],
+  "iEMclu1rIS4": [
+   [
+    "app/Sources/ClaudeNative/TranscriptText.swift",
+    63
+   ]
+  ],
+  "idbZfhKaNsU": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    325
+   ]
+  ],
+  "igg5CVF-8gw": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    474
+   ]
+  ],
+  "irqccvbaQw8": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    53
+   ]
+  ],
+  "j6OUGM_JzEA": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    325
+   ]
+  ],
+  "jBZYKay08IE": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    372
+   ]
+  ],
+  "jJo-7C1jB1c": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    173
+   ]
+  ],
+  "ju4Ddq5gU_E": [
+   [
+    "app/Sources/ClaudeNative/TranscriptText.swift",
+    63
+   ]
+  ],
+  "k80_DxNn_j8": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    6
+   ]
+  ],
+  "kwc6OEKjU4w": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    33
+   ]
+  ],
+  "lVSpAY8IONw": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+    4
+   ]
+  ],
+  "lq_jZYqI4KA": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    880
+   ]
+  ],
+  "mBIEZUCKQFg": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1261
+   ]
+  ],
+  "mH6QOEEAuAE": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    33
+   ]
+  ],
+  "mLUQPdL_060": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    1051
+   ]
+  ],
+  "mRDK44fopuU": [
+   [
+    "app/Sources/ClaudeNative/SelectionPill.swift",
+    6
+   ]
+  ],
+  "mcv9snDmNKM": [
+   [
+    "app/Sources/ClaudeNative/ComposerMenus.swift",
+    554
+   ]
+  ],
+  "nl3slAFuWmU": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    881
+   ]
+  ],
+  "ny9le_rSLPQ": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    164
+   ]
+  ],
+  "oxE8k0gcNI8": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    6
+   ]
+  ],
+  "p7ryU6HHgV4": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    365
+   ]
+  ],
+  "pUdtTlfHKqI": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    1659
+   ]
+  ],
+  "pdF8zpMNy6A": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    5
+   ],
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    4
+   ]
+  ],
+  "psSpQX9ZfYg": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    6
+   ]
+  ],
+  "q5g4bPOIHDs": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    325
+   ]
+  ],
+  "q7Wo-uPSh9k": [
+   [
+    "app/Sources/ClaudeNative/BackgroundTasksPanel.swift",
+    4
+   ]
+  ],
+  "qC1-vqezOCo": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    894
+   ]
+  ],
+  "qhKCs0rEB80": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    202
+   ]
+  ],
+  "qkWdLufsmc0": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    53
+   ],
+   [
+    "app/Sources/ClaudeNative/MCPServersDialog.swift",
+    310
+   ]
+  ],
+  "qzNaIzuhQ8k": [
+   [
+    "app/Sources/ClaudeNative/ComposerView.swift",
+    1051
+   ]
+  ],
+  "sFwP9OPfO-E": [
+   [
+    "app/Sources/ClaudeNative/MessageListView.swift",
+    202
+   ]
+  ],
+  "tDQS7FmsrrA": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    173
+   ]
+  ],
+  "tJkBVWbplRc": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    173
+   ]
+  ],
+  "tS94PbmpZbg": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    325
+   ]
+  ],
+  "toa4yn-88r8": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    5
+   ],
+   [
+    "app/Sources/ClaudeNative/HostSlash.swift",
+    4
+   ]
+  ],
+  "uZUS-ciYLcQ": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    53
+   ]
+  ],
+  "ukv9cCg35lw": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    325
+   ]
+  ],
+  "v6AJERsndfY": [
+   [
+    "app/Sources/ClaudeNative/MCPServers.swift",
+    53
+   ]
+  ],
+  "vGTEazpL9nY": [
+   [
+    "app/Sources/ClaudeNative/HostCommands.swift",
+    173
+   ]
+  ],
+  "x9fER9mhvwQ": [
+   [
+    "app/Sources/ClaudeNative/SelectionPill.swift",
+    6
+   ]
+  ],
+  "yJtnPazDv8E": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    6
+   ]
+  ],
+  "ydp6mLf5znM": [
+   [
+    "app/Sources/ClaudeNative/InlineWebRenderers.swift",
+    6
+   ]
+  ],
+  "yqMWhMoOANM": [
+   [
+    "app/Sources/ClaudeNative/RewindUndo.swift",
+    4
+   ]
+  ],
+  "yqqBzS7B8Bw": [
+   [
+    "app/Sources/ClaudeNative/TranscriptViews.swift",
+    229
+   ]
+  ],
+  "z2BNf30Rbcw": [
+   [
+    "app/Sources/ClaudeNative/SidebarView.swift",
+    894
+   ]
+  ]
+ },
+ "unknown_overrides": [],
+ "unresolved": [
+  {
+   "c": "cb6930dae",
+   "f": "app/Sources/ClaudeNative/ClampedScroll.swift",
+   "l": 5,
+   "why": "chunk has 230 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "shared-31",
+   "f": "app/Sources/ClaudeNative/ComposerView.swift",
+   "l": 113,
+   "why": "chunk has 236 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "c3cc77624",
+   "f": "app/Sources/ClaudeNative/Dictation.swift",
+   "l": 6,
+   "why": "chunk has 224 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "c91441d19",
+   "f": "app/Sources/ClaudeNative/Dictation.swift",
+   "l": 6,
+   "why": "chunk has 13 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "shared-34",
+   "f": "app/Sources/ClaudeNative/Dictation.swift",
+   "l": 7,
+   "why": "chunk has 393 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "ce21b32e2",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 5,
+   "why": "chunk has 31 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "c360a9e1c",
+   "f": "app/Sources/ClaudeNative/HostCommands.swift",
+   "l": 5,
+   "why": "chunk has 557 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "ce21b32e2",
+   "f": "app/Sources/ClaudeNative/HostSlashSession.swift",
+   "l": 5,
+   "why": "chunk has 31 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "ce21b32e2",
+   "f": "app/Sources/ClaudeNative/HostSlashSession.swift",
+   "l": 287,
+   "why": "chunk has 31 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "c1c1ec7b9",
+   "f": "app/Sources/ClaudeNative/HostViews.swift",
+   "l": 4,
+   "why": "chunk has 666 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "shared-31",
+   "f": "app/Sources/ClaudeNative/ImageLightbox.swift",
+   "l": 5,
+   "why": "chunk has 236 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "shared-frame",
+   "f": "app/Sources/ClaudeNative/Interaction.swift",
+   "l": 473,
+   "why": "chunk has 258 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "cc43287c9",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 164,
+   "why": "chunk has 30 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "c10f0af0c",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 520,
+   "why": "chunk has 706 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "shared-22",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 520,
+   "why": "chunk has 313 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "ce461fba7",
+   "f": "app/Sources/ClaudeNative/MessageListView.swift",
+   "l": 1606,
+   "why": "chunk has 278 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "ca6174065",
+   "f": "app/Sources/ClaudeNative/RunInBackgroundButton.swift",
+   "l": 6,
+   "why": "chunk has 54 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "c15c77ef9",
+   "f": "app/Sources/ClaudeNative/SyntaxHighlighter.swift",
+   "l": 5,
+   "why": "chunk has 0 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "cb4f243f3",
+   "f": "app/Sources/ClaudeNative/SyntaxHighlighter.swift",
+   "l": 5,
+   "why": "chunk has 0 anchored units and no cited name resolves in it"
+  },
+  {
+   "c": "shared-21",
+   "f": "app/Sources/ClaudeNative/TranscriptViews.swift",
+   "l": 168,
+   "why": "chunk has 188 anchored units and no cited name resolves in it"
+  }
+ ]
+}

@@ -1,0 +1,561 @@
+{
+ "apply_flag_settings": {
+  "keys": [
+   "settings"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "applyFlagSettings"
+ },
+ "background_tasks": {
+  "keys": [
+   "tool_use_id"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "backgroundTasks"
+ },
+ "cancel_async_message": {
+  "keys": [
+   "message_uuid"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "cancelAsyncMessage"
+ },
+ "channel_enable": {
+  "keys": [
+   "serverName"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "enableChannel"
+ },
+ "claim_session": {
+  "keys": [],
+  "open": true,
+  "optional": [
+   "include_initialize"
+  ],
+  "sdk_method": "claimSession"
+ },
+ "claude_authenticate": {
+  "keys": [
+   "loginWithClaudeAi"
+  ],
+  "open": false,
+  "optional": [
+   "consoleProfile"
+  ],
+  "sdk_method": "claudeAuthenticate"
+ },
+ "claude_oauth_callback": {
+  "keys": [
+   "authorizationCode",
+   "state"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "claudeOAuthCallback"
+ },
+ "claude_oauth_wait_for_completion": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "claudeOAuthWaitForCompletion"
+ },
+ "decide_held_peer_message": {
+  "keys": [],
+  "open": true,
+  "optional": [],
+  "sdk_method": "decideHeldPeerMessage"
+ },
+ "end_session": {
+  "keys": [
+   "reason"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "shutDownForHostClosing"
+ },
+ "export_conversation": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "exportConversation"
+ },
+ "file_suggestions": {
+  "keys": [
+   "query"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": null
+ },
+ "generate_session_title": {
+  "keys": [
+   "description"
+  ],
+  "open": false,
+  "optional": [
+   "persist"
+  ],
+  "sdk_method": "generateSessionTitle"
+ },
+ "get_binary_version": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": null
+ },
+ "get_chrome_browsers": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "getChromeBrowsers"
+ },
+ "get_chrome_dialog": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "getChromeDialog"
+ },
+ "get_context_usage": {
+  "keys": [],
+  "open": true,
+  "optional": [],
+  "sdk_method": "getContextUsage"
+ },
+ "get_hooks_listing": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "getHooksListing"
+ },
+ "get_memory_dialog": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "getMemoryDialog"
+ },
+ "get_plan": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "getPlan"
+ },
+ "get_sandbox_dialog": {
+  "keys": [],
+  "open": true,
+  "optional": [],
+  "sdk_method": "getSandboxDialog"
+ },
+ "get_settings": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "getSettings"
+ },
+ "get_skills_dialog": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "getSkillsDialog"
+ },
+ "get_status": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "getStatus"
+ },
+ "get_task_output": {
+  "keys": [
+   "task_id"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "getTaskOutput"
+ },
+ "get_usage": {
+  "keys": [],
+  "open": false,
+  "optional": [
+   "skip_behaviors"
+  ],
+  "sdk_method": "usage_EXPERIMENTAL_MAY_CHANGE_DO_NOT_RELY_ON_THIS_API_YET"
+ },
+ "interrupt": {
+  "keys": [],
+  "open": false,
+  "optional": [
+   "cancel_queued",
+   "send_now",
+   "message_uuid"
+  ],
+  "sdk_method": "interrupt"
+ },
+ "list_permission_rules": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "listPermissionRules"
+ },
+ "mcp_authenticate": {
+  "keys": [
+   "serverName",
+   "redirectUri"
+  ],
+  "open": false,
+  "optional": [
+   "redirectUriOnly"
+  ],
+  "sdk_method": "mcpAuthenticate"
+ },
+ "mcp_clear_auth": {
+  "keys": [
+   "serverName"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "mcpClearAuth"
+ },
+ "mcp_oauth_callback_url": {
+  "keys": [
+   "serverName",
+   "callbackUrl"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "mcpSubmitOAuthCallbackUrl"
+ },
+ "mcp_read_resource": {
+  "keys": [
+   "serverName",
+   "uri"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "readMcpResource"
+ },
+ "mcp_reconnect": {
+  "keys": [
+   "serverName"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "reconnectMcpServer"
+ },
+ "mcp_set_servers": {
+  "keys": [
+   "servers"
+  ],
+  "open": false,
+  "optional": [
+   "connect_in_background"
+  ],
+  "sdk_method": null
+ },
+ "mcp_status": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "getMcpStatus"
+ },
+ "mcp_toggle": {
+  "keys": [
+   "serverName",
+   "enabled"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "toggleMcpServer"
+ },
+ "message_rated": {
+  "keys": [
+   "messageUuid",
+   "sentiment",
+   "surface"
+  ],
+  "open": false,
+  "optional": [
+   "cleared"
+  ],
+  "sdk_method": "messageRated"
+ },
+ "prompt_draft_activity": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "notePromptDraftActivity"
+ },
+ "read_file": {
+  "keys": [
+   "path"
+  ],
+  "open": false,
+  "optional": [
+   "max_bytes",
+   "encoding"
+  ],
+  "sdk_method": "readFile"
+ },
+ "reload_output_styles": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "reloadOutputStyles"
+ },
+ "reload_plugins": {
+  "keys": [],
+  "open": false,
+  "optional": [
+   "hold_on_cache_impact",
+   "add_plugins",
+   "refuse_if_busy"
+  ],
+  "sdk_method": "reloadPlugins"
+ },
+ "reload_skills": {
+  "keys": [],
+  "open": false,
+  "optional": [],
+  "sdk_method": "reloadSkills"
+ },
+ "remote_control": {
+  "keys": [
+   "enabled"
+  ],
+  "open": false,
+  "optional": [
+   "name",
+   "reattach_session_id",
+   "keep_session_on_exit",
+   "work_secret"
+  ],
+  "sdk_method": "enableRemoteControl"
+ },
+ "rename_session": {
+  "keys": [
+   "title",
+   "source",
+   "session_id"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "renameSession"
+ },
+ "rewind_conversation": {
+  "keys": [
+   "target_message_uuid",
+   "last_seen_user_message_uuid",
+   "replaces_restart"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": null
+ },
+ "rewind_files": {
+  "keys": [
+   "user_message_id"
+  ],
+  "open": false,
+  "optional": [
+   "dry_run"
+  ],
+  "sdk_method": "rewindFiles"
+ },
+ "seed_read_state": {
+  "keys": [
+   "path",
+   "mtime"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "seedReadState"
+ },
+ "select_chrome_browser": {
+  "keys": [
+   "device_id"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "selectChromeBrowser"
+ },
+ "send_task_message": {
+  "keys": [
+   "task_id",
+   "message"
+  ],
+  "open": true,
+  "optional": [],
+  "sdk_method": "messageAgent"
+ },
+ "set_chrome_browser_hints": {
+  "keys": [],
+  "open": true,
+  "optional": [],
+  "sdk_method": "setChromeBrowserHints"
+ },
+ "set_cwd": {
+  "keys": [
+   "path"
+  ],
+  "open": false,
+  "optional": [
+   "trust_accepted",
+   "trusted_directory",
+   "by"
+  ],
+  "sdk_method": "setCwd"
+ },
+ "set_hook_idle": {
+  "keys": [
+   "event",
+   "matcher",
+   "idle"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": null
+ },
+ "set_host_prompt_open": {
+  "keys": [
+   "open"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": null
+ },
+ "set_max_thinking_tokens": {
+  "keys": [
+   "max_thinking_tokens",
+   "thinking_display"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "setMaxThinkingTokens"
+ },
+ "set_mcp_permission_mode_override": {
+  "keys": [
+   "serverName",
+   "mode"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "setMcpPermissionModeOverride"
+ },
+ "set_message_waiting": {
+  "keys": [
+   "waiting"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": null
+ },
+ "set_model": {
+  "keys": [
+   "model"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "setModel"
+ },
+ "set_peer_delivery": {
+  "keys": [],
+  "open": true,
+  "optional": [],
+  "sdk_method": "setPeerDelivery"
+ },
+ "set_permission_mode": {
+  "keys": [
+   "mode"
+  ],
+  "open": false,
+  "optional": [
+   "answers_bypass_switch_back"
+  ],
+  "sdk_method": "setPermissionMode"
+ },
+ "set_prompt_suggestions_paused": {
+  "keys": [
+   "paused"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "setPromptSuggestionsPaused"
+ },
+ "side_question": {
+  "keys": [
+   "question"
+  ],
+  "open": false,
+  "optional": [
+   "by",
+   "history"
+  ],
+  "sdk_method": "askSideQuestion"
+ },
+ "stop_task": {
+  "keys": [
+   "task_id"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "stopTask"
+ },
+ "submit_feedback": {
+  "keys": [
+   "description"
+  ],
+  "open": false,
+  "optional": [
+   "surface",
+   "draft_id",
+   "type",
+   "title",
+   "area",
+   "attach_transcript",
+   "save_locally"
+  ],
+  "sdk_method": "submitFeedback"
+ },
+ "submit_survey_feedback": {
+  "keys": [],
+  "open": true,
+  "optional": [
+   "description",
+   "appearance_id",
+   "survey_response",
+   "survey_type",
+   "surface"
+  ],
+  "sdk_method": "submitSurveyFeedback"
+ },
+ "ultrareview_launch": {
+  "keys": [
+   "args"
+  ],
+  "open": false,
+  "optional": [
+   "confirm"
+  ],
+  "sdk_method": "launchUltrareview"
+ },
+ "update_queued_message": {
+  "keys": [
+   "message_uuid"
+  ],
+  "open": true,
+  "optional": [],
+  "sdk_method": "updateQueuedMessage"
+ },
+ "update_settings": {
+  "keys": [
+   "source",
+   "settings"
+  ],
+  "open": false,
+  "optional": [],
+  "sdk_method": "updateSettings"
+ }
+}

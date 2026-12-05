@@ -1,0 +1,305 @@
+{
+ "claude_app_version": "18.44023.0",
+ "commands": {
+  "add-dir": {
+   "aliases": [],
+   "desc": "AC.addDir",
+   "hidden": false,
+   "off": false
+  },
+  "advisor": {
+   "aliases": [],
+   "desc": "AC.advisor",
+   "hidden": false,
+   "off": false
+  },
+  "auto-mode-setup": {
+   "aliases": [],
+   "desc": "AC.autoModeSetup",
+   "hidden": false,
+   "off": false
+  },
+  "autocompact": {
+   "aliases": [],
+   "desc": "AC.autocompact",
+   "hidden": false,
+   "off": false
+  },
+  "btw": {
+   "aliases": [
+    "side"
+   ],
+   "desc": "AC.btw",
+   "hidden": false,
+   "off": false
+  },
+  "cd": {
+   "aliases": [],
+   "desc": "AC.cd",
+   "hidden": false,
+   "off": false
+  },
+  "clear": {
+   "aliases": [
+    "reset",
+    "new"
+   ],
+   "desc": "",
+   "hidden": false,
+   "off": true
+  },
+  "compact": {
+   "aliases": [],
+   "desc": "AC.compact",
+   "hidden": false,
+   "off": true
+  },
+  "config": {
+   "aliases": [
+    "settings"
+   ],
+   "desc": "AC.config",
+   "hidden": false,
+   "off": false
+  },
+  "context": {
+   "aliases": [],
+   "desc": "AC.context",
+   "hidden": false,
+   "off": false
+  },
+  "copy": {
+   "aliases": [],
+   "desc": "AC.copy",
+   "hidden": false,
+   "off": false
+  },
+  "create-pr": {
+   "aliases": [],
+   "desc": "AC.createPr",
+   "hidden": true,
+   "off": false
+  },
+  "diff": {
+   "aliases": [],
+   "desc": "AC.diff",
+   "hidden": false,
+   "off": false
+  },
+  "effort": {
+   "aliases": [],
+   "desc": "AC.effort",
+   "hidden": false,
+   "off": false
+  },
+  "export": {
+   "aliases": [],
+   "desc": "AC.export",
+   "hidden": false,
+   "off": false
+  },
+  "fast": {
+   "aliases": [],
+   "desc": "AC.fast",
+   "hidden": false,
+   "off": true
+  },
+  "feedback": {
+   "aliases": [
+    "bug",
+    "share"
+   ],
+   "desc": "AC.feedback",
+   "hidden": false,
+   "off": true
+  },
+  "fork": {
+   "aliases": [],
+   "desc": "AC.fork",
+   "hidden": false,
+   "off": false
+  },
+  "help": {
+   "aliases": [],
+   "desc": "AC.help",
+   "hidden": false,
+   "off": false
+  },
+  "login": {
+   "aliases": [
+    "logout"
+   ],
+   "desc": "AC.login",
+   "hidden": false,
+   "off": true
+  },
+  "logs": {
+   "aliases": [],
+   "desc": "AC.logs",
+   "hidden": false,
+   "off": false
+  },
+  "mcp": {
+   "aliases": [],
+   "desc": "AC.mcp",
+   "hidden": false,
+   "off": false
+  },
+  "memory": {
+   "aliases": [],
+   "desc": "AC.memory",
+   "hidden": false,
+   "off": false
+  },
+  "model": {
+   "aliases": [],
+   "desc": "AC.model",
+   "hidden": false,
+   "off": false
+  },
+  "output-style": {
+   "aliases": [],
+   "desc": "AC.outputStyle",
+   "hidden": false,
+   "off": false
+  },
+  "permissions": {
+   "aliases": [
+    "allowed-tools"
+   ],
+   "desc": "AC.permissions",
+   "hidden": false,
+   "off": false
+  },
+  "plan": {
+   "aliases": [],
+   "desc": "AC.plan",
+   "hidden": false,
+   "off": false
+  },
+  "plugin": {
+   "aliases": [
+    "plugins",
+    "marketplace"
+   ],
+   "desc": "AC.plugin",
+   "hidden": false,
+   "off": false
+  },
+  "rename": {
+   "aliases": [
+    "name"
+   ],
+   "desc": "AC.rename",
+   "hidden": false,
+   "off": false
+  },
+  "reset-limits": {
+   "aliases": [],
+   "desc": "AC.resetLimits",
+   "hidden": true,
+   "off": false
+  },
+  "resume": {
+   "aliases": [
+    "continue"
+   ],
+   "desc": "AC.resume",
+   "hidden": false,
+   "off": false
+  },
+  "rewind": {
+   "aliases": [],
+   "desc": "AC.rewind",
+   "hidden": false,
+   "off": false
+  },
+  "sandbox": {
+   "aliases": [],
+   "desc": "AC.sandbox",
+   "hidden": false,
+   "off": false
+  },
+  "send-to-project": {
+   "aliases": [],
+   "desc": "",
+   "hidden": false,
+   "off": false
+  },
+  "skills": {
+   "aliases": [],
+   "desc": "AC.skills",
+   "hidden": false,
+   "off": false
+  },
+  "stats": {
+   "aliases": [],
+   "desc": "AC.stats",
+   "hidden": false,
+   "off": false
+  },
+  "status": {
+   "aliases": [],
+   "desc": "AC.status",
+   "hidden": false,
+   "off": false
+  },
+  "storage": {
+   "aliases": [],
+   "desc": "AC.storage",
+   "hidden": false,
+   "off": false
+  },
+  "subtask": {
+   "aliases": [],
+   "desc": "AC.subtask",
+   "hidden": false,
+   "off": false
+  },
+  "tasks": {
+   "aliases": [
+    "bashes"
+   ],
+   "desc": "AC.tasks",
+   "hidden": false,
+   "off": false
+  },
+  "theme": {
+   "aliases": [],
+   "desc": "AC.theme",
+   "hidden": false,
+   "off": false
+  },
+  "ultrareview": {
+   "aliases": [],
+   "desc": "AC.ultrareview",
+   "hidden": false,
+   "off": true
+  },
+  "usage": {
+   "aliases": [
+    "stats",
+    "cost"
+   ],
+   "desc": "AC.usage",
+   "hidden": false,
+   "off": false
+  },
+  "usage-credits": {
+   "aliases": [
+    "extra-usage"
+   ],
+   "desc": "AC.usageCredits",
+   "hidden": false,
+   "off": true
+  },
+  "workflows": {
+   "aliases": [
+    "workflow"
+   ],
+   "desc": "AC.workflows",
+   "hidden": false,
+   "off": false
+  }
+ }
+}
