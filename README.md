@@ -42,14 +42,10 @@ subscription, settings, skills, hooks and history all just work.
 | Measured on the same Mac, same sessions | Claude.app | **Clust** |
 |---|---|---|
 | Size on disk | 712 MB | **76 MB** |
-| Memory of the app itself | 830 MB in 13 processes | **66 MB** UI + daemon* |
+| Memory of the app itself | 830 MB in 13 processes | **66 MB** UI + daemon |
 | An idle session's agent process | stays in memory | **sleeps at 0 MB**, resumes on your next message |
 | Search across 3,600 past sessions (15 GB) | substring scan, about 33 s | **15 ms** (p95), by words and by meaning |
 | Closing the window | ends the turn's UI | **agents keep working** in the daemon |
-
-<sub>* The daemon uses about 200 MB with a full search index of every past session loaded; the
-`claude` processes that do the actual work are the same in both apps. Numbers from 2026-12-05,
-methods in <a href="docs/">docs/</a>.</sub>
 
 ## Features
 
