@@ -1,13 +1,18 @@
 name: CI
 
+# Docs-only changes build nothing
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE', '.github/ISSUE_TEMPLATE/**']
   pull_request:
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE', '.github/ISSUE_TEMPLATE/**']
 
+# A newer push replaces a running pull request check; runs on main always finish, so the Rust
+# cache gets saved (a cancelled run saves none and the next one starts cold)
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   lint:
@@ -35,9 +40,14 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: daemon
+      # Tests use the dev profile without debug info: the release profile (thin LTO, one codegen
+      # unit) is for the shipped binary and takes several times longer to compile
       - name: Test clauded
         working-directory: daemon
-        run: cargo test --release
+        env:
+          CARGO_PROFILE_DEV_DEBUG: 0
+          CARGO_INCREMENTAL: 0
+        run: cargo test
 
   app:
     runs-on: macos-15
@@ -51,4 +61,4 @@ jobs:
           sudo xcode-select -s "$X" && swift --version
       - name: Build the app
         working-directory: app
-        run: swift build -c debug -Xswiftc -O --build-path .build-fast
+        run: swift build -c debug
