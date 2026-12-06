@@ -622,14 +622,14 @@ async fn dispatch_request(
             Err(e) => err_resp(id, e.to_string()),
         },
         ClientRequest::SetSessionSettings { id, session_id, model, effort, permission_mode, fast_mode, output_style } => {
-            let add = session_mgr::SessionSettings { model, effort, permission_mode, fast_mode, output_style, add_dirs: None };
+            let add = session_mgr::SessionSettings { model, effort, permission_mode, fast_mode, output_style, add_dirs: None, updated_ms: None };
             match mgr.set_session_settings(&session_id, add).await {
                 Ok(merged) => ok_resp(id, json!({ "settings": merged })),
                 Err(e) => err_resp(id, e.to_string()),
             }
         }
-        ClientRequest::HibernateSession { id, session_id } => {
-            match mgr.hibernate(&session_id).await {
+        ClientRequest::HibernateSession { id, session_id, force } => {
+            match mgr.hibernate(&session_id, force).await {
                 Ok(hibernated) => ok_resp(id, json!({ "hibernated": hibernated })),
                 Err(e) => err_resp(id, e.to_string()),
             }

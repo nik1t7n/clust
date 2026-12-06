@@ -199,7 +199,7 @@ final class SessionSignals {
         for sid in sids {
             Task {
                 _ = await state.cliTry(.endSession, session: sid, body: ["reason": "desktop_app_quit"], timeout: 2)
-                _ = try? await state.client.request(["op": "hibernate_session", "session_id": sid], as: JSONValue.self)
+                _ = try? await state.client.request(["op": "hibernate_session", "session_id": sid, "force": true], as: JSONValue.self)
                 pending -= 1
             }
         }

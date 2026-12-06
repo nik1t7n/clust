@@ -191,6 +191,7 @@ extension AppState {
             switch server {
             case "ccd_view": (ok, text) = viewTool(sessionId: sessionId, tool: tool, args: args)
             case "ccd_directory": (ok, text) = await pickDirectory(args: args)
+            case "consent" where tool == "delete_sessions": (ok, text) = (true, await approveDelete(args: args))
             case "computer":
                 let title = tabs.first(where: { $0.sessionId == sessionId })?.title
                 (ok, text) = await ComputerUse.shared.call(tool: tool, args: args, sessionId: sessionId ?? "", sessionTitle: title, timeoutSecs: timeoutSecs)
@@ -198,6 +199,31 @@ extension AppState {
             }
             _ = try? await client.request(["op": "app_tool_result", "call_id": callId, "ok": ok, "text": text], as: JSONValue.self)
         }
+    }
+
+    /// The approval card of delete_session, shown in every permission mode as Claude.app shows it:
+    /// every session by title, the reason, and the worktree flag. Answers "approved" or "denied".
+    private func approveDelete(args: [String: Any]) async -> String {
+        let titles = args["titles"] as? [String] ?? []
+        guard !titles.isEmpty else { return "denied" }
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = titles.count == 1 ? "Delete this session?" : "Delete \(titles.count) sessions?"
+        var info = titles.map { "\u{2022} \($0)" }.joined(separator: "\n")
+        if let reason = args["reason"] as? String, !reason.isEmpty { info += "\n\n\(reason)" }
+        if args["force_worktree_cleanup"] as? Bool == true { info += "\n\nUncommitted changes in their worktrees will be lost." }
+        info += "\n\nTranscripts are removed and cannot be recovered."
+        alert.informativeText = info
+        let delete = alert.addButton(withTitle: "Delete")
+        delete.hasDestructiveAction = true
+        alert.addButton(withTitle: "Cancel")
+        let response: NSApplication.ModalResponse
+        if let win = NSApp.keyWindow ?? NSApp.mainWindow ?? NSApp.windows.first(where: { $0.isVisible && $0.canBecomeMain }) {
+            response = await withCheckedContinuation { c in alert.beginSheetModal(for: win) { c.resume(returning: $0) } }
+        } else {
+            response = alert.runModal()
+        }
+        return response == .alertFirstButtonReturn ? "approved" : "denied"
     }
 
     private func pickDirectory(args: [String: Any]) async -> (Bool, String) {

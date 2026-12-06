@@ -140,6 +140,8 @@ pub struct ClaudeProcess {
     pub stdin: ChildStdin,
     pub stdout: BufReader<ChildStdout>,
     pub pid: Option<u32>,
+    /// The last lines the CLI wrote to stderr: why it exited, when it exits on its own.
+    pub stderr_tail: std::sync::Arc<std::sync::Mutex<std::collections::VecDeque<String>>>,
 }
 
 impl ClaudeProcess {
@@ -234,13 +236,22 @@ impl ClaudeProcess {
         let stdin = child.stdin.take().ok_or_else(|| anyhow!("no stdin"))?;
         let stdout = child.stdout.take().ok_or_else(|| anyhow!("no stdout"))?;
 
-        // Drain stderr in background so it never blocks
+        // Drain stderr in background so it never blocks, keeping its last lines: a CLI that exits
+        // on its own (expired login, missing transcript, bad MCP config) says why only there.
+        let stderr_tail = std::sync::Arc::new(std::sync::Mutex::new(std::collections::VecDeque::new()));
         if let Some(stderr) = child.stderr.take() {
+            let tail = stderr_tail.clone();
             tokio::spawn(async move {
                 let mut reader = BufReader::new(stderr).lines();
                 while let Ok(Some(line)) = reader.next_line().await {
                     if !line.trim().is_empty() {
                         tracing::debug!(target: "claude_stderr", "{}", line);
+                        if let Ok(mut t) = tail.lock() {
+                            if t.len() == 40 {
+                                t.pop_front();
+                            }
+                            t.push_back(line);
+                        }
                     }
                 }
             });
@@ -251,6 +262,7 @@ impl ClaudeProcess {
             stdin,
             stdout: BufReader::with_capacity(64 * 1024, stdout),
             pid,
+            stderr_tail,
         })
     }
 

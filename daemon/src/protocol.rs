@@ -250,6 +250,10 @@ pub enum ClientRequest {
     HibernateSession {
         id: String,
         session_id: String,
+        /// End the process even with background tasks or Remote Control live (explicit
+        /// "Hibernate", quitting). Without it such a process is kept, as the idle reaper keeps it.
+        #[serde(default)]
+        force: bool,
     },
     /// Undo (or redo) the last `rewind_conversation` of a session: stops its process and appends
     /// the marker that names the old leaf (rewind.rs).
@@ -597,6 +601,8 @@ pub struct SessionSummary {
     pub effort: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub permission_mode: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fast_mode: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parent_session_id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -753,6 +759,9 @@ pub struct ActiveSessionState {
     pub streaming_blocks: Vec<StreamingBlockSnapshot>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub remote_control: Option<RemoteControlInfo>,
+    /// Background tasks of the process still running (they keep the session at work).
+    #[serde(default)]
+    pub background_tasks: usize,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Default)]

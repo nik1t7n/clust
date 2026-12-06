@@ -682,6 +682,7 @@ final class AppState {
                         pendingPermissions: active.pendingPermissions,
                         contextTokens: matchingSummary?.contextTokens ?? 0
                     )
+                    tab.fastMode = matchingSummary?.fastMode ?? false
                     tab.isLoadingTranscript = true
                     tabs.append(tab)
                     if activeTabId == nil {
@@ -920,7 +921,7 @@ final class AppState {
             return
         }
 
-        let tab = OpenTab(
+        var tab = OpenTab(
             id: session.sessionId,
             sessionId: session.sessionId,
             projectId: session.projectId,
@@ -933,6 +934,7 @@ final class AppState {
             contextTokens: session.contextTokens ?? 0,
             isLoadingTranscript: true
         )
+        tab.fastMode = session.fastMode ?? false
         let fetch = startTranscriptFetch(projectId: session.projectId, sessionId: session.sessionId, around: around)
         tabs.append(tab)
         recordNavHistory(tab.id)
@@ -1460,14 +1462,14 @@ final class AppState {
         guard let tab = activeTab else { return }
         let key = tab.sessionId ?? tab.id
         Task {
-            _ = try? await client.request(["op": "hibernate_session", "session_id": key], as: JSONValue.self)
+            _ = try? await client.request(["op": "hibernate_session", "session_id": key, "force": true], as: JSONValue.self)
             await refreshSessionsList()
         }
     }
 
     func hibernateSession(sessionId: String) {
         Task {
-            _ = try? await client.request(["op": "hibernate_session", "session_id": sessionId], as: JSONValue.self)
+            _ = try? await client.request(["op": "hibernate_session", "session_id": sessionId, "force": true], as: JSONValue.self)
             await refreshSessionsList()
         }
     }
@@ -1600,6 +1602,9 @@ final class AppState {
         case .sessionStatus(let sid, let status, let pid, let model, let pm):
             if status == .hibernated || status == .error { bgTasks.settleRunning(session: sid) }
             if let idx = tabIndex(for: sid) {
+                // A process that ended mid-turn leaves no stream behind it: its half-written text
+                // would otherwise stay on screen as if Claude were still typing.
+                if status == .hibernated || status == .error { tabs[idx].streamingBlocks = [] }
                 tabs[idx].status = status
                 tabs[idx].pid = pid
                 if let model { tabs[idx].model = model }

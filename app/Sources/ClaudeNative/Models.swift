@@ -99,6 +99,8 @@ struct SessionSummary: Codable, Sendable, Identifiable, Hashable {
     var model: String?
     var effort: String?
     var permissionMode: String?
+    /// Fast mode the session was last sent with from Clust (nil: never set here).
+    var fastMode: Bool?
     var parentSessionId: String?
     var section: String?
     /// Claude.app's sidebar key ("code:<local session id>")
@@ -132,6 +134,7 @@ struct SessionSummary: Codable, Sendable, Identifiable, Hashable {
         case gitBranch = "git_branch"
         case model, effort
         case permissionMode = "permission_mode"
+        case fastMode = "fast_mode"
         case parentSessionId = "parent_session_id"
         case section, key, dot
         case errorCategory = "error_category"

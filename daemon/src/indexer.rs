@@ -482,6 +482,8 @@ pub fn scan_all_sessions(
     // Sessions Clust started from another session (start_session, hand-off) nest under it, as
     // Claude.app nests its side sessions; Claude.app's own lineage (desktop_meta) comes first.
     let started_by = crate::host_mcp::started_by();
+    // What Clust last sent each session with (session_mgr store_settings).
+    let stored = crate::session_mgr::all_stored_settings();
 
     let mut sessions = Vec::with_capacity(tasks.len());
     let mut projects_map: HashMap<String, ProjectSummary> = HashMap::new();
@@ -582,6 +584,16 @@ pub fn scan_all_sessions(
             None
         };
 
+        // Clust's record and Claude.app's: the newer one says what the session was last set to,
+        // the other fills what it lacks; the transcript is the last resort.
+        let st = stored.get(&t.session_id);
+        let clust_newer = st.is_some_and(|st| st.updated_ms.unwrap_or(0) >= dmeta.map(|d| d.last_activity_ms).unwrap_or(0));
+        let pick = |a: Option<String>, b: Option<String>| if clust_newer { a.or(b) } else { b.or(a) };
+        let model = pick(st.and_then(|s| s.model.clone()), dmeta.and_then(|d| d.model.clone())).or(probed.model.clone());
+        let effort = pick(st.and_then(|s| s.effort.clone()), dmeta.and_then(|d| d.effort.clone()));
+        let permission_mode = pick(st.and_then(|s| s.permission_mode.clone()), dmeta.and_then(|d| d.permission_mode.clone()))
+            .or_else(|| probed.permission_mode.clone());
+        let fast_mode = st.and_then(|s| s.fast_mode);
         let nest_parent = dmeta
             .and_then(|d| d.nest_parent_cli.clone())
             .or_else(|| started_by.get(&t.session_id).filter(|p| **p != t.session_id).cloned());
@@ -593,13 +605,10 @@ pub fn scan_all_sessions(
             cwd,
             title: truncate_title(&title, 110),
             git_branch: probed.git_branch,
-            model: dmeta.and_then(|d| d.model.clone()).or(probed.model),
-            effort: dmeta.and_then(|d| d.effort.clone()),
-            // Claude.app's record first (it also changes without a new prompt), else the mode the
-            // transcript's last prompt ran with: the one the CLI resumes in (session_mgr
-            // last_session_state). Without it a session started outside Claude.app reopened as
-            // Manual while its CLI ran in bypass.
-            permission_mode: dmeta.and_then(|d| d.permission_mode.clone()).or_else(|| probed.permission_mode.clone()),
+            model,
+            effort,
+            fast_mode,
+            permission_mode,
             parent_session_id: dmeta.and_then(|d| d.parent_cli_session_id.clone()),
             section: section_name,
             is_pinned,

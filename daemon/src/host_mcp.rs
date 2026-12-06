@@ -39,6 +39,9 @@ pub const SERVERS: &[&str] = &[
 /// Claude.app's does).
 const ASKS: &[&str] = &["request_directory", "change_directory", "set_monitor", "set_auto_merge", "unbind_pr"];
 
+/// Tools whose handler asks the user on the app's own card, in every permission mode.
+const CARD_ASKS: &[&str] = &["delete_session"];
+
 static VISUALIZE_JSON: &str = include_str!(concat!(env!("OUT_DIR"), "/visualize.json"));
 static HOST_TOOLS_JSON: &str = include_str!(concat!(env!("OUT_DIR"), "/host_tools.json"));
 
@@ -87,7 +90,9 @@ pub fn allowed_tools() -> Vec<String> {
                 .cloned()
                 .unwrap_or_default()
                 .into_iter()
-                .filter(|t| t["inputSchema"]["properties"].get("_consent").is_none())
+                // delete_session asks on the app's own card in every mode (its handler), so the
+                // CLI's prompt would ask a second time.
+                .filter(|t| t["inputSchema"]["properties"].get("_consent").is_none() || CARD_ASKS.contains(&t["name"].as_str().unwrap_or("")))
                 .filter(|t| !ASKS.contains(&t["name"].as_str().unwrap_or("")))
                 .filter_map(move |t| t["name"].as_str().map(|n| format!("mcp__{}__{}", s, n)))
         })
@@ -320,9 +325,39 @@ async fn sessions(socket: &Path, include_archived: bool) -> Result<Vec<Value>> {
                     x[k] = json!(v);
                 }
             }
+            x["live_status"] = w["status"].clone();
+            x["background_tasks"] = w["background_tasks"].clone();
         }
     }
     Ok(list)
+}
+
+/// Why a session counts as at work, if it does: mid-turn, waiting for the user's answer, or with
+/// background tasks still running (from its live process, not the stored record). Claude.app
+/// leaves such a session alone in archive, delete and clear, and says so.
+fn at_work(x: &Value) -> Option<&'static str> {
+    if x["has_pending_permission"].as_bool() == Some(true) || x["live_status"].as_str() == Some("waiting_permission") {
+        return Some("waits for the user's answer");
+    }
+    match x["live_status"].as_str() {
+        Some("running") => return Some("is working (mid-turn)"),
+        Some("starting") => return Some("is still starting"),
+        _ => {}
+    }
+    if x["background_tasks"].as_u64().unwrap_or(0) > 0 {
+        return Some("has background tasks running");
+    }
+    None
+}
+
+/// Uncommitted changes in a session's worktree (a `.claude/worktrees/` checkout of its own):
+/// Some(true) dirty, Some(false) clean, None when it is not one or git cannot tell.
+fn worktree_dirty(cwd: &str) -> Option<bool> {
+    if !cwd.contains("/.claude/worktrees/") || !Path::new(cwd).is_dir() {
+        return None;
+    }
+    let out = std::process::Command::new("git").args(["-C", cwd, "status", "--porcelain"]).output().ok()?;
+    out.status.success().then(|| !out.stdout.is_empty())
 }
 
 /// A session by id: "self", the CLI's id, Claude.app's `local_` id, or a unique prefix of either.
@@ -505,7 +540,6 @@ async fn start(socket: &Path, args: &Value, me: Option<&Value>) -> Result<(Strin
     let tab_key = format!("tab-{}", uuid::Uuid::new_v4());
     let name = opt(args, "name").map(String::from).unwrap_or_else(|| slug(&title));
     let wake = args["wake_when_done"].as_bool().unwrap_or(true);
-    link(&tab_key, me.map(|m| s(m, "session_id")), Some(&name), wake);
     // Permission mode, as Claude.app: the new session runs in this session's own mode unless the
     // call asks for a lower one; a higher one is refused. This session's mode is the one its
     // process runs with now (else the one its last turn ran with, from its transcript), so a
@@ -536,11 +570,20 @@ async fn start(socket: &Path, args: &Value, me: Option<&Value>) -> Result<(Strin
         req["fork_session"] = json!(true);
         req["cwd"] = parent["cwd"].clone();
     }
-    let data = cli::call(socket, req, Duration::from_secs(90)).await?;
+    // Linked only once the call is valid, and unlinked when it fails: a failed start left a
+    // phantom child in every "Linked sessions now" note and in archive_session's sweep.
+    link(&tab_key, me.map(|m| s(m, "session_id")), Some(&name), wake);
+    let started = cli::call(socket, req, Duration::from_secs(90)).await;
+    let data = match started {
+        Ok(d) if !s(&d, "session_id").is_empty() => d,
+        other => {
+            update_links(|m| {
+                m.remove(&tab_key);
+            });
+            return Err(other.err().unwrap_or_else(|| anyhow!("The session did not start.")));
+        }
+    };
     let mut sid = s(&data, "session_id").to_string();
-    if sid.is_empty() {
-        return Err(anyhow!("The session did not start."));
-    }
     // A new session answers under a temporary key until its CLI reports the real id.
     for _ in 0..120 {
         if !sid.starts_with("tab-") {
@@ -820,6 +863,16 @@ pub async fn call_tool(socket: &Path, server: &str, name: &str, args: &Value) ->
             let x = find(socket, s(args, "session_id")).await?;
             let archived = name == "archive_session";
             let sid = s(&x, "session_id").to_string();
+            // As Claude.app: a session at work or pinned is not archived, and the call says so
+            // (archiving used to stop the process mid-turn and report "archived").
+            if archived && me_id.as_deref() != Some(sid.as_str()) {
+                if let Some(why) = at_work(&x) {
+                    return Ok(format!("'{}' was not archived: it {}. Archive it once it is done.", s(&x, "title"), why));
+                }
+                if x["is_pinned"].as_bool() == Some(true) {
+                    return Ok(format!("'{}' was not archived: it is pinned; the user archives it themselves.", s(&x, "title")));
+                }
+            }
             // Archiving takes the finished sessions it started along, as Claude.app does. A child
             // that is working is left running and named, never cut off mid-turn.
             let mut ids = vec![sid.clone()];
@@ -828,7 +881,7 @@ pub async fn call_tool(socket: &Path, server: &str, name: &str, args: &Value) ->
                 for (c, v) in links() {
                     if v["startedBy"].as_str() == Some(sid.as_str()) {
                         match find(socket, &c).await {
-                            Ok(cx) if state(&cx) == "running" || state(&cx) == "needs_input" => busy.push(s(&cx, "title").to_string()),
+                            Ok(cx) if at_work(&cx).is_some() => busy.push(s(&cx, "title").to_string()),
                             Ok(cx) if cx["is_archived"].as_bool() == Some(true) => {}
                             Ok(_) => ids.push(c),
                             Err(_) => {}
@@ -839,7 +892,7 @@ pub async fn call_tool(socket: &Path, server: &str, name: &str, args: &Value) ->
             let mut failed: Vec<String> = vec![];
             for id in &ids {
                 if archived {
-                    let _ = cli::call(socket, json!({"op": "hibernate_session", "session_id": id}), Duration::from_secs(20)).await;
+                    let _ = cli::call(socket, json!({"op": "hibernate_session", "session_id": id, "force": true}), Duration::from_secs(20)).await;
                 }
                 if let Err(e) = cli::call(socket, json!({"op": "update_session_meta", "session_id": id, "archived": archived}), Duration::from_secs(20)).await {
                     if id == &sid {
@@ -862,8 +915,18 @@ pub async fn call_tool(socket: &Path, server: &str, name: &str, args: &Value) ->
         }
         ("ccd_session_mgmt", "stop_session") => {
             let x = find(socket, s(args, "session_id")).await?;
+            if Some(s(&x, "session_id")) == me_id.as_deref() {
+                return Err(anyhow!("This is this session; you end your own turn by finishing your reply."));
+            }
+            // Only a turn in flight is stopped; an idle, starting or archived session is left alone
+            // and the result says so (it used to report "Stopped" for any session).
+            match x["live_status"].as_str() {
+                Some("running") | Some("waiting_permission") => {}
+                Some("starting") => return Ok(format!("'{}' is still starting; nothing was stopped.", s(&x, "title"))),
+                _ => return Ok(format!("'{}' has no turn running; nothing was stopped.", s(&x, "title"))),
+            }
             cli::call(socket, json!({"op": "interrupt", "session_id": x["session_id"]}), Duration::from_secs(30)).await?;
-            Ok(format!("Stopped the running turn of '{}'. It stays in the sidebar and can be resumed.", s(&x, "title")))
+            Ok(format!("Stopped the running turn of '{}'. It stays in the sidebar and can be resumed; a message already queued in it runs next.", s(&x, "title")))
         }
         ("ccd_session_mgmt", "clear_session") => {
             let x = find(socket, s(args, "session_id")).await?;
@@ -888,16 +951,66 @@ pub async fn call_tool(socket: &Path, server: &str, name: &str, args: &Value) ->
             if ids.is_empty() {
                 return Err(anyhow!("session_ids is required"));
             }
-            let mut done = vec![];
-            for id in ids {
-                let x = find(socket, &id).await?;
-                if Some(s(&x, "session_id")) == me_id.as_deref() {
-                    return Err(anyhow!("This session cannot delete itself."));
-                }
-                cli::call(socket, json!({"op": "delete_session", "session_id": x["session_id"], "project_id": x["project_id"]}), Duration::from_secs(30)).await?;
-                done.push(format!("'{}'", s(&x, "title")));
+            if ids.len() > 25 {
+                return Err(anyhow!("At most 25 session_ids per call; {} were passed.", ids.len()));
             }
-            Ok(format!("Deleted {}.", done.join(", ")))
+            let force = args["force_worktree_cleanup"].as_bool().unwrap_or(false);
+            // What Claude.app's description promises, checked before anything is removed
+            // (2026-12-06 audit: a working or pinned session was deleted, a failure halfway left
+            // the rest undone and unreported, and no one was asked in bypass mode).
+            let mut take: Vec<Value> = vec![];
+            let mut skipped: Vec<String> = vec![];
+            for id in &ids {
+                let x = match find(socket, id).await {
+                    Ok(x) => x,
+                    Err(e) => {
+                        skipped.push(format!("{id}: {e}"));
+                        continue;
+                    }
+                };
+                let title = s(&x, "title").to_string();
+                if Some(s(&x, "session_id")) == me_id.as_deref() {
+                    skipped.push(format!("'{title}': this session cannot delete itself"));
+                } else if let Some(why) = at_work(&x) {
+                    skipped.push(format!("'{title}': it {why}"));
+                } else if x["is_pinned"].as_bool() == Some(true) {
+                    skipped.push(format!("'{title}': it is pinned"));
+                } else if !force && worktree_dirty(s(&x, "cwd")) == Some(true) {
+                    skipped.push(format!("'{title}': its worktree has uncommitted changes (force_worktree_cleanup discards them)"));
+                } else if !take.iter().any(|t| s(t, "session_id") == s(&x, "session_id")) {
+                    take.push(x);
+                }
+            }
+            let mut out = String::new();
+            if !take.is_empty() {
+                // One approval card in the app, in every permission mode, as in Claude.app.
+                let titles: Vec<String> = take.iter().map(|x| s(x, "title").to_string()).collect();
+                let card = json!({"titles": titles, "reason": opt(args, "reason"), "force_worktree_cleanup": force});
+                let answer = crate::host_panes::app_call(socket, "consent", "delete_sessions", &card, 600).await;
+                match answer.as_deref() {
+                    Ok("approved") => {
+                        let (mut done, mut failed) = (vec![], vec![]);
+                        for x in &take {
+                            match cli::call(socket, json!({"op": "delete_session", "session_id": x["session_id"], "project_id": x["project_id"]}), Duration::from_secs(30)).await {
+                                Ok(_) => done.push(format!("'{}'", s(x, "title"))),
+                                Err(e) => failed.push(format!("'{}': {}", s(x, "title"), e)),
+                            }
+                        }
+                        if !done.is_empty() {
+                            out.push_str(&format!("Deleted {}.", done.join(", ")));
+                        }
+                        if !failed.is_empty() {
+                            out.push_str(&format!(" Could not delete: {}.", failed.join("; ")));
+                        }
+                    }
+                    Ok(_) => out.push_str("The user declined; nothing was deleted."),
+                    Err(e) => out.push_str(&format!("Nothing was deleted: the approval card could not be shown ({e}).")),
+                }
+            }
+            if !skipped.is_empty() {
+                out.push_str(&format!(" Skipped: {}.", skipped.join("; ")));
+            }
+            Ok(out.trim().to_string())
         }
         ("ccd_session_mgmt", "set_session_model") => set_settings(socket, args, "model", json!(s(args, "model")), "the model").await,
         ("ccd_session_mgmt", "set_session_effort") => set_settings(socket, args, "effort", json!(s(args, "effort")), "the effort").await,
@@ -1002,7 +1115,10 @@ mod tests {
         }
         let allowed = allowed_tools();
         assert!(allowed.contains(&"mcp__ccd_session__start_session".to_string()));
-        assert!(!allowed.contains(&"mcp__ccd_session_mgmt__delete_session".to_string()), "delete asks the user");
+        // delete asks on the app's own card in every mode, so the CLI's prompt is not added to it;
+        // the other consent tools still go through the CLI's prompt.
+        assert!(allowed.contains(&"mcp__ccd_session_mgmt__delete_session".to_string()), "delete asks on its card");
+        assert!(!allowed.contains(&"mcp__ccd_session_mgmt__archive_session".to_string()), "archive asks the user");
     }
 
     #[test]

@@ -52,6 +52,9 @@ struct WorkerState {
     pid: Option<u32>,
     model: Option<String>,
     permission_mode: Option<String>,
+    /// Effort and fast mode the process runs with (spawn flags, then what a send brought it to).
+    effort: Option<String>,
+    fast_mode: Option<bool>,
     last_activity: Instant,
     cmd_tx: mpsc::UnboundedSender<WorkerCommand>,
     pending_permissions: HashMap<String, PendingPermission>,
@@ -121,6 +124,10 @@ pub struct SessionSettings {
     /// `--add-dir` on every spawn and applied live as `permissions.additionalDirectories`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub add_dirs: Option<Vec<String>>,
+    /// When a value last changed (ms): against Claude.app's own record of the session, the newer
+    /// one is what the session was last set to.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub updated_ms: Option<i64>,
 }
 
 /// New sessions start under a temporary `tab-...` key until the CLI reports its id; callers that
@@ -196,43 +203,57 @@ fn settings_path() -> PathBuf {
     crate::sidebar::private_dir().join("session-settings.json")
 }
 
-static SETTINGS_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+/// Every session's stored settings, for the session list.
+pub fn all_stored_settings() -> HashMap<String, SessionSettings> {
+    crate::json_store::read(&settings_path())
+        .into_iter()
+        .filter_map(|(k, v)| serde_json::from_value(v).ok().map(|st| (k, st)))
+        .collect()
+}
 
 pub fn stored_settings(session_id: &str) -> SessionSettings {
-    let _g = SETTINGS_LOCK.lock();
-    std::fs::read_to_string(settings_path())
-        .ok()
-        .and_then(|s| serde_json::from_str::<HashMap<String, SessionSettings>>(&s).ok())
-        .and_then(|m| m.get(session_id).cloned())
+    crate::json_store::read(&settings_path())
+        .get(session_id)
+        .and_then(|v| serde_json::from_value(v.clone()).ok())
         .unwrap_or_default()
 }
 
+/// Merges `add` into the session's stored settings. Through json_store (2026-12-06 audit): the
+/// old read-modify-write took an unreadable file for an empty one and saved that, erasing every
+/// session's stored model, mode and granted folders; and each `clauded mcp` process held only its
+/// own in-process lock.
 fn store_settings(session_id: &str, add: &SessionSettings) -> SessionSettings {
-    let _g = SETTINGS_LOCK.lock();
-    let path = settings_path();
-    let mut all: HashMap<String, SessionSettings> =
-        std::fs::read_to_string(&path).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default();
-    let e = all.entry(session_id.to_string()).or_default();
-    if add.model.is_some() { e.model = add.model.clone(); }
-    if add.effort.is_some() { e.effort = add.effort.clone(); }
-    if add.permission_mode.is_some() { e.permission_mode = add.permission_mode.clone(); }
-    if add.fast_mode.is_some() { e.fast_mode = add.fast_mode; }
-    if add.output_style.is_some() { e.output_style = add.output_style.clone(); }
-    if let Some(d) = &add.add_dirs {
-        let mut v = e.add_dirs.clone().unwrap_or_default();
-        for x in d {
-            if !v.contains(x) { v.push(x.clone()); }
+    let res = crate::json_store::update(&settings_path(), |all| {
+        let mut e: SessionSettings = all.get(session_id).and_then(|v| serde_json::from_value(v.clone()).ok()).unwrap_or_default();
+        if add.model.is_some() { e.model = add.model.clone(); }
+        if add.effort.is_some() { e.effort = add.effort.clone(); }
+        if add.permission_mode.is_some() { e.permission_mode = add.permission_mode.clone(); }
+        if add.fast_mode.is_some() { e.fast_mode = add.fast_mode; }
+        if add.output_style.is_some() { e.output_style = add.output_style.clone(); }
+        if let Some(d) = &add.add_dirs {
+            let mut v = e.add_dirs.clone().unwrap_or_default();
+            for x in d {
+                if !v.contains(x) { v.push(x.clone()); }
+            }
+            e.add_dirs = Some(v);
         }
-        e.add_dirs = Some(v);
-    }
-    let merged = e.clone();
-    if let Ok(text) = serde_json::to_string_pretty(&all) {
-        let tmp = path.with_extension("json.tmp");
-        if std::fs::write(&tmp, text).is_ok() {
-            let _ = std::fs::rename(&tmp, &path);
+        let before: Option<SessionSettings> = all.get(session_id).and_then(|v| serde_json::from_value(v.clone()).ok());
+        let mut cmp = e.clone();
+        cmp.updated_ms = before.as_ref().and_then(|b| b.updated_ms);
+        if before.as_ref() == Some(&cmp) {
+            return Ok(e);
+        }
+        e.updated_ms = Some(chrono::Utc::now().timestamp_millis());
+        all.insert(session_id.to_string(), serde_json::to_value(&e)?);
+        Ok(e)
+    });
+    match res {
+        Ok(e) => e,
+        Err(err) => {
+            tracing::warn!(error = %err, "session settings not stored");
+            stored_settings(session_id)
         }
     }
-    merged
 }
 
 pub struct SessionManager {
@@ -392,6 +413,7 @@ impl SessionManager {
                 pending_permissions: w.pending_permissions.values().cloned().collect(),
                 streaming_blocks: w.streaming_blocks.clone(),
                 remote_control: w.rc.clone(),
+                background_tasks: w.running_tasks.len(),
             })
             .collect()
     }
@@ -430,6 +452,18 @@ impl SessionManager {
             }
             _ => (model, effort, permission_mode, fast_mode),
         };
+        // What the person sent with is what the session is set to now: kept, so a reopened tab and
+        // the next process start from it (effort and fast mode were known only to the open tab, and
+        // a restart brought back High and fast off). Automated sends change nothing.
+        if let Some(sid) = session_id.as_deref().filter(|s| !s.starts_with("tab-") && !if_free && !fork_session) {
+            store_settings(sid, &SessionSettings {
+                model: model.clone(),
+                effort: effort.clone(),
+                permission_mode: permission_mode.clone(),
+                fast_mode,
+                ..Default::default()
+            });
+        }
         let key = if fork_session {
             client_tab_id
                 .clone()
@@ -462,6 +496,26 @@ impl SessionManager {
                 if let Some(m) = permission_mode.as_ref().filter(|m| !if_free && w.permission_mode.as_ref() != Some(*m)) {
                     let _ = w.cmd_tx.send(WorkerCommand::SetPermissionMode(m.clone()));
                     w.permission_mode = Some(m.clone());
+                }
+                // Effort and fast mode the same way (the tab changes them on the live process, but a
+                // tab reopened after an app restart, or another app, may have left it elsewhere).
+                let mut flags = serde_json::Map::new();
+                if let Some(e) = effort.as_ref().filter(|e| !if_free && !e.is_empty() && w.effort.as_ref() != Some(*e)) {
+                    flags.insert("effortLevel".into(), json!(e));
+                    w.effort = Some(e.clone());
+                }
+                if let Some(f) = fast_mode.filter(|f| !if_free && w.fast_mode != Some(*f)) {
+                    flags.insert("fastMode".into(), json!(f));
+                    w.fast_mode = Some(f);
+                }
+                if !flags.is_empty() {
+                    let (reply, _) = tokio::sync::oneshot::channel();
+                    let _ = w.cmd_tx.send(WorkerCommand::Control {
+                        request_id: format!("ctl-{}", uuid::Uuid::new_v4()),
+                        subtype: "apply_flag_settings".into(),
+                        body: json!({"settings": Value::Object(flags)}),
+                        reply,
+                    });
                 }
                 w.status = SessionRuntimeStatus::Running;
                 w.last_activity = Instant::now();
@@ -729,7 +783,7 @@ impl SessionManager {
             resume_session_id: session_id.clone(),
             fork_session,
             model: model.clone(),
-            effort,
+            effort: effort.clone(),
             permission_mode: permission_mode.clone(),
             fast_mode,
             no_session_persistence: false,
@@ -776,6 +830,8 @@ impl SessionManager {
                     pid,
                     model: model.clone(),
                     permission_mode: permission_mode.clone(),
+                    effort: effort.clone(),
+                    fast_mode,
                     last_activity: Instant::now(),
                     cmd_tx,
                     pending_permissions: HashMap::new(),
@@ -832,18 +888,27 @@ impl SessionManager {
         cmd_rx: &mut mpsc::UnboundedReceiver<WorkerCommand>,
     ) {
         let my_pid = proc.pid;
-        let mut line = String::new();
+        // Bytes of the line being read. read_until keeps what it read when another branch of the
+        // select wins (a command arrives mid-line) and continues on the next call, so the buffer
+        // is emptied only once a whole line is taken. The old loop cleared it at the top of every
+        // pass and dropped the head of a long line whenever a command came in while it was read:
+        // a lost `result` left the tab running forever.
+        let mut buf: Vec<u8> = Vec::with_capacity(64 * 1024);
+        // The CLI ended on its own (EOF), not because the worker told it to.
+        let mut exited_alone = false;
         let mut pending_ctl: HashMap<String, tokio::sync::oneshot::Sender<Value>> = HashMap::new();
         loop {
-            line.clear();
             tokio::select! {
-                read_res = proc.stdout.read_line(&mut line) => {
+                read_res = proc.stdout.read_until(b'\n', &mut buf) => {
                     match read_res {
                         Ok(0) => {
                             // EOF: claude exited
+                            exited_alone = true;
                             break;
                         }
                         Ok(_) => {
+                            let line = String::from_utf8_lossy(&buf).into_owned();
+                            buf.clear();
                             let trimmed = line.trim();
                             if trimmed.is_empty() || !trimmed.starts_with('{') {
                                 continue;
@@ -960,28 +1025,37 @@ impl SessionManager {
             }
         }
 
+        // A CLI that ended on its own has usually exited already: its status says how.
+        let exit_status = if exited_alone {
+            tokio::time::timeout(Duration::from_secs(3), proc.child.wait()).await.ok().and_then(|r| r.ok())
+        } else {
+            None
+        };
         // End the process the way a clean quit does (SIGINT: transcript flushed, Remote Control
-        // detached with its session kept), then make sure it is gone.
-        if let Some(pid) = proc.pid {
-            // SAFETY: plain signal to our own child.
-            unsafe { libc::kill(pid as i32, libc::SIGINT) };
-            let _ = tokio::time::timeout(Duration::from_secs(3), proc.child.wait()).await;
+        // detached with its session kept), then make sure it is gone. Never signal a pid already
+        // reaped above: it may belong to another process by now.
+        if exit_status.is_none() {
+            if let Some(pid) = proc.pid {
+                // SAFETY: plain signal to our own child, still unreaped.
+                unsafe { libc::kill(pid as i32, libc::SIGINT) };
+                let _ = tokio::time::timeout(Duration::from_secs(3), proc.child.wait()).await;
+            }
+            let _ = proc.child.kill().await;
+            let _ = proc.child.wait().await;
         }
-        let _ = proc.child.kill().await;
-        let _ = proc.child.wait().await;
         // Only our own entry: a new process of the same session (taken back right after a yield)
         // may already sit under this key.
         let removed = {
             let mut guard = self.workers.lock().await;
             if guard.get(&current_key).is_some_and(|w| w.pid == my_pid) {
-                guard.remove(&current_key);
-                true
+                guard.remove(&current_key)
             } else {
-                false
+                None
             }
         };
-        if !removed {
-            return;
+        let Some(gone) = removed else { return };
+        if exited_alone {
+            self.report_cli_exit(&current_key, &gone, exit_status, &proc.stderr_tail);
         }
         let _ = self.event_tx.send(DaemonEvent::SessionStatus {
             session_id: current_key,
@@ -990,6 +1064,44 @@ impl SessionManager {
             model: None,
             permission_mode: None,
         });
+    }
+
+    /// The CLI ended without being told to (2026-12-06 audit): the tab only went to sleep, with no
+    /// word of why, a pending permission card stayed up, and a side session that died mid-turn
+    /// never woke the session that started it. Claude.app says "Claude Code process exited with
+    /// code N" with the end of stderr; so does this, unless the CLI ended cleanly between turns.
+    fn report_cli_exit(
+        &self,
+        key: &str,
+        gone: &WorkerState,
+        status: Option<std::process::ExitStatus>,
+        stderr_tail: &std::sync::Mutex<std::collections::VecDeque<String>>,
+    ) {
+        let mid_turn = matches!(gone.status, SessionRuntimeStatus::Running | SessionRuntimeStatus::WaitingPermission);
+        for request_id in gone.pending_permissions.keys() {
+            let _ = self.event_tx.send(DaemonEvent::PermissionResolved { session_id: key.to_string(), request_id: request_id.clone() });
+        }
+        let clean = status.is_some_and(|s| s.success());
+        if clean && !mid_turn {
+            return;
+        }
+        let how = match status.and_then(|s| s.code()) {
+            Some(code) => format!("exited with code {code}"),
+            None => match status.and_then(|s| std::os::unix::process::ExitStatusExt::signal(&s)) {
+                Some(sig) => format!("was killed by signal {sig}"),
+                None => "exited".to_string(),
+            },
+        };
+        let tail: Vec<String> = stderr_tail.lock().map(|t| t.iter().rev().take(8).rev().cloned().collect()).unwrap_or_default();
+        let mut message = format!("Claude Code process {how}.");
+        if !tail.is_empty() {
+            message.push_str(&format!(" stderr: {}", tail.join("\n")));
+        }
+        tracing::warn!(session = %key, "{}", message);
+        let _ = self.event_tx.send(DaemonEvent::SessionError { session_id: key.to_string(), message });
+        if mid_turn {
+            crate::side_notes::turn_ended(key.to_string(), None, false);
+        }
     }
 
     async fn handle_cli_event(
@@ -1009,11 +1121,26 @@ impl SessionManager {
                 // Links made under the temporary key (who started this session) follow the id
                 // now, before its first turn can end and look its parent up.
                 crate::host_mcp::rekey_links(&old_key, real_sid);
-                {
+                let first = {
                     let mut guard = self.workers.lock().await;
-                    if let Some(mut w) = guard.remove(&old_key) {
+                    guard.remove(&old_key).map(|mut w| {
                         w.session_id = real_sid.to_string();
+                        let st = SessionSettings {
+                            model: w.model.clone(),
+                            effort: w.effort.clone(),
+                            permission_mode: w.permission_mode.clone(),
+                            fast_mode: w.fast_mode,
+                            ..Default::default()
+                        };
                         guard.insert(real_sid.to_string(), w);
+                        st
+                    })
+                };
+                // A new session's settings, kept from its first send on (sends store them only
+                // once the session has an id).
+                if old_key.starts_with("tab-") {
+                    if let Some(st) = first {
+                        store_settings(real_sid, &st);
                     }
                 }
                 *current_key = real_sid.to_string();
@@ -1179,6 +1306,28 @@ impl SessionManager {
                             session_id: current_key.clone(),
                             request: perm,
                         });
+                    }
+                }
+            }
+            "control_cancel_request" => {
+                // The CLI withdrew a request (answered from the phone through Remote Control, Esc,
+                // the turn ended): its card goes, as in Claude.app's handleControlCancelRequest.
+                // Before this the card stayed up and the session stayed "waiting" mid-turn.
+                let request_id = val.get("request_id").and_then(|v| v.as_str()).unwrap_or("").to_string();
+                let mut guard = self.workers.lock().await;
+                if let Some(w) = guard.get_mut(current_key.as_str()) {
+                    if w.pending_permissions.remove(&request_id).is_some() {
+                        let _ = self.event_tx.send(DaemonEvent::PermissionResolved { session_id: current_key.clone(), request_id });
+                        if w.pending_permissions.is_empty() && w.status == SessionRuntimeStatus::WaitingPermission {
+                            w.status = SessionRuntimeStatus::Running;
+                            let _ = self.event_tx.send(DaemonEvent::SessionStatus {
+                                session_id: current_key.clone(),
+                                status: SessionRuntimeStatus::Running,
+                                pid: w.pid,
+                                model: w.model.clone(),
+                                permission_mode: w.permission_mode.clone(),
+                            });
+                        }
                     }
                 }
             }
@@ -1744,9 +1893,15 @@ impl SessionManager {
         })
     }
 
-    pub async fn hibernate(&self, session_id: &str) -> Result<bool> {
+    /// Ends the session's process. Unless `force`, a process with background tasks or live Remote
+    /// Control is kept (2026-12-06 audit: closing an idle tab killed its dev server or monitor,
+    /// while the idle reaper already spared it).
+    pub async fn hibernate(&self, session_id: &str, force: bool) -> Result<bool> {
         let guard = self.workers.lock().await;
         if let Some(w) = guard.get(session_id) {
+            if !force && (!w.running_tasks.is_empty() || Self::rc_live(w)) {
+                return Ok(false);
+            }
             let _ = w.cmd_tx.send(WorkerCommand::Shutdown);
             return Ok(true);
         }
@@ -1756,7 +1911,7 @@ impl SessionManager {
     /// Stop the session's process and wait until it is gone (a caller that is about to edit the
     /// transcript file must not race the CLI's own writes).
     pub async fn stop_and_wait(&self, session_id: &str) {
-        let _ = self.hibernate(session_id).await;
+        let _ = self.hibernate(session_id, true).await;
         for _ in 0..100 {
             if !self.workers.lock().await.contains_key(session_id) {
                 return;
