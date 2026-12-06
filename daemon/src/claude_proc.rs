@@ -132,6 +132,8 @@ pub struct SpawnOptions {
     /// The output style chosen for this session (the title-bar menu or set_session_output_style),
     /// passed at spawn so it survives the process; None keeps the user's own default.
     pub output_style: Option<String>,
+    /// `--thinking-display` ("summarized" or "omitted"), as the app's transcript view wants it.
+    pub thinking_display: Option<String>,
     pub no_session_persistence: bool,
     /// The key the session's link to the session that started it is kept under (its id, or the
     /// temporary tab key of a new one), for Claude.app's side-session brief.
@@ -171,6 +173,9 @@ impl ClaudeProcess {
             if !model.is_empty() {
                 cmd.arg("--model").arg(model);
             }
+        }
+        if let Some(d) = opts.thinking_display.as_deref().filter(|d| !d.is_empty()) {
+            cmd.arg("--thinking-display").arg(d);
         }
         if let Some(effort) = &opts.effort {
             if !effort.is_empty() {
@@ -506,6 +511,7 @@ pub fn parse_init_response(resp: &Value) -> InitProbeResult {
                     supports_effort: flag("supportsEffort"),
                     supports_fast_mode: flag("supportsFastMode"),
                     supports_auto_mode: flag("supportsAutoMode"),
+                    overflow: flag("overflow"),
                 });
             }
         }
@@ -555,6 +561,7 @@ pub async fn probe_claude_metadata(claude_bin: PathBuf) -> Result<InitProbeResul
         permission_mode: None,
         fast_mode: None,
         output_style: None,
+        thinking_display: None,
         no_session_persistence: true,
         link_key: None,
     };
@@ -611,6 +618,7 @@ pub async fn probe_control(
         permission_mode: None,
         fast_mode: None,
         output_style: None,
+        thinking_display: None,
         no_session_persistence: false,
         link_key: None,
     };

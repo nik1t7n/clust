@@ -628,6 +628,9 @@ final class AppState {
 
     func refreshInitialState() async {
         loadModelCatalog()
+        // A daemon that just (re)started knows neither: tell it again on every connection.
+        HostWatch.shared.reportThinkingDisplay(self)
+        VisibleSessions.shared.report(force: true)
         refreshPlanUsage(startup: true)
         Task { await refreshScheduledResumes() }
         typealias SessionsResp = StartupSessions
@@ -982,10 +985,50 @@ final class AppState {
         tabs.append(tab)
         recordNavHistory(tab.id)
         activeTabId = tab.id
+        applyCLIDefaults(tabId: tab.id, cwd: targetCwd)
 
         Task {
             await refreshGitStatus(tabId: tab.id, cwd: targetCwd)
         }
+    }
+
+    /// A new session starts the way the CLI itself would start in that folder, which is what
+    /// Claude.app reads too: the model and effort the CLI applies (settings.json `model` and
+    /// `effortLevel`, else its own defaults) and the permission mode the settings give
+    /// (`permissions.defaultMode`). What the user picks before the answer arrives is kept.
+    func applyCLIDefaults(tabId: String, cwd: String) {
+        guard let t = tabs.first(where: { $0.id == tabId }) else { return }
+        let (model0, effort0, mode0) = (t.model, t.effort, t.permissionMode)
+        Task {
+            guard let v = await cliTry(.getSettings, session: nil, cwd: cwd, timeout: 30),
+                  let i = tabs.firstIndex(where: { $0.id == tabId }), tabs[i].sessionId == nil, tabs[i].messages.isEmpty else { return }
+            if tabs[i].model == model0, let m = v["applied"]?["model"]?.stringValue,
+               let row = ComposerPicker.selected(in: pickerModels, raw: m) {
+                tabs[i].model = row.value
+            }
+            if tabs[i].effort == effort0, let e = v["applied"]?["effort"]?.stringValue, !e.isEmpty,
+               selectedPickerModel(for: tabs[i]).map({ $0.effortLevels.contains(e) }) ?? true {
+                tabs[i].effort = e
+            }
+            if tabs[i].permissionMode == mode0, let mode = Self.settingsDefaultMode(v) {
+                tabs[i].permissionMode = mode
+            }
+        }
+    }
+
+    /// `permissions.defaultMode` from the CLI's settings, as Claude.app takes it (`j_`): a mode
+    /// that does more without asking counts only from settings the user owns, so a checked-in
+    /// project file cannot start sessions in bypass or auto (nor a project file in Accept edits).
+    static func settingsDefaultMode(_ v: JSONValue) -> String? {
+        guard let mode = v["effective"]?["permissions"]?["defaultMode"]?.stringValue, !mode.isEmpty else { return nil }
+        let doesMore: Set<String> = ["bypassPermissions", "auto", "acceptEdits"]
+        guard doesMore.contains(mode) else { return mode }
+        let notFrom: Set<String> = mode == "acceptEdits" ? ["project"] : ["project", "local"]
+        for s in (v["sources"]?.asArray ?? []).reversed() where s["settings"]?["permissions"]?["defaultMode"]?.stringValue != nil {
+            let source = (s["source"]?.stringValue ?? "").replacingOccurrences(of: "Settings", with: "")
+            return notFrom.contains(source) ? nil : mode
+        }
+        return mode
     }
 
     func forkActiveSession() {

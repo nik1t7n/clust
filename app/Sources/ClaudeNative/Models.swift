@@ -441,6 +441,8 @@ struct ModelInfo: Codable, Sendable, Identifiable, Hashable {
     @Missing var supportsEffort: Bool = false
     @Missing var supportsFastMode: Bool = false
     @Missing var supportsAutoMode: Bool = false
+    /// The CLI lists it under "More models" (its `overflow` flag), not in the main rows.
+    @Missing var overflow: Bool = false
 
     enum CodingKeys: String, CodingKey {
         case value
@@ -451,6 +453,7 @@ struct ModelInfo: Codable, Sendable, Identifiable, Hashable {
         case supportsEffort = "supports_effort"
         case supportsFastMode = "supports_fast_mode"
         case supportsAutoMode = "supports_auto_mode"
+        case overflow
     }
 
     init(from decoder: Decoder) throws {
@@ -463,6 +466,7 @@ struct ModelInfo: Codable, Sendable, Identifiable, Hashable {
         supportsEffort = try c.decodeIfPresent(Bool.self, forKey: .supportsEffort) ?? false
         supportsFastMode = try c.decodeIfPresent(Bool.self, forKey: .supportsFastMode) ?? false
         supportsAutoMode = try c.decodeIfPresent(Bool.self, forKey: .supportsAutoMode) ?? false
+        overflow = try c.decodeIfPresent(Bool.self, forKey: .overflow) ?? false
     }
 
     init(value: String, displayName: String, description: String, supportedEffortLevels: [String]) {

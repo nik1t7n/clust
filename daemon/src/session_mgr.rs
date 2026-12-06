@@ -74,6 +74,9 @@ struct WorkerState {
     context_tokens: u64,
     /// The first message of a session this process started new: titled once its first turn ends.
     opening: Option<String>,
+    /// Told to shut down (hibernate, quit): a send waits until it is gone and starts a new process,
+    /// instead of writing to one that is about to exit (the message was lost).
+    closing: bool,
 }
 
 /// A message sent from Clust while another app was in the middle of a turn on that session: it
@@ -272,6 +275,8 @@ pub struct SessionManager {
     /// Sessions on screen in the app (set_visible_sessions) and when it last said so. Their
     /// processes are never reaped, as Claude.app's WarmLifecycle never ends a visible tab's.
     visible: std::sync::Mutex<(std::collections::HashSet<String>, Instant)>,
+    /// How processes return thinking, as the app's transcript view wants it (`--thinking-display`).
+    thinking_display: std::sync::Mutex<Option<String>>,
 }
 
 /// How long the app's last report of what is on screen holds: it repeats it every two minutes,
@@ -304,6 +309,7 @@ impl SessionManager {
             idle_timeout: Duration::from_secs(idle_timeout_secs),
             max_warm_workers,
             visible: std::sync::Mutex::new((Default::default(), Instant::now())),
+            thinking_display: std::sync::Mutex::new(None),
             workers: Arc::new(Mutex::new(HashMap::new())),
             info: Arc::new(RwLock::new(info)),
             event_tx,
@@ -388,6 +394,7 @@ impl SessionManager {
             idle_timeout: Duration::from_secs(120),
             max_warm_workers: 2,
             visible: std::sync::Mutex::new((Default::default(), Instant::now())),
+            thinking_display: std::sync::Mutex::new(None),
             workers: Arc::new(Mutex::new(HashMap::new())),
             info: Arc::new(RwLock::new(DaemonInfo::default())),
             event_tx,
@@ -450,6 +457,16 @@ impl SessionManager {
         fast_mode: Option<bool>,
         if_free: bool,
     ) -> Result<String> {
+        // A process told to shut down is still in the map until it has exited (up to a few
+        // seconds: SIGINT, transcript flush). A message for it waits and goes to a new one.
+        if let Some(sid) = session_id.as_deref() {
+            for _ in 0..160 {
+                if !self.workers.lock().await.get(sid).is_some_and(|w| w.closing) {
+                    break;
+                }
+                tokio::time::sleep(Duration::from_millis(50)).await;
+            }
+        }
         // What another session set for this one fills what the caller left out (the app always
         // sends its tab's values, which the SessionSettings event already brought up to date).
         let (model, effort, permission_mode, fast_mode) = match session_id.as_deref() {
@@ -802,6 +819,7 @@ impl SessionManager {
             permission_mode: permission_mode.clone(),
             fast_mode,
             output_style: session_id.as_deref().and_then(|s| stored_settings(s).output_style),
+            thinking_display: self.thinking_display.lock().unwrap().clone(),
             no_session_persistence: false,
             link_key: if fork_session { client_tab_id.clone().or(Some(key.clone())) } else { session_id.clone().or(client_tab_id.clone()).or(Some(key.clone())) },
         };
@@ -856,6 +874,7 @@ impl SessionManager {
                     rc,
                     yielding: false,
                 context_tokens: 0,
+                    closing: false,
                     opening: if session_id.is_none() && !fork_session { first.as_ref().map(|f| f.0.clone()).filter(|s| !s.trim().is_empty()) } else { None },
                 },
             );
@@ -1978,12 +1997,15 @@ impl SessionManager {
     /// Control is kept (2026-12-06 audit: closing an idle tab killed its dev server or monitor,
     /// while the idle reaper already spared it).
     pub async fn hibernate(&self, session_id: &str, force: bool) -> Result<bool> {
-        let guard = self.workers.lock().await;
+        let mut guard = self.workers.lock().await;
         if let Some(w) = guard.get(session_id) {
             if !force && (!w.running_tasks.is_empty() || Self::rc_live(w)) {
                 return Ok(false);
             }
             let _ = w.cmd_tx.send(WorkerCommand::Shutdown);
+            if let Some(w) = guard.get_mut(session_id) {
+                w.closing = true;
+            }
             return Ok(true);
         }
         Ok(false)
@@ -1992,9 +2014,10 @@ impl SessionManager {
     /// Ends every process, all at once, and waits for them up to `limit`.
     pub async fn shutdown_all(&self, limit: Duration) {
         {
-            let guard = self.workers.lock().await;
-            for w in guard.values() {
+            let mut guard = self.workers.lock().await;
+            for w in guard.values_mut() {
                 let _ = w.cmd_tx.send(WorkerCommand::Shutdown);
+                w.closing = true;
             }
         }
         let until = Instant::now() + limit;
@@ -2020,6 +2043,27 @@ impl SessionManager {
     }
 
     /// The sessions on screen now (the app's tabs and split panes), replacing the last report.
+    /// The transcript view now shows thinking or not (Claude.app's view-open flip): every live
+    /// process is told (`set_max_thinking_tokens` with only the display, so the budget stays), and
+    /// processes started later get it as `--thinking-display`. Summaries cost tokens, so they are
+    /// asked for only while they are shown.
+    pub async fn set_thinking_display(&self, display: String) {
+        {
+            let mut cur = self.thinking_display.lock().unwrap();
+            if cur.as_deref() == Some(display.as_str()) {
+                return;
+            }
+            *cur = Some(display.clone());
+        }
+        let keys: Vec<String> = self.workers.lock().await.keys().cloned().collect();
+        for k in keys {
+            let r = self.control(Some(k.clone()), None, "set_max_thinking_tokens".into(), json!({"max_thinking_tokens": null, "thinking_display": display}), 15).await;
+            if let Err(e) = r {
+                tracing::debug!(session = %k, error = %e, "thinking display not applied");
+            }
+        }
+    }
+
     pub fn set_visible(&self, ids: Vec<String>) {
         if let Ok(mut v) = self.visible.lock() {
             *v = (ids.into_iter().collect(), Instant::now());

@@ -226,6 +226,12 @@ pub enum ClientRequest {
         #[serde(default)]
         parent_session_id: Option<String>,
     },
+    /// How the CLI returns thinking ("summarized" while the transcript view shows thinking, else
+    /// "omitted"): applied to every live process and passed to new ones at spawn.
+    SetThinkingDisplay {
+        id: String,
+        display: String,
+    },
     /// What a New task card shows: open, starting, started (with its session), withdrawn, expired.
     ProposalState {
         id: String,
@@ -748,6 +754,9 @@ pub struct ModelInfo {
     pub supports_fast_mode: bool,
     #[serde(default)]
     pub supports_auto_mode: bool,
+    /// The CLI lists this model under "More models" rather than in the main picker rows.
+    #[serde(default)]
+    pub overflow: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

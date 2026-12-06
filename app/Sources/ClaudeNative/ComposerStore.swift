@@ -180,6 +180,8 @@ struct PickerModel: Identifiable, Equatable {
     let supportsFast: Bool
     let supportsAuto: Bool
     let notice: String?
+    /// Why the catalog offers this model but does not allow it now (shown on a disabled row).
+    var disabledReason: String? = nil
     /// Every id this entry can be called by (catalog id, CLI value, resolved id).
     let aliases: Set<String>
 }
@@ -234,7 +236,10 @@ enum ComposerPicker {
             }
             if !out.isEmpty { return out }
         }
-        // No catalog: the CLI list, one row per concrete model, the newest of each family up front.
+        // No catalog: the CLI list, one row per concrete model. The CLI marks the models it puts
+        // under "More models" (`overflow`); an older CLI without the flag gets the newest of each
+        // family up front.
+        let cliSaysOverflow = cli.contains(where: \.overflow)
         var seen = Set<String>()
         var families = Set<String>()
         var out: [PickerModel] = []
@@ -244,7 +249,8 @@ enum ComposerPicker {
             guard seen.insert(key).inserted else { continue }
             let family = c.displayName.split(separator: " ").first.map(String.init) ?? c.displayName
             out.append(PickerModel(
-                id: key, value: c.value, name: c.displayName, isMain: families.insert(family).inserted,
+                id: key, value: c.value, name: c.displayName,
+                isMain: cliSaysOverflow ? !c.overflow : families.insert(family).inserted,
                 badge: nil, selectorBadge: nil,
                 effortLevels: c.supportsEffort ? c.supportedEffortLevels : [], effortBadges: [:],
                 supportsFast: c.supportsFastMode, supportsAuto: c.supportsAutoMode, notice: nil,

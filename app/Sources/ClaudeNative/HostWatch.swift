@@ -28,6 +28,8 @@ final class HostWatch {
         check(state)
         // Thinking summaries cost tokens, so the CLI is asked for them only while the transcript
         // view shows thinking (main `oy()`: `set_max_thinking_tokens(null, summarized|omitted)`).
+        // clauded keeps the choice: it tells every live process, also those without a tab, and
+        // passes it as `--thinking-display` to processes it starts later.
         watchViewMode(state, last: state.transcriptViewMode)
     }
 
@@ -38,14 +40,16 @@ final class HostWatch {
                 guard let state else { return }
                 let mode = state.transcriptViewMode
                 HostWatch.shared.watchViewMode(state, last: mode)
-                guard mode != last else { return }
-                let display = (mode == .thinking || mode == .verbose) ? "summarized" : "omitted"
-                for tab in state.tabs where tab.sessionId != nil && tab.status != .hibernated {
-                    Task { _ = await state.cliTry(.setMaxThinkingTokens, session: tab.sessionId, cwd: tab.cwd,
-                                                  body: ["max_thinking_tokens": NSNull(), "thinking_display": display]) }
-                }
+                if mode != last { HostWatch.shared.reportThinkingDisplay(state) }
             }
         }
+    }
+
+    /// Sent on every connection to clauded too (a restarted daemon starts without it).
+    func reportThinkingDisplay(_ state: AppState) {
+        let display = (state.transcriptViewMode == .thinking || state.transcriptViewMode == .verbose) ? "summarized" : "omitted"
+        let client = state.client
+        Task { _ = try? await client.request(["op": "set_thinking_display", "display": display], as: JSONValue.self) }
     }
 
     func check(_ state: AppState) {

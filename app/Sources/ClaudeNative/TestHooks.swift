@@ -404,6 +404,14 @@ enum TestHooks {
             guard let st = appState else { return "err not registered" }
             st.openArtifactFile(arg)
             return "ok"
+        case "catalog":
+            // catalog: the model picker's rows and the raw server catalog entries behind them.
+            guard let st = appState else { return "err not registered" }
+            var out = st.pickerModels.map { "row \($0.value) | \($0.name) | main=\($0.isMain) | disabled=\($0.disabledReason ?? "-") | notice=\($0.notice ?? "-")" }
+            for m in st.modelCatalog?.models ?? [] {
+                out.append("cat \(m.id) | \(m.name) | \(m.section) | disabled=\(m.disabledReason ?? "-") | ctx=\(m.contextWindow.map(String.init) ?? "-")")
+            }
+            return "ok " + out.joined(separator: "\n")
         case "session":
             guard let st = appState else { return "err not registered" }
             guard let sess = st.sessions.first(where: { $0.sessionId == arg || $0.sessionId.hasPrefix(arg) }) else { return "err no such session" }

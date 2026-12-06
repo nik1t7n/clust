@@ -31,6 +31,16 @@ what waits.
 | A session held by another app counted as working forever when its CLI ran an MCP server from a shell script or had `ssh` open | any process below the CLI whose name ended in "sh" counted | only a direct child shell given a command (`-c`), which is how the CLI runs Bash tool commands and Monitor, counts (process arguments read with `KERN_PROCARGS2`) |
 | A card withdrawn with `dismiss_task` still offered Start; a dismissed card came back after a restart; proposals never expired | the card never asked clauded; nothing kept a proposal's age | the card asks clauded (`proposal_state`) when it appears and as the feed grows: withdrawn cards are hidden, a start by the model shows Open, a proposal older than a week shows Expired and cannot be started |
 | A session whose tab closed before its first turn ended, or one started while the app was quit, kept its first-message title | the auto title lived in the tab (an in-memory store keyed by tab) | clauded titles a new session after its first completed turn (`generate_session_title`, as Claude.app), stores it, renames the live process and tells the app; a title set meanwhile (rename, start_session) is kept |
+| A new session started in Manual, Opus and High whatever `~/.claude/settings.json` said (here `defaultMode: dontAsk`), and High was not the CLI's own default effort | new tabs took fixed values and always passed them as flags | a new tab asks the CLI for the folder's settings (`get_settings`, as Claude.app): the model and effort the CLI applies (`applied`) and `permissions.defaultMode`, where a mode that does more without asking counts only from settings the user owns (Claude.app's rule: bypass and auto not from project or local files, Accept edits not from project files) |
+| New processes started without `--thinking-display`, and only tabs open in the app heard when the transcript view changed | the app pushed the flip to its own tabs | clauded keeps the display the view wants: every live process is told, new ones get `--thinking-display`, and the app reports it on every connection |
+| The picker put models the CLI lists under "More models" (Mythos 5.2) among the main rows | the fallback guessed main rows by model family | the CLI's own `overflow` flag decides |
+| A message sent right after a session was put to sleep was lost | the process told to shut down stayed in the map until it exited and took the message | a closing process is marked; a send waits for it to go (0.6 s in the test) and starts a new one |
+
+The model catalog: Claude.app no longer keeps the server catalog (`model_selector_config`) on disk; it is
+empty in its IndexedDB cache and absent from the HTTP cache and Local Storage (checked 2026-12-06).
+Badges, `disabled_reason` and `[1m]` rows came only from that catalog, and the CLI's own list has
+none of them, so the picker is built from the CLI list. The cache reader stays: it costs one small
+read at connect and picks the catalog up again if Claude.app stores it.
 
 "At work" comes from the live process (`list_active_sessions` now carries `background_tasks`), not
 from the stored record.
@@ -60,11 +70,17 @@ from the stored record.
   it and no further cursor.
 - A card withdrawn with `dismiss_task` was not shown; the open one showed Start and Dismiss; after
   Dismiss and a restart of the copy it did not come back. Expiry is covered by a unit test.
+- New tabs: a folder whose project file sets bypass opened in Manual (the project's bypass is
+  ignored, as in Claude.app), one with `plan` in Plan, one with no file in Don't ask (the user's
+  setting); all with Opus 5.5 and Medium, the CLI's own default. The process the Plan tab started
+  ran with `--model opus --effort medium --permission-mode plan --thinking-display omitted`.
+- `set_thinking_display summarized` gave a new process `--thinking-display summarized` and a
+  thinking summary in its transcript; after `omitted` the resumed process had the flag and wrote no
+  thinking text. A bad value is refused.
+- Hibernate and an immediate send: the send waited 0.6 s and its reply ("five") is in the transcript.
 - Daemon tests: 83 passed.
 
 ## Later
 
-- New sessions always pass model, effort and mode flags, so `~/.claude/settings.json` defaults never
-  apply, and the picker has no "Default" row.
-- Thinking display is not passed at spawn.
-- The model catalog is read once and ignores `disabledReason`; `[1m]` variants are not shown.
+Nothing from the audit is left open. Not done on purpose: 1M-context rows and disabled-model reasons
+need the server catalog, which Clust does not fetch (it never uses the account session).

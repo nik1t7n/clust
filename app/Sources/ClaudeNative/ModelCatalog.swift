@@ -42,6 +42,8 @@ struct CatalogModel: Equatable, Sendable, Identifiable {
     let effortOptions: [CatalogEffort]
     let notice: String?
     let disabledReason: String?
+    /// Context window in tokens, when the entry says (a `[1m]` id is the 1M-context variant).
+    let contextWindow: Int?
 }
 
 struct ModelCatalog: Equatable, Sendable {
@@ -134,7 +136,8 @@ enum ModelCatalogLoader {
             badge: badge(d["badge"]), selectorBadge: badge(d["selector_badge"]),
             fastModeName: fast, effortOptions: efforts,
             notice: (d["notice"] as? [String: Any])?["text"] as? String,
-            disabledReason: d["disabled_reason"] as? String)
+            disabledReason: d["disabled_reason"] as? String,
+            contextWindow: (d["context_window"] as? Int) ?? (d["context_window"] as? Double).map { Int($0) })
     }
 }
 

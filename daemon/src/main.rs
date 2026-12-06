@@ -706,6 +706,14 @@ async fn dispatch_request(
                 Err(e) => err_resp(id, e.to_string()),
             }
         }
+        ClientRequest::SetThinkingDisplay { id, display } => {
+            if !matches!(display.as_str(), "summarized" | "omitted") {
+                return err_resp(id, format!("display must be summarized or omitted, not {}", display));
+            }
+            let m = mgr.clone();
+            tokio::spawn(async move { m.set_thinking_display(display).await });
+            ok_resp(id, json!({}))
+        }
         ClientRequest::ProposalState { id, task_id } => ok_resp(id, host_mcp::proposal_state(&task_id)),
         ClientRequest::DismissProposal { id, task_id } => match host_mcp::dismiss_proposal(&task_id) {
             Ok(()) => ok_resp(id, json!({})),
