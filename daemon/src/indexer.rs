@@ -17,6 +17,8 @@ struct ProbedMeta {
     cwd: Option<String>,
     git_branch: Option<String>,
     model: Option<String>,
+    /// The mode of the session's last prompt (the CLI stamps it on every user record).
+    permission_mode: Option<String>,
     custom_title: Option<String>,
     summary: Option<String>,
     first_user_prompt: Option<String>,
@@ -593,7 +595,11 @@ pub fn scan_all_sessions(
             git_branch: probed.git_branch,
             model: dmeta.and_then(|d| d.model.clone()).or(probed.model),
             effort: dmeta.and_then(|d| d.effort.clone()),
-            permission_mode: dmeta.and_then(|d| d.permission_mode.clone()),
+            // Claude.app's record first (it also changes without a new prompt), else the mode the
+            // transcript's last prompt ran with: the one the CLI resumes in (session_mgr
+            // last_session_state). Without it a session started outside Claude.app reopened as
+            // Manual while its CLI ran in bypass.
+            permission_mode: dmeta.and_then(|d| d.permission_mode.clone()).or_else(|| probed.permission_mode.clone()),
             parent_session_id: dmeta.and_then(|d| d.parent_cli_session_id.clone()),
             section: section_name,
             is_pinned,
@@ -683,6 +689,10 @@ fn extract_meta_from_line(line: &str, out: &mut ProbedMeta, is_tail: bool) {
 
     if val.get("isSidechain").and_then(|v| v.as_bool()) == Some(true) {
         out.is_sidechain = true;
+    }
+    // Lines come in file order (head, then tail), so the last mode seen is the latest one.
+    if let Some(m) = val.get("permissionMode").and_then(|v| v.as_str()).filter(|m| !m.is_empty()) {
+        out.permission_mode = Some(m.to_string());
     }
 
     let typ = val.get("type").and_then(|v| v.as_str()).unwrap_or("");
@@ -1437,6 +1447,21 @@ pub fn delete_session_file(project_id: &str, session_id: &str) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn probe_keeps_the_last_prompts_permission_mode() {
+        let path = std::env::temp_dir().join(format!("clust-probe-mode-{}.jsonl", std::process::id()));
+        let lines = [
+            r#"{"type":"user","permissionMode":"default","message":{"role":"user","content":"a"}}"#,
+            r#"{"type":"assistant","message":{"role":"assistant","model":"claude-haiku","content":[]}}"#,
+            r#"{"type":"user","permissionMode":"bypassPermissions","message":{"role":"user","content":"b"}}"#,
+        ];
+        std::fs::write(&path, lines.join("\n")).unwrap();
+        let len = std::fs::metadata(&path).unwrap().len();
+        let m = probe_session_file(&path, len);
+        let _ = std::fs::remove_file(&path);
+        assert_eq!(m.permission_mode.as_deref(), Some("bypassPermissions"));
+    }
 
     #[test]
     fn live_task_notification_reads_like_the_transcript_record() {
