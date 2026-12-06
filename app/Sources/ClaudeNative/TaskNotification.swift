@@ -7,6 +7,8 @@ import Foundation
 struct TaskNotification {
     var label: String
     var status: BGTaskStatus
+    /// The tool call that started the task (the Agent or Bash call), when the CLI names it.
+    var toolUseId: String? = nil
 
     static func parse(_ text: String) -> TaskNotification {
         func tag(_ name: String) -> String? {
@@ -14,9 +16,10 @@ struct TaskNotification {
             return String(text[a.upperBound..<b.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines)
         }
         let status = BGTaskStatus(wire: tag("status"))
+        let toolUse = tag("tool-use-id")
         if let id = tag("task-id"), let kind = BackgroundTaskStore.kindsByTaskId[id] {
-            return TaskNotification(label: BGTask.eventLabel(kind: kind, status: status), status: status)
+            return TaskNotification(label: BGTask.eventLabel(kind: kind, status: status), status: status, toolUseId: toolUse)
         }
-        return TaskNotification(label: String((tag("summary") ?? "Background task update").prefix(120)), status: status)
+        return TaskNotification(label: String((tag("summary") ?? "Background task update").prefix(120)), status: status, toolUseId: toolUse)
     }
 }

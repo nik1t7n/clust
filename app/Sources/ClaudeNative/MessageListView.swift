@@ -36,7 +36,7 @@ enum FeedRowItem: Equatable, Identifiable {
     /// the newest turn's, shown as the turn box under the closing message (WrapUpBoxView); older
     /// turns keep only the settled line (WrapUpSettledRow).
     case wrapUpCard(id: String, ask: String, recap: String, actions: [WrapUpAction], latest: Bool)
-    case subagentCard(id: String, description: String, subagentType: String, model: String?, isBackground: Bool, prompt: String, result: String?, isError: Bool)
+    case subagentCard(id: String, description: String, subagentType: String, model: String?, isBackground: Bool, prompt: String, result: String?, isError: Bool, bgStatus: BGTaskStatus?)
     case chapterMarker(id: String, title: String)
     case activityGroup(id: String, headline: String, steps: [ActivityStep], imagePaths: [String], isStreaming: Bool)
     case planChecklist(id: String, title: String?, items: [PlanChecklistItem])
@@ -61,7 +61,7 @@ enum FeedRowItem: Equatable, Identifiable {
         case .artifactCard(let id, _, _, _, _): return "ar-\(id)"
         case .sentFiles(let id, _, _): return "sf-\(id)"
         case .wrapUpCard(let id, _, _, _, _): return "wu-\(id)"
-        case .subagentCard(let id, _, _, _, _, _, _, _): return "sa-\(id)"
+        case .subagentCard(let id, _, _, _, _, _, _, _, _): return "sa-\(id)"
         case .chapterMarker(let id, _): return "ch-\(id)"
         case .activityGroup(let id, _, _, _, _): return "ag-\(id)"
         case .planChecklist(let id, _, _): return "pl-\(id)"
@@ -84,8 +84,11 @@ struct FeedTail {
     var working = false
     var compactingSince: Date? = nil
     var queued: [QueuedMessage] = []
+    /// The session whose background tasks the line under an idle turn counts.
+    var sessionId: String? = nil
     init() {}
     init(_ tab: OpenTab) {
+        sessionId = tab.sessionId
         working = tab.status == .running || tab.status == .starting
         compactingSince = tab.compactingSince
         queued = tab.queuedMessages
@@ -218,9 +221,24 @@ enum FeedBuilder {
             rows.append(.wrapUpCard(id: w.id, ask: w.ask, recap: w.recap, actions: w.actions, latest: latest))
         }
 
+        // How each background task ended, by the tool call that started it, from the CLI's
+        // <task-notification> messages: a background subagent's card reads "Background subagent
+        // completed" only once it has, not when its launch returns.
+        var bgEnded: [String: BGTaskStatus] = [:]
+        for msg in messages where msg.role == "user" && msg.parentToolUseId == nil {
+            for case .text(let t) in msg.blocks where t.hasPrefix("<task-notification>") {
+                let n = TaskNotification.parse(t)
+                if let id = n.toolUseId { bgEnded[id] = n.status }
+            }
+        }
+
         for (mLocal, msg) in messages.enumerated() {
             let mIdx = indexBase + mLocal
-            let isSubagent = msg.parentToolUseId != nil
+            // A subagent's own messages (they carry the Agent call's id) belong to its card, not
+            // to the main feed: live, the CLI streams them into the session's output, and the
+            // feed showed a background subagent's commands and replies as if Claude wrote them.
+            if msg.parentToolUseId != nil { continue }
+            let isSubagent = false
             if msg.role == "user" {
                 var texts: [String] = []
                 var imgs: [String] = []
@@ -422,7 +440,8 @@ enum FeedBuilder {
                                 isBackground: isBg,
                                 prompt: prompt,
                                 result: res?.0,
-                                isError: res?.1 ?? false
+                                isError: res?.1 ?? false,
+                                bgStatus: isBg ? bgEnded[tid] : nil
                             ))
                             continue
                         }
@@ -1134,6 +1153,7 @@ struct MessageListView: View {
         var h = Hasher()
         h.combine(tail.working)
         h.combine(tail.compactingSince)
+        h.combine(tail.sessionId)
         for q in tail.queued { h.combine(q.id) }
         return h.finalize()
     }
@@ -1156,6 +1176,7 @@ struct MessageListView: View {
                     let t = VStack(alignment: .leading, spacing: 6.z) {
                         ForEach(tail.queued) { QueuedMessageRow(tabId: tabId, message: $0) }
                         if tail.working || tail.compactingSince != nil { TurnStatusRow(compactingSince: tail.compactingSince).padding(.top, 6.z) }
+                    else if let st = appState, let sid = tail.sessionId { BackgroundStatusLine(store: st.bgTasks, sessionId: sid).padding(.top, 6.z) }
                         Color.clear.frame(height: 12.z)
                     }
                     return state.map { AnyView(t.environment($0)) } ?? AnyView(t)
@@ -1293,6 +1314,7 @@ struct MessageListView: View {
 
                     ForEach(tail.queued) { QueuedMessageRow(tabId: tabId, message: $0) }
                     if tail.working || tail.compactingSince != nil { TurnStatusRow(compactingSince: tail.compactingSince).padding(.top, 6.z) }
+                    else if let st = appState, let sid = tail.sessionId { BackgroundStatusLine(store: st.bgTasks, sessionId: sid).padding(.top, 6.z) }
 
                     Color.clear
                         .frame(height: 12.z)
@@ -1669,7 +1691,7 @@ private struct FeedRowView: View {
             }
             .padding(.vertical, 10.z)
 
-        case .subagentCard(let cardId, let desc, let sType, let sModel, let isBg, let prompt, let result, let isError):
+        case .subagentCard(let cardId, let desc, let sType, let sModel, let isBg, let prompt, let result, let isError, let bgStatus):
             VStack(alignment: .leading, spacing: 0) {
                 Button(action: onToggleExpand) {
                     HStack(spacing: 9.z) {
@@ -1704,9 +1726,8 @@ private struct FeedRowView: View {
                                         .foregroundStyle(ClaudeTheme.textSecondary)
                                 }
                             }
-                            Text(result == nil ? "Subagent dispatched" : (isError ? "Subagent error" : "Subagent completed"))
-                                .font(.claude(.caption))
-                                .foregroundStyle(isError ? ClaudeTheme.danger : ClaudeTheme.textSecondary)
+                            SubagentStatusLabel(tabId: tabId, toolUseId: cardId, isBackground: isBg,
+                                                ended: bgStatus, result: result, isError: isError)
                         }
 
                         Spacer()

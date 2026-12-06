@@ -198,7 +198,7 @@ struct BenchRow {
             kind = .block; text = caption.isEmpty ? paths.joined(separator: " ") : caption; height = 240
         case .wrapUpCard(_, let ask, _, _, _):
             kind = .block; text = ask; height = 120
-        case .subagentCard(_, let d, _, _, _, _, _, _):
+        case .subagentCard(_, let d, _, _, _, _, _, _, _):
             kind = .line; text = d
         case .chapterMarker(_, let t):
             kind = .line; text = t
