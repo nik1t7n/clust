@@ -477,6 +477,10 @@ pub fn scan_all_sessions(
         }
     }
 
+    // Sessions Clust started from another session (start_session, hand-off) nest under it, as
+    // Claude.app nests its side sessions; Claude.app's own lineage (desktop_meta) comes first.
+    let started_by = crate::host_mcp::started_by();
+
     let mut sessions = Vec::with_capacity(tasks.len());
     let mut projects_map: HashMap<String, ProjectSummary> = HashMap::new();
 
@@ -576,6 +580,9 @@ pub fn scan_all_sessions(
             None
         };
 
+        let nest_parent = dmeta
+            .and_then(|d| d.nest_parent_cli.clone())
+            .or_else(|| started_by.get(&t.session_id).filter(|p| **p != t.session_id).cloned());
         sessions.push(SessionSummary {
             session_id: t.session_id,
             local_session_id: dmeta.and_then(|d| d.local_id.clone()),
@@ -591,7 +598,7 @@ pub fn scan_all_sessions(
             section: section_name,
             is_pinned,
             is_unread,
-            nest_parent_session_id: dmeta.and_then(|d| d.nest_parent_cli.clone()),
+            nest_parent_session_id: nest_parent,
             dot,
             created_at: dmeta.and_then(|d| d.created_ms),
             error_category: if error_dot { dmeta.and_then(|d| d.error_category.clone()) } else { None },

@@ -258,6 +258,16 @@ pub(crate) fn parent_of(child: &str) -> Option<String> {
     links().get(child).and_then(|v| v["startedBy"].as_str().map(String::from))
 }
 
+/// Which session started each session Clust started (`startedBy`), for sidebar nesting. Links
+/// still under a temporary tab key, and those detached (startedBy null), are left out.
+pub(crate) fn started_by() -> std::collections::HashMap<String, String> {
+    links()
+        .into_iter()
+        .filter(|(k, _)| !k.starts_with("tab-"))
+        .filter_map(|(k, v)| v["startedBy"].as_str().filter(|p| !p.is_empty() && !p.starts_with("tab-")).map(|p| (k, p.to_string())))
+        .collect()
+}
+
 fn link(child: &str, parent: Option<&str>, name: Option<&str>, wake: bool) {
     update_links(|m| {
         m.insert(child.to_string(), json!({"startedBy": parent, "name": name, "wakeWhenDone": wake}));
