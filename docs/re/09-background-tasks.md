@@ -34,6 +34,11 @@ Commands: `background_tasks`, `get_task_output`, `stop_task`, `send_task_message
 - `BackgroundTasksPanel.swift`: the pane (replaces the old "active workers" placeholder in the Tasks tab).
 - `RunInBackgroundButton.swift`: on the activity row of the last run when its last Bash call has no result.
 - `TaskNotification.swift`: `<task-notification>` rows worded like Claude.app when the task kind is known.
+- Live rows: the CLI streams only `system/task_notification`; the `<task-notification>` message goes to the
+  transcript file alone, so a live session showed no "Background command completed" row until reopened.
+  `session_mgr.rs` now turns the event into the same message (`indexer::task_notification_message`); a reload
+  replaces it with the file's record. In 600 local transcripts all 1535 such records belong to tasks that fire
+  the event (background Bash and Agent, Bash moved to the background, Monitor, Workflow, SendMessage).
 
 ## Tests (2026-12-03)
 

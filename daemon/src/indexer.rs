@@ -1210,6 +1210,40 @@ fn chrono_like_iso(secs: i64, ms: i64) -> String {
     format!("{:04}-{:02}-{:02}T{:02}:{:02}:{:02}.{:03}Z", y, m, d, rem / 3600, (rem % 3600) / 60, rem % 60, ms)
 }
 
+/// The `<task-notification>` message the CLI writes to the transcript when a background task
+/// ends, built from the stream's `system/task_notification` event.
+///
+/// Why (2026-12-06): the CLI streams only the event; the message itself goes to the transcript
+/// file (a queued prompt, not replayed on stdout), so a live session showed no "Background
+/// command completed" row until it was reopened. Across 1535 such records in 600 local
+/// transcripts every one belongs to a task that fired this event (background Bash and Agent
+/// calls, Bash moved to the background, Monitor, Workflow, SendMessage), so the live message
+/// stands for the one the file gets; a reload replaces it with the file's record.
+pub fn task_notification_message(val: &Value) -> Option<TranscriptMessage> {
+    let task_id = val.get("task_id")?.as_str()?;
+    let field = |k: &str| val.get(k).and_then(|v| v.as_str()).filter(|s| !s.is_empty());
+    let mut text = format!("<task-notification>\n<task-id>{task_id}</task-id>\n");
+    if let Some(t) = field("tool_use_id") {
+        text += &format!("<tool-use-id>{t}</tool-use-id>\n");
+    }
+    if let Some(f) = field("output_file") {
+        text += &format!("<output-file>{f}</output-file>\n");
+    }
+    text += &format!("<status>{}</status>\n", field("status").unwrap_or("completed"));
+    if let Some(s) = field("summary") {
+        text += &format!("<summary>{s}</summary>\n");
+    }
+    text += "</task-notification>";
+    Some(TranscriptMessage {
+        id: field("uuid").map(String::from).unwrap_or_else(|| format!("task-notification-{task_id}")),
+        role: "user".into(),
+        timestamp: None,
+        model: None,
+        parent_tool_use_id: field("parent_tool_use_id").map(String::from),
+        blocks: vec![ContentBlock::Text { text }],
+    })
+}
+
 pub fn parse_jsonl_record(val: &Value) -> Option<TranscriptMessage> {
     let typ = val.get("type")?.as_str()?;
     if typ == "system" {
@@ -1396,6 +1430,18 @@ pub fn delete_session_file(project_id: &str, session_id: &str) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn live_task_notification_reads_like_the_transcript_record() {
+        let ev = serde_json::json!({"type": "system", "subtype": "task_notification", "task_id": "b1",
+            "tool_use_id": "toolu_1", "status": "failed", "summary": "Agent \"x\" failed", "uuid": "u-1"});
+        let m = task_notification_message(&ev).unwrap();
+        assert_eq!((m.id.as_str(), m.role.as_str(), m.parent_tool_use_id.is_none()), ("u-1", "user", true));
+        let ContentBlock::Text { text } = &m.blocks[0] else { panic!() };
+        assert!(text.starts_with("<task-notification>\n<task-id>b1</task-id>\n<tool-use-id>toolu_1</tool-use-id>"));
+        assert!(text.contains("<status>failed</status>") && text.ends_with("</task-notification>"));
+        assert!(task_notification_message(&serde_json::json!({"subtype": "task_notification"})).is_none());
+    }
 
     fn parse(lines: &[&str]) -> Vec<String> {
         static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);

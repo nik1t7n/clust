@@ -1,7 +1,7 @@
 use crate::claude_proc::{
     parse_init_response, probe_claude_metadata, probe_control, ClaudeProcess, SpawnOptions,
 };
-use crate::indexer::{encode_project_id, parse_jsonl_record};
+use crate::indexer::{encode_project_id, parse_jsonl_record, task_notification_message};
 use crate::protocol::{
     ActiveSessionState, DaemonEvent, DaemonInfo, ImageAttachment, PendingPermission,
     RemoteControlInfo, SessionRuntimeStatus, StreamingBlockSnapshot,
@@ -1365,11 +1365,17 @@ impl SessionManager {
                             }
                         }
                     }
+                    // The transcript's <task-notification> row, live (the CLI does not stream it).
+                    // After the event, so the client already knows the task's kind for its wording.
+                    let note = (subtype == "task_notification").then(|| task_notification_message(&val)).flatten();
                     let _ = self.event_tx.send(DaemonEvent::SubagentUpdate {
                         session_id: current_key.clone(),
                         subtype: subtype.to_string(),
                         payload: val,
                     });
+                    if let Some(message) = note {
+                        let _ = self.event_tx.send(DaemonEvent::MessageComplete { session_id: current_key.clone(), message });
+                    }
                 } else if subtype == "bridge_state" {
                     let state = val.get("state").and_then(|v| v.as_str()).unwrap_or("").to_string();
                     let err = val.get("error").and_then(|v| v.as_str()).map(String::from);
