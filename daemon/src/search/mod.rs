@@ -66,13 +66,25 @@ pub fn start(state_dir: &Path) {
         .name("search-start".into())
         .spawn(move || {
             background_qos();
-            match SearchService::open(&dir, true) {
-                Ok(svc) => {
-                    if SERVICE.set(svc.clone()).is_ok() {
-                        svc.run_forever();
+            // The index allows one writer. Another clauded on the same state folder (one being
+            // replaced by an update, or one left over) holds it until it exits, so a failed open
+            // is retried rather than leaving this daemon without search for its whole life
+            // (2026-12-06: a leftover daemon kept the lock and Cmd+K found nothing for hours).
+            let mut wait = std::time::Duration::from_secs(1);
+            loop {
+                match SearchService::open(&dir, true) {
+                    Ok(svc) => {
+                        if SERVICE.set(svc.clone()).is_ok() {
+                            svc.run_forever();
+                        }
+                        return;
+                    }
+                    Err(e) => {
+                        tracing::error!("search index failed to open, retrying in {:?}: {:#}", wait, e);
+                        std::thread::sleep(wait);
+                        wait = (wait * 2).min(std::time::Duration::from_secs(30));
                     }
                 }
-                Err(e) => tracing::error!("search index failed to open: {:#}", e),
             }
         })
         .ok();

@@ -155,12 +155,21 @@ async fn main() -> Result<()> {
     if let Some(parent) = cfg.socket_path.parent() {
         std::fs::create_dir_all(parent)?;
     }
+    // One daemon per socket: a second one would take the socket path from a live daemon, which
+    // keeps running unreachable and holds the search index (2026-12-06).
+    let Some(_instance_lock) = claim_socket(&cfg.socket_path)? else {
+        return Ok(());
+    };
     if cfg.socket_path.exists() {
         let _ = std::fs::remove_file(&cfg.socket_path);
     }
 
     let unix_listener = UnixListener::bind(&cfg.socket_path)
         .with_context(|| format!("bind unix socket {:?}", cfg.socket_path))?;
+    let own_inode = {
+        use std::os::unix::fs::MetadataExt;
+        std::fs::metadata(&cfg.socket_path).map(|m| m.ino()).ok()
+    };
     // Only this user may connect: the socket runs shells and sessions with this user's rights.
     {
         use std::os::unix::fs::PermissionsExt;
@@ -235,8 +244,64 @@ async fn main() -> Result<()> {
         }
     }
 
-    let _ = std::fs::remove_file(&sock_cleanup);
+    // Only our own socket: a path another daemon has bound since is not ours to remove.
+    {
+        use std::os::unix::fs::MetadataExt;
+        if own_inode.is_some() && std::fs::metadata(&sock_cleanup).map(|m| m.ino()).ok() == own_inode {
+            let _ = std::fs::remove_file(&sock_cleanup);
+        }
+    }
     Ok(())
+}
+
+/// Takes `<socket>.lock` (flock, held for the daemon's life, with its pid inside). When another
+/// daemon holds it and answers on the socket, this one is not needed: returns None and the
+/// caller exits. When the holder no longer answers (its socket path was removed or replaced),
+/// nobody can reach it, so it is stopped and the lock taken over.
+fn claim_socket(socket: &std::path::Path) -> Result<Option<std::fs::File>> {
+    use std::io::{Read, Seek, Write};
+    use std::os::unix::io::AsRawFd;
+    let lock_path = socket.with_extension("lock");
+    let mut f = std::fs::OpenOptions::new()
+        .create(true)
+        .read(true)
+        .write(true)
+        .truncate(false)
+        .open(&lock_path)
+        .with_context(|| format!("open {:?}", lock_path))?;
+    for attempt in 0..3 {
+        if unsafe { libc::flock(f.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } == 0 {
+            f.set_len(0)?;
+            f.rewind()?;
+            write!(f, "{}", std::process::id())?;
+            f.flush()?;
+            return Ok(Some(f));
+        }
+        let mut text = String::new();
+        f.rewind()?;
+        let _ = f.read_to_string(&mut text);
+        let holder: i32 = text.trim().parse().unwrap_or(0);
+        if std::os::unix::net::UnixStream::connect(socket).is_ok() {
+            tracing::info!(holder, "another clauded serves this socket; exiting");
+            return Ok(None);
+        }
+        if holder <= 1 || attempt == 2 {
+            anyhow::bail!("{:?} is locked by pid {} and its socket does not answer", lock_path, holder);
+        }
+        tracing::warn!(holder, "clauded holding this socket's lock no longer answers on it; stopping it");
+        unsafe { libc::kill(holder, libc::SIGTERM) };
+        for _ in 0..50 {
+            if unsafe { libc::kill(holder, 0) } != 0 {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(100));
+        }
+        if unsafe { libc::kill(holder, 0) } == 0 {
+            unsafe { libc::kill(holder, libc::SIGKILL) };
+            std::thread::sleep(std::time::Duration::from_millis(300));
+        }
+    }
+    unreachable!()
 }
 
 /// Reads the first line of a TCP client within 10 s and checks its token in constant time.
@@ -799,5 +864,25 @@ fn err_resp(id: String, error: String) -> ServerMessage {
         ok: false,
         data: None,
         error: Some(error),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::claim_socket;
+
+    #[test]
+    fn second_daemon_on_a_live_socket_steps_aside() {
+        let dir = std::env::temp_dir().join(format!("clauded-claim-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let sock = dir.join("clauded.sock");
+        let first = claim_socket(&sock).unwrap();
+        assert!(first.is_some(), "the first daemon takes the lock");
+        let _listener = std::os::unix::net::UnixListener::bind(&sock).unwrap();
+        assert!(claim_socket(&sock).unwrap().is_none(), "a second daemon exits while the first answers");
+        drop(first);
+        assert!(claim_socket(&sock).unwrap().is_some(), "the lock is free once the first is gone");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }
