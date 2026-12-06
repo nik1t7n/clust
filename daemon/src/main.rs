@@ -43,7 +43,9 @@ fn parse_args() -> Config {
         .join(".claude-native")
         .join("clauded.sock");
     let mut tcp_bind = None;
-    let mut idle_secs = 120u64;
+    // Claude.app's WarmLifecycle: a hidden tab's idle process ends after 15 minutes; one on
+    // screen is never ended (set_visible_sessions).
+    let mut idle_secs = 900u64;
     let mut max_warm = 2usize;
     let mut claude_bin = None;
 
@@ -242,7 +244,19 @@ async fn main() -> Result<()> {
         _ = tokio::signal::ctrl_c() => {
             tracing::info!("Shutting down clauded");
         }
+        _ = async {
+            match tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()) {
+                Ok(mut s) => { s.recv().await; }
+                Err(_) => std::future::pending::<()>().await,
+            }
+        } => {
+            tracing::info!("SIGTERM: shutting down clauded");
+        }
     }
+    // Every session's CLI ends the way a clean quit ends it (SIGINT: transcript flushed, Remote
+    // Control detached), within the four seconds app/update-app.sh waits before SIGKILL. Before
+    // this the daemon died at once and left its CLIs to die on a broken pipe (2026-12-06 audit).
+    mgr.shutdown_all(std::time::Duration::from_secs(4)).await;
 
     // Only our own socket: a path another daemon has bound since is not ours to remove.
     {
@@ -708,6 +722,10 @@ async fn dispatch_request(
                 Ok(v) => ok_resp(id, v),
                 Err(e) => err_resp(id, e.to_string()),
             }
+        }
+        ClientRequest::SetVisibleSessions { id, session_ids } => {
+            mgr.set_visible(session_ids);
+            ok_resp(id, json!({}))
         }
         ClientRequest::ListActiveSessions { id } => {
             let active = mgr.list_active_sessions().await;

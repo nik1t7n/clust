@@ -211,7 +211,10 @@ final class AppState {
 
     private func syncTabSummary() {
         let active = activeTabId.flatMap { id in tabs.first { $0.id == id }?.sessionId }
-        if activeSessionId != active { activeSessionId = active }
+        if activeSessionId != active {
+            activeSessionId = active
+            VisibleSessions.shared.report()
+        }
         var unread = Set<String>()
         for t in tabs where t.hasUnreadCompletion { if let s = t.sessionId { unread.insert(s) } }
         if unreadTabSessionIds != unread { unreadTabSessionIds = unread }

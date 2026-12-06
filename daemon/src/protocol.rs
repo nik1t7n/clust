@@ -264,6 +264,12 @@ pub enum ClientRequest {
     ListActiveSessions {
         id: String,
     },
+    /// The sessions the app shows now (tabs on screen, split panes); their processes are kept.
+    SetVisibleSessions {
+        id: String,
+        #[serde(default)]
+        session_ids: Vec<String>,
+    },
     ListFiles {
         id: String,
         cwd: String,
@@ -762,6 +768,9 @@ pub struct ActiveSessionState {
     /// Background tasks of the process still running (they keep the session at work).
     #[serde(default)]
     pub background_tasks: usize,
+    /// The app reports it on screen (set_visible_sessions): its process is not reaped.
+    #[serde(default)]
+    pub on_screen: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Default)]

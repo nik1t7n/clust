@@ -40,7 +40,7 @@ pub const SERVERS: &[&str] = &[
 const ASKS: &[&str] = &["request_directory", "change_directory", "set_monitor", "set_auto_merge", "unbind_pr"];
 
 /// Tools whose handler asks the user on the app's own card, in every permission mode.
-const CARD_ASKS: &[&str] = &["delete_session"];
+const CARD_ASKS: &[&str] = &["delete_session", "set_session_permission_mode"];
 
 static VISUALIZE_JSON: &str = include_str!(concat!(env!("OUT_DIR"), "/visualize.json"));
 static HOST_TOOLS_JSON: &str = include_str!(concat!(env!("OUT_DIR"), "/host_tools.json"));
@@ -448,11 +448,105 @@ async fn transcript(socket: &Path, x: &Value, limit: usize, around: Option<&str>
 
 async fn set_settings(socket: &Path, args: &Value, field: &str, value: Value, label: &str) -> Result<String> {
     let x = find(socket, s(args, "session_id")).await?;
+    let (value, note) = checked_setting(socket, &x, field, value).await?;
     let mut req = json!({"op": "set_session_settings", "session_id": x["session_id"]});
     req[field] = value.clone();
     cli::call(socket, req, Duration::from_secs(40)).await?;
     let shown = value.as_str().map(String::from).unwrap_or_else(|| value.to_string());
-    Ok(format!("Changed {} of '{}' to {}. The user can change it back in that session's composer.", label, s(&x, "title"), shown))
+    Ok(format!("Changed {} of '{}' to {}.{} The user can change it back in that session's composer.", label, s(&x, "title"), shown, note))
+}
+
+const EFFORTS: &[&str] = &["low", "medium", "high", "xhigh", "max"];
+const MODES: &[&str] = &["default", "acceptEdits", "plan", "auto", "bypassPermissions"];
+
+/// The model the picker lists for `id`: its alias (`value`) or the full id it resolves to, with
+/// or without the `[1m]` suffix.
+fn picker_model<'a>(models: &'a [Value], id: &str) -> Option<&'a Value> {
+    let bare = id.trim().trim_end_matches("[1m]");
+    models.iter().find(|m| [s(m, "value"), s(m, "resolved_model")].iter().any(|v| !v.is_empty() && (*v == id || v.trim_end_matches("[1m]") == bare)))
+}
+
+/// Checks a value a `set_session_*` tool asks for the way Claude.app's tools do: a model must be
+/// one the picker offers, an effort the model does not offer is lowered to the nearest one it
+/// does, an unknown mode or output style is refused with the list, and a permission mode that does
+/// more without asking, or any change to a session this one did not start, waits for the user's
+/// approval card. Returns the value to apply and a note for the result.
+async fn checked_setting(socket: &Path, x: &Value, field: &str, value: Value) -> Result<(Value, String)> {
+    let asked = value.as_str().unwrap_or("").trim().to_string();
+    let info = || async { cli::call(socket, json!({"op": "get_info"}), Duration::from_secs(20)).await.ok() };
+    match field {
+        "model" => {
+            let Some(info) = info().await else { return Ok((value, String::new())) };
+            let models = info["models"].as_array().cloned().unwrap_or_default();
+            if models.is_empty() || picker_model(&models, &asked).is_some() {
+                return Ok((json!(asked), String::new()));
+            }
+            let ids: Vec<&str> = models.iter().map(|m| s(m, "value")).filter(|v| !v.is_empty()).collect();
+            Err(anyhow!("\"{}\" is not a model the picker offers. Pass one of: {}.", asked, ids.join(", ")))
+        }
+        "effort" => {
+            let Some(rank) = EFFORTS.iter().position(|e| *e == asked) else {
+                return Err(anyhow!("\"{}\" is not an effort level. Pass one of: {}.", asked, EFFORTS.join(", ")));
+            };
+            let Some(info) = info().await else { return Ok((json!(asked), String::new())) };
+            let models = info["models"].as_array().cloned().unwrap_or_default();
+            let Some(m) = picker_model(&models, s(x, "model")) else { return Ok((json!(asked), String::new())) };
+            if m["supports_effort"].as_bool() == Some(false) {
+                return Err(anyhow!("{} has no effort setting.", s(m, "display_name")));
+            }
+            let levels: Vec<&str> = m["supported_effort_levels"].as_array().map(|a| a.iter().filter_map(|v| v.as_str()).collect()).unwrap_or_default();
+            if levels.is_empty() || levels.contains(&asked.as_str()) {
+                return Ok((json!(asked), String::new()));
+            }
+            let lower = EFFORTS[..rank].iter().rev().find(|e| levels.contains(e)).or_else(|| EFFORTS.iter().find(|e| levels.contains(e)));
+            match lower {
+                Some(l) => Ok((json!(l), format!(" {} does not offer {}, so {} applies.", s(m, "display_name"), asked, l))),
+                None => Ok((json!(asked), String::new())),
+            }
+        }
+        "fast_mode" => {
+            if value.as_bool() != Some(true) {
+                return Ok((value, String::new()));
+            }
+            let Some(info) = info().await else { return Ok((value, String::new())) };
+            let models = info["models"].as_array().cloned().unwrap_or_default();
+            match picker_model(&models, s(x, "model")) {
+                Some(m) if m["supports_fast_mode"].as_bool() == Some(false) => Err(anyhow!("{} has no fast mode.", s(m, "display_name"))),
+                _ => Ok((value, String::new())),
+            }
+        }
+        "output_style" => {
+            let r = cli::call(socket, json!({"op": "control", "subtype": "reload_output_styles", "cwd": x["cwd"], "body": {}, "timeout_secs": 20}), Duration::from_secs(25)).await;
+            let styles: Vec<String> = r.ok().and_then(|v| v["available_output_styles"].as_array().map(|a| a.iter().filter_map(|s| s.as_str().map(String::from)).collect())).unwrap_or_default();
+            if styles.is_empty() {
+                return Ok((json!(asked), String::new()));
+            }
+            match styles.iter().find(|st| st.eq_ignore_ascii_case(&asked)) {
+                Some(hit) => Ok((json!(hit), String::new())),
+                None => Err(anyhow!("\"{}\" is not an output style of that session. Pass one of: {}.", asked, styles.join(", "))),
+            }
+        }
+        "permission_mode" => {
+            if !MODES.contains(&asked.as_str()) {
+                return Err(anyhow!("\"{}\" is not a permission mode. Pass one of: {}.", asked, MODES.join(", ")));
+            }
+            let target = s(x, "session_id");
+            let me = caller_session_id().unwrap_or_default();
+            let own_or_child = target == me || started_by().get(target).map(|p| *p == me).unwrap_or(false);
+            let current = x["permission_mode"].as_str().filter(|m| !m.is_empty()).unwrap_or("default");
+            let raises = mode_rank(&asked) > mode_rank(current);
+            if raises || !own_or_child {
+                let card = json!({"title": s(x, "title"), "from": current, "to": asked, "other_session": !own_or_child});
+                match crate::host_panes::app_call(socket, "consent", "permission_mode", &card, 600).await.as_deref() {
+                    Ok("approved") => {}
+                    Ok(_) => return Err(anyhow!("The user declined; the permission mode of '{}' stays {}.", s(x, "title"), current)),
+                    Err(e) => return Err(anyhow!("The approval card could not be shown ({}); the mode was not changed.", e)),
+                }
+            }
+            Ok((json!(asked), String::new()))
+        }
+        _ => Ok((value, String::new())),
+    }
 }
 
 // MARK: starting sessions
@@ -1098,6 +1192,19 @@ pub async fn call_tool(socket: &Path, server: &str, name: &str, args: &Value) ->
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn picker_model_takes_aliases_and_full_ids_only() {
+        let models = vec![
+            json!({"value": "sonnet", "resolved_model": "claude-sonnet-5-5"}),
+            json!({"value": "claude-opus-4-6", "resolved_model": "claude-opus-4-6"}),
+        ];
+        assert_eq!(s(picker_model(&models, "sonnet").unwrap(), "value"), "sonnet");
+        assert_eq!(s(picker_model(&models, "claude-sonnet-5-5[1m]").unwrap(), "value"), "sonnet");
+        assert_eq!(s(picker_model(&models, "claude-opus-4-6").unwrap(), "value"), "claude-opus-4-6");
+        assert!(picker_model(&models, "sonnet-5").is_none());
+        assert!(picker_model(&models, "").is_none());
+    }
 
     #[test]
     fn serves_claude_app_definitions() {

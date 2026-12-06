@@ -192,6 +192,7 @@ extension AppState {
             case "ccd_view": (ok, text) = viewTool(sessionId: sessionId, tool: tool, args: args)
             case "ccd_directory": (ok, text) = await pickDirectory(args: args)
             case "consent" where tool == "delete_sessions": (ok, text) = (true, await approveDelete(args: args))
+            case "consent" where tool == "permission_mode": (ok, text) = (true, await approveMode(args: args))
             case "computer":
                 let title = tabs.first(where: { $0.sessionId == sessionId })?.title
                 (ok, text) = await ComputerUse.shared.call(tool: tool, args: args, sessionId: sessionId ?? "", sessionTitle: title, timeoutSecs: timeoutSecs)
@@ -217,13 +218,34 @@ extension AppState {
         let delete = alert.addButton(withTitle: "Delete")
         delete.hasDestructiveAction = true
         alert.addButton(withTitle: "Cancel")
-        let response: NSApplication.ModalResponse
+        return await present(alert) == .alertFirstButtonReturn ? "approved" : "denied"
+    }
+
+    /// The approval card of set_session_permission_mode: a switch to a mode that does more without
+    /// asking, or any switch of a session the caller did not start. Answers "approved" or "denied".
+    private func approveMode(args: [String: Any]) async -> String {
+        let names = ["default": "Manual", "acceptEdits": "Accept edits", "plan": "Plan", "auto": "Auto",
+                     "bypassPermissions": "Bypass permissions", "dontAsk": "Don\u{2019}t ask"]
+        let name = { (m: String) in names[m] ?? m }
+        let title = args["title"] as? String ?? "this session"
+        let to = args["to"] as? String ?? ""
+        let alert = NSAlert()
+        alert.alertStyle = to == "bypassPermissions" ? .critical : .warning
+        alert.messageText = "Switch \u{201C}\(title)\u{201D} to \(name(to))?"
+        var info = "Claude asks to change this session\u{2019}s permission mode from \(name(args["from"] as? String ?? "default")) to \(name(to))."
+        if args["other_session"] as? Bool == true { info += " This session was not started by the session asking." }
+        alert.informativeText = info
+        alert.addButton(withTitle: "Allow")
+        alert.addButton(withTitle: "Deny")
+        return await present(alert) == .alertFirstButtonReturn ? "approved" : "denied"
+    }
+
+    /// A card as a sheet on the front window, or modal when no window is open.
+    private func present(_ alert: NSAlert) async -> NSApplication.ModalResponse {
         if let win = NSApp.keyWindow ?? NSApp.mainWindow ?? NSApp.windows.first(where: { $0.isVisible && $0.canBecomeMain }) {
-            response = await withCheckedContinuation { c in alert.beginSheetModal(for: win) { c.resume(returning: $0) } }
-        } else {
-            response = alert.runModal()
+            return await withCheckedContinuation { c in alert.beginSheetModal(for: win) { c.resume(returning: $0) } }
         }
-        return response == .alertFirstButtonReturn ? "approved" : "denied"
+        return alert.runModal()
     }
 
     private func pickDirectory(args: [String: Any]) async -> (Bool, String) {

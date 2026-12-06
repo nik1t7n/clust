@@ -246,16 +246,18 @@ extension AppState {
         return (styles, s?["effective"]?["outputStyle"]?.stringValue ?? "default")
     }
 
-    /// Sets the style for this session only (`apply_flag_settings`, the way Claude.app does); the
-    /// user's settings file is not touched.
+    /// Sets the style for this session only (`apply_flag_settings`, the way Claude.app does; the
+    /// user's settings file is not touched). clauded remembers it for the session and passes it
+    /// when the session's process starts again, so it survives closing the tab or a restart.
     func applyOutputStyle(tabId: String, style: String) {
         guard let idx = tabs.firstIndex(where: { $0.id == tabId }), let sid = tabs[idx].sessionId,
               tabs[idx].status != .hibernated else { return }
-        let cwd = tabs[idx].cwd
+        nonisolated(unsafe) let req: [String: Any] = ["op": "set_session_settings", "session_id": sid, "output_style": style]
         Task {
-            if await cliTry(.applyFlagSettings, session: sid, cwd: cwd, body: ["settings": ["outputStyle": style]]) != nil {
+            do {
+                _ = try await client.request(req, as: JSONValue.self, timeoutSeconds: 45)
                 ToastCenter.shared.show("Output style set to \(style).")
-            } else {
+            } catch {
                 ToastCenter.shared.show("Couldn\u{2019}t set the output style.", error: true)
             }
         }

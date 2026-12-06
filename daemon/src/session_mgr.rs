@@ -24,6 +24,8 @@ pub enum WorkerCommand {
         priority: Option<String>,
         message_uuid: Option<String>,
     },
+    /// End the process only if it is still idle when the worker gets to this (the idle reaper).
+    ReapIfIdle,
     Control {
         request_id: String,
         subtype: String,
@@ -265,7 +267,14 @@ pub struct SessionManager {
     event_tx: broadcast::Sender<DaemonEvent>,
     queued: Arc<Mutex<HashMap<String, Vec<QueuedSend>>>>,
     holders: Arc<Mutex<HashMap<String, Holder>>>,
+    /// Sessions on screen in the app (set_visible_sessions) and when it last said so. Their
+    /// processes are never reaped, as Claude.app's WarmLifecycle never ends a visible tab's.
+    visible: std::sync::Mutex<(std::collections::HashSet<String>, Instant)>,
 }
+
+/// How long the app's last report of what is on screen holds: it repeats it every two minutes,
+/// so a report this old means the app is gone (crashed) and its tabs are reaped as hidden.
+const VISIBLE_REPORT_TTL: Duration = Duration::from_secs(10 * 60);
 
 impl SessionManager {
     fn meta_cache_path() -> PathBuf {
@@ -292,6 +301,7 @@ impl SessionManager {
             claude_bin: claude_bin.clone(),
             idle_timeout: Duration::from_secs(idle_timeout_secs),
             max_warm_workers,
+            visible: std::sync::Mutex::new((Default::default(), Instant::now())),
             workers: Arc::new(Mutex::new(HashMap::new())),
             info: Arc::new(RwLock::new(info)),
             event_tx,
@@ -375,6 +385,7 @@ impl SessionManager {
             claude_bin,
             idle_timeout: Duration::from_secs(120),
             max_warm_workers: 2,
+            visible: std::sync::Mutex::new((Default::default(), Instant::now())),
             workers: Arc::new(Mutex::new(HashMap::new())),
             info: Arc::new(RwLock::new(DaemonInfo::default())),
             event_tx,
@@ -399,6 +410,7 @@ impl SessionManager {
     }
 
     pub async fn list_active_sessions(&self) -> Vec<ActiveSessionState> {
+        let visible = self.visible_now();
         let guard = self.workers.lock().await;
         guard
             .values()
@@ -414,6 +426,7 @@ impl SessionManager {
                 streaming_blocks: w.streaming_blocks.clone(),
                 remote_control: w.rc.clone(),
                 background_tasks: w.running_tasks.len(),
+                on_screen: visible.contains(&w.session_id),
             })
             .collect()
     }
@@ -786,6 +799,7 @@ impl SessionManager {
             effort: effort.clone(),
             permission_mode: permission_mode.clone(),
             fast_mode,
+            output_style: session_id.as_deref().and_then(|s| stored_settings(s).output_style),
             no_session_persistence: false,
             link_key: if fork_session { client_tab_id.clone().or(Some(key.clone())) } else { session_id.clone().or(client_tab_id.clone()).or(Some(key.clone())) },
         };
@@ -1016,6 +1030,27 @@ impl SessionManager {
                                 session_id: current_key.clone(),
                                 request_id,
                             });
+                        }
+                        Some(WorkerCommand::ReapIfIdle) => {
+                            // The reaper chose this process under the lock but sends after it: a
+                            // send may have come in between and set it running. Checked again here,
+                            // and the entry leaves the map under the same lock, so a later send
+                            // starts a new process instead of writing to this one's closed queue.
+                            let mut guard = self.workers.lock().await;
+                            let still_idle = guard.get(&current_key).is_some_and(|w| {
+                                w.pid == my_pid && w.status == SessionRuntimeStatus::Idle && w.running_tasks.is_empty()
+                            });
+                            if still_idle {
+                                guard.remove(&current_key);
+                                let _ = self.event_tx.send(DaemonEvent::SessionStatus {
+                                    session_id: current_key.clone(),
+                                    status: SessionRuntimeStatus::Hibernated,
+                                    pid: None,
+                                    model: None,
+                                    permission_mode: None,
+                                });
+                                break;
+                            }
                         }
                         Some(WorkerCommand::Shutdown) | None => {
                             break;
@@ -1795,29 +1830,40 @@ impl SessionManager {
         Ok(())
     }
 
-    /// Another session changed this one's settings: remember them for its next process, apply
-    /// them to the live one, and tell the app so the tab shows them.
+    /// A settings change from the composer or another session: applied to the live process
+    /// first, each control request awaited, so a value the CLI refuses comes back as an error and
+    /// is not remembered; then stored for the session's next process, and the app is told so
+    /// every tab shows it. A session with no live process only stores it.
     pub async fn set_session_settings(&self, session_id: &str, add: SessionSettings) -> Result<SessionSettings> {
-        let merged = store_settings(session_id, &add);
-        if let Some(m) = add.model.clone() {
-            self.set_model(session_id, m).await?;
-        }
-        if let Some(m) = add.permission_mode.clone() {
-            self.set_permission_mode(session_id, m).await?;
-        }
         let live = self.workers.lock().await.contains_key(session_id);
         if live {
+            if let Some(m) = &add.model {
+                self.control(Some(session_id.to_string()), None, "set_model".into(), json!({"model": m}), 20).await?;
+            }
+            if let Some(m) = &add.permission_mode {
+                self.control(Some(session_id.to_string()), None, "set_permission_mode".into(), json!({"mode": m}), 20).await?;
+            }
             let mut flags = serde_json::Map::new();
             if let Some(e) = &add.effort { flags.insert("effortLevel".into(), json!(e)); }
             if let Some(f) = add.fast_mode { flags.insert("fastMode".into(), json!(f)); }
             if let Some(o) = &add.output_style { flags.insert("outputStyle".into(), json!(o)); }
-            if add.add_dirs.is_some() {
-                flags.insert("permissions".into(), json!({"additionalDirectories": merged.add_dirs.clone().unwrap_or_default()}));
+            if let Some(d) = &add.add_dirs {
+                let mut all = stored_settings(session_id).add_dirs.unwrap_or_default();
+                for x in d { if !all.contains(x) { all.push(x.clone()); } }
+                flags.insert("permissions".into(), json!({"additionalDirectories": all}));
             }
             if !flags.is_empty() {
                 self.control(Some(session_id.to_string()), None, "apply_flag_settings".into(), json!({"settings": flags}), 20).await?;
             }
+            let mut guard = self.workers.lock().await;
+            if let Some(w) = guard.get_mut(session_id) {
+                if add.model.is_some() { w.model = add.model.clone(); }
+                if add.permission_mode.is_some() { w.permission_mode = add.permission_mode.clone(); }
+                if add.effort.is_some() { w.effort = add.effort.clone(); }
+                if add.fast_mode.is_some() { w.fast_mode = add.fast_mode; }
+            }
         }
+        let merged = store_settings(session_id, &add);
         let _ = self.event_tx.send(DaemonEvent::SessionSettings { session_id: session_id.to_string(), settings: add });
         Ok(merged)
     }
@@ -1908,6 +1954,20 @@ impl SessionManager {
         Ok(false)
     }
 
+    /// Ends every process, all at once, and waits for them up to `limit`.
+    pub async fn shutdown_all(&self, limit: Duration) {
+        {
+            let guard = self.workers.lock().await;
+            for w in guard.values() {
+                let _ = w.cmd_tx.send(WorkerCommand::Shutdown);
+            }
+        }
+        let until = Instant::now() + limit;
+        while Instant::now() < until && !self.workers.lock().await.is_empty() {
+            tokio::time::sleep(Duration::from_millis(50)).await;
+        }
+    }
+
     /// Stop the session's process and wait until it is gone (a caller that is about to edit the
     /// transcript file must not race the CLI's own writes).
     pub async fn stop_and_wait(&self, session_id: &str) {
@@ -1924,11 +1984,37 @@ impl SessionManager {
         w.context_tokens >= IDLE_COMPACT_MIN_TOKENS && idle_compaction_on()
     }
 
+    /// The sessions on screen now (the app's tabs and split panes), replacing the last report.
+    pub fn set_visible(&self, ids: Vec<String>) {
+        if let Ok(mut v) = self.visible.lock() {
+            *v = (ids.into_iter().collect(), Instant::now());
+        }
+    }
+
+    fn visible_now(&self) -> std::collections::HashSet<String> {
+        match self.visible.lock() {
+            Ok(v) if v.1.elapsed() < VISIBLE_REPORT_TTL => v.0.clone(),
+            _ => Default::default(),
+        }
+    }
+
     async fn reap_idle_workers(&self) {
         let now = Instant::now();
         let mut to_shutdown: Vec<(String, mpsc::UnboundedSender<WorkerCommand>)> = Vec::new();
+        let visible = self.visible_now();
         {
-            let guard = self.workers.lock().await;
+            let mut guard = self.workers.lock().await;
+            // A session on screen keeps its process: hopping back to a tab paid a cold resume and
+            // a cold prompt cache every time (2026-12-06 audit). Only hidden tabs are reaped.
+            let guard_visible: Vec<String> = guard.keys().filter(|k| visible.contains(*k)).cloned().collect();
+            for k in &guard_visible {
+                if let Some(w) = guard.get_mut(k) {
+                    if w.status == SessionRuntimeStatus::Idle {
+                        w.last_activity = now;
+                    }
+                }
+            }
+            let guard = &*guard;
             // A process with Remote Control on is how the phone reaches the session: it stays up
             // as long as Claude.app keeps its own, outside the warm-worker cap.
             for (k, w) in guard.iter() {
@@ -1944,7 +2030,7 @@ impl SessionManager {
             }
             let mut idle_list: Vec<(&String, Instant, mpsc::UnboundedSender<WorkerCommand>)> = guard
                 .iter()
-                .filter(|(_, w)| w.status == SessionRuntimeStatus::Idle && w.running_tasks.is_empty() && !Self::rc_live(w) && !Self::waits_for_idle_compaction(w))
+                .filter(|(k, w)| !visible.contains(*k) && w.status == SessionRuntimeStatus::Idle && w.running_tasks.is_empty() && !Self::rc_live(w) && !Self::waits_for_idle_compaction(w))
                 .map(|(k, w)| (k, w.last_activity, w.cmd_tx.clone()))
                 .collect();
 
@@ -1961,7 +2047,7 @@ impl SessionManager {
 
         for (sid, tx) in to_shutdown {
             tracing::info!(session = %sid, "Hibernating idle claude worker (reclaiming RAM)");
-            let _ = tx.send(WorkerCommand::Shutdown);
+            let _ = tx.send(WorkerCommand::ReapIfIdle);
         }
     }
 }

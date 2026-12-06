@@ -129,6 +129,9 @@ pub struct SpawnOptions {
     pub effort: Option<String>,
     pub permission_mode: Option<String>,
     pub fast_mode: Option<bool>,
+    /// The output style chosen for this session (the title-bar menu or set_session_output_style),
+    /// passed at spawn so it survives the process; None keeps the user's own default.
+    pub output_style: Option<String>,
     pub no_session_persistence: bool,
     /// The key the session's link to the session that started it is kept under (its id, or the
     /// temporary tab key of a new one), for Claude.app's side-session brief.
@@ -181,8 +184,15 @@ impl ClaudeProcess {
         }
         // Makes bypassPermissions selectable later (set_permission_mode); it does not enable it.
         cmd.arg("--allow-dangerously-skip-permissions");
+        let mut flags = serde_json::Map::new();
         if opts.fast_mode == Some(true) {
-            cmd.arg("--settings").arg(r#"{"fastMode":true}"#);
+            flags.insert("fastMode".into(), serde_json::json!(true));
+        }
+        if let Some(style) = opts.output_style.as_deref().filter(|s| !s.is_empty()) {
+            flags.insert("outputStyle".into(), serde_json::json!(style));
+        }
+        if !flags.is_empty() {
+            cmd.arg("--settings").arg(serde_json::Value::Object(flags).to_string());
         }
         if opts.no_session_persistence {
             cmd.arg("--no-session-persistence");
@@ -544,6 +554,7 @@ pub async fn probe_claude_metadata(claude_bin: PathBuf) -> Result<InitProbeResul
         effort: None,
         permission_mode: None,
         fast_mode: None,
+        output_style: None,
         no_session_persistence: true,
         link_key: None,
     };
@@ -599,6 +610,7 @@ pub async fn probe_control(
         effort: None,
         permission_mode: None,
         fast_mode: None,
+        output_style: None,
         no_session_persistence: false,
         link_key: None,
     };

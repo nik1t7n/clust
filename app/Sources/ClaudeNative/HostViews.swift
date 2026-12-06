@@ -217,6 +217,6 @@ struct HostDialogsModifier: ViewModifier {
                 case .outputStyle(let t): OutputStyleDialogView(tabId: t).environment(state).tooltipRoot()
                 }
             }
-            .task { HostWatch.shared.start(state) }
+            .task { HostWatch.shared.start(state); VisibleSessions.shared.start(state) }
     }
 }

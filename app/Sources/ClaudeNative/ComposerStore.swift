@@ -327,11 +327,30 @@ extension AppState {
 
     // MARK: model / effort / fast mode / permission mode
 
+    /// A composer change on a live session goes through clauded, which applies it to the process,
+    /// waits for the CLI's answer and only then remembers it for the session's next process. A
+    /// change the CLI refuses goes back to what it was (unless the user changed it again since)
+    /// with a toast, instead of the composer showing a value the session does not run with.
+    private func applySetting(tabId: String, sid: String, field: String, value: Any, label: String,
+                              current: @escaping (OpenTab) -> Bool, revert: @escaping (inout OpenTab) -> Void) {
+        nonisolated(unsafe) let req: [String: Any] = ["op": "set_session_settings", "session_id": sid, field: value]
+        Task {
+            do {
+                _ = try await client.request(req, as: JSONValue.self, timeoutSeconds: 45)
+            } catch {
+                if let i = tabs.firstIndex(where: { $0.id == tabId }), current(tabs[i]) { revert(&tabs[i]) }
+                ToastCenter.shared.show("Couldn\u{2019}t change the \(label): \(error.localizedDescription)", error: true)
+            }
+        }
+    }
+
     func setModelForActiveTab(_ value: String) {
         guard let idx = activeTabIndex else { return }
+        let old = tabs[idx].model
         tabs[idx].model = value
         if let sid = liveSession(tabs[idx]) {
-            Task { _ = await cliTry(.setModel, session: sid, body: ["model": value]) }
+            applySetting(tabId: tabs[idx].id, sid: sid, field: "model", value: value, label: "model",
+                         current: { $0.model == value }, revert: { $0.model = old })
         }
         // keep the effort valid for the new model
         if let m = selectedPickerModel(for: tabs[idx]), !m.effortLevels.isEmpty,
@@ -345,9 +364,11 @@ extension AppState {
 
     func setEffortForActiveTab(_ effort: String) {
         guard let idx = activeTabIndex else { return }
+        let old = tabs[idx].effort
         tabs[idx].effort = effort
         if let sid = liveSession(tabs[idx]) {
-            Task { _ = await cliTry(.applyFlagSettings, session: sid, body: ["settings": ["effortLevel": effort]]) }
+            applySetting(tabId: tabs[idx].id, sid: sid, field: "effort", value: effort, label: "effort",
+                         current: { $0.effort == effort }, revert: { $0.effort = old })
         }
     }
 
@@ -355,15 +376,18 @@ extension AppState {
         guard let idx = activeTabIndex else { return }
         tabs[idx].fastMode = on
         if let sid = liveSession(tabs[idx]) {
-            Task { _ = await cliTry(.applyFlagSettings, session: sid, body: ["settings": ["fastMode": on]]) }
+            applySetting(tabId: tabs[idx].id, sid: sid, field: "fast_mode", value: on, label: "fast mode",
+                         current: { $0.fastMode == on }, revert: { $0.fastMode = !on })
         }
     }
 
     func setPermissionModeForActiveTab(_ mode: String) {
         guard let idx = activeTabIndex else { return }
+        let old = tabs[idx].permissionMode
         tabs[idx].permissionMode = mode
         if let sid = liveSession(tabs[idx]) {
-            Task { _ = await cliTry(.setPermissionMode, session: sid, body: ["mode": mode]) }
+            applySetting(tabId: tabs[idx].id, sid: sid, field: "permission_mode", value: mode, label: "permission mode",
+                         current: { $0.permissionMode == mode }, revert: { $0.permissionMode = old })
         }
     }
 
