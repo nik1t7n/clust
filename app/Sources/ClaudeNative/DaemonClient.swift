@@ -22,6 +22,8 @@ enum DaemonEventPayload: Sendable {
     case remoteControl(sessionId: String, info: RemoteControlInfo)
     /// Another session changed this one's settings (ccd_session_mgmt set_session_*).
     case sessionSettings(sessionId: String, model: String?, effort: String?, permissionMode: String?, fastMode: Bool?)
+    /// clauded titled a new session after its first turn (Claude.app's auto title).
+    case sessionTitle(sessionId: String, title: String)
     /// Terminal panel: a tab's new output, or the session's tab list (JSON) and a tab to bring up.
     case terminal(sessionId: String, tabId: String?, data: String?, tabsJSON: String?, show: String?)
     /// A session moved folders (change_directory), or could not.
@@ -621,6 +623,8 @@ final class DaemonClient: @unchecked Sendable {
             return .hostToolCall(callId: ev["call_id"] as? String ?? "", sessionId: ev["session_id"] as? String,
                                  server: ev["server"] as? String ?? "", tool: ev["tool"] as? String ?? "", argsJSON: args,
                                  timeoutSecs: ev["timeout_secs"] as? Int ?? 60)
+        case "session_title":
+            return .sessionTitle(sessionId: ev["session_id"] as? String ?? "", title: ev["title"] as? String ?? "")
         case "session_settings":
             let st = ev["settings"] as? [String: Any] ?? [:]
             return .sessionSettings(sessionId: ev["session_id"] as? String ?? "", model: st["model"] as? String, effort: st["effort"] as? String,

@@ -72,6 +72,8 @@ struct WorkerState {
     /// Tokens in the conversation's context after its last main-thread answer (input, cache
     /// read and cache write of that request); the boundary of a compaction resets it.
     context_tokens: u64,
+    /// The first message of a session this process started new: titled once its first turn ends.
+    opening: Option<String>,
 }
 
 /// A message sent from Clust while another app was in the middle of a turn on that session: it
@@ -854,6 +856,7 @@ impl SessionManager {
                     rc,
                     yielding: false,
                 context_tokens: 0,
+                    opening: if session_id.is_none() && !fork_session { first.as_ref().map(|f| f.0.clone()).filter(|s| !s.trim().is_empty()) } else { None },
                 },
             );
         }
@@ -1140,7 +1143,7 @@ impl SessionManager {
     }
 
     async fn handle_cli_event(
-        &self,
+        self: &Arc<Self>,
         current_key: &mut String,
         pending_bind_tab_id: &mut Option<String>,
         project_id: &str,
@@ -1621,9 +1624,14 @@ impl SessionManager {
                 let total_cost_usd = val.get("total_cost_usd").and_then(|v| v.as_f64());
                 let result_text = val.get("result").and_then(|v| v.as_str()).map(String::from);
 
+                let completed = !is_error && val.get("subtype").and_then(|v| v.as_str()).map_or(true, |t| t == "success");
+                let mut opening = None;
                 {
                     let mut guard = self.workers.lock().await;
                     if let Some(w) = guard.get_mut(current_key.as_str()) {
+                        if completed {
+                            opening = w.opening.take();
+                        }
                         w.status = SessionRuntimeStatus::Idle;
                         w.last_activity = Instant::now();
                         w.streaming_blocks.clear();
@@ -1637,7 +1645,9 @@ impl SessionManager {
                     }
                 }
 
-                let completed = !is_error && val.get("subtype").and_then(|v| v.as_str()).map_or(true, |t| t == "success");
+                if let Some(text) = opening {
+                    tokio::spawn(self.clone().auto_title(current_key.clone(), project_id.to_string(), text));
+                }
                 crate::side_notes::turn_ended(current_key.clone(), result_text.clone(), completed);
                 let _ = self.event_tx.send(DaemonEvent::TurnComplete {
                     session_id: current_key.clone(),
@@ -1649,6 +1659,31 @@ impl SessionManager {
             }
             _ => {}
         }
+    }
+
+    /// Claude.app's auto title: after the first turn of a new session ends, the CLI's
+    /// `generate_session_title` on the opening message (at most 2000 characters, not persisted by
+    /// the CLI), stored as the session's title and told to its process and the app. Done here and
+    /// not in a tab, so a session whose tab closed early, or one another session started, is titled
+    /// too. A title the user or start_session set in the meantime is kept.
+    async fn auto_title(self: Arc<Self>, sid: String, project_id: String, opening: String) {
+        let titled = |sid: &str| crate::indexer::load_ui_state().sessions.get(sid).and_then(|e| e.title.clone()).is_some();
+        if sid.starts_with("tab-") || titled(&sid) {
+            return;
+        }
+        let description: String = opening.trim().chars().take(2000).collect();
+        let body = json!({"description": description, "persist": false});
+        let Ok(v) = self.control(Some(sid.clone()), None, "generate_session_title".into(), body, 30).await else { return };
+        let title: String = v["title"].as_str().unwrap_or("").split_whitespace().collect::<Vec<_>>().join(" ").chars().take(200).collect();
+        if title.is_empty() || titled(&sid) {
+            return;
+        }
+        let (s2, p2, t2) = (sid.clone(), project_id.clone(), title.clone());
+        if tokio::task::spawn_blocking(move || crate::indexer::update_session_override(&s2, Some(&p2), Some(t2), None)).await.map_or(true, |r| r.is_err()) {
+            return;
+        }
+        let _ = self.control(Some(sid.clone()), None, "rename_session".into(), json!({"title": title, "source": "host", "session_id": sid}), 20).await;
+        let _ = self.event_tx.send(DaemonEvent::SessionTitle { session_id: sid, title });
     }
 
     fn rc_live(w: &WorkerState) -> bool {

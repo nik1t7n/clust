@@ -57,7 +57,20 @@ extension AppState {
     /// The card's Dismiss: the brief is withdrawn in clauded too, so neither a later click nor the
     /// model's start_session with its proposal_id can start it.
     func dismissProposal(_ taskId: String) {
+        proposalClosed[taskId] = "withdrawn"
         Task { _ = try? await client.request(["op": "dismiss_proposal", "task_id": taskId], as: JSONValue.self) }
+    }
+
+    /// The card asks clauded where its proposal stands: started from another card or by the model's
+    /// own call, withdrawn with dismiss_task or the card's Dismiss (also before a restart), expired.
+    func refreshProposal(_ taskId: String) async {
+        struct R: Decodable { let state: String; let session_id: String? }
+        guard let r = try? await client.request(["op": "proposal_state", "task_id": taskId], as: R.self) else { return }
+        switch r.state {
+        case "started": if let sid = r.session_id { proposalStarts[taskId] = sid }
+        case "withdrawn", "expired": proposalClosed[taskId] = r.state
+        default: break
+        }
     }
 
     func openSessionById(_ sid: String) {
@@ -80,52 +93,66 @@ struct SessionProposalCard: View {
     @State private var dismissed = false
 
     var body: some View {
-        if !dismissed {
-            let started = proposal.startedSessionId ?? proposal.taskId.flatMap { state.proposalStarts[$0] }.flatMap { $0 == "starting" ? nil : $0 }
-            let starting = proposal.taskId.flatMap { state.proposalStarts[$0] } == "starting"
-            VStack(alignment: .leading, spacing: DT.L.cdsGapSm) {
-                HStack(alignment: .firstTextBaseline, spacing: DT.L.cdsGapSm) {
-                    ClaudeSymbol(started == nil ? "square.and.pencil" : "bubble.left", px: 14)
-                        .foregroundStyle(ClaudeTheme.textSecondary)
-                    Text(started == nil ? "New task" : "Session started")
-                        .font(.claude(.footnote, weight: .medium))
-                        .foregroundStyle(ClaudeTheme.textSecondary)
-                    Spacer(minLength: 0)
-                }
-                Text(proposal.title.isEmpty ? "Untitled session" : proposal.title)
-                    .font(.claude(.body, weight: .medium))
-                    .foregroundStyle(ClaudeTheme.textPrimary)
-                    .lineLimit(2)
-                if !proposal.brief.isEmpty {
-                    Text(proposal.brief)
+        let closed = proposal.taskId.flatMap { state.proposalClosed[$0] }
+        let feedLength = state.tabs.first(where: { $0.id == tabId })?.messages.count ?? 0
+        Group {
+            if !dismissed && closed != "withdrawn" { card(expired: closed == "expired") }
+        }
+        // Read again as the feed grows: a dismiss_task or a start by the model comes later in it.
+        .task(id: "\(proposal.taskId ?? "")-\(feedLength)") {
+            if let task = proposal.taskId, proposal.startedSessionId == nil { await state.refreshProposal(task) }
+        }
+    }
+
+    @ViewBuilder private func card(expired: Bool) -> some View {
+        let started = proposal.startedSessionId ?? proposal.taskId.flatMap { state.proposalStarts[$0] }.flatMap { $0 == "starting" ? nil : $0 }
+        let starting = proposal.taskId.flatMap { state.proposalStarts[$0] } == "starting"
+        VStack(alignment: .leading, spacing: DT.L.cdsGapSm) {
+            HStack(alignment: .firstTextBaseline, spacing: DT.L.cdsGapSm) {
+                ClaudeSymbol(started == nil ? "square.and.pencil" : "bubble.left", px: 14)
+                    .foregroundStyle(ClaudeTheme.textSecondary)
+                Text(started == nil ? "New task" : "Session started")
+                    .font(.claude(.footnote, weight: .medium))
+                    .foregroundStyle(ClaudeTheme.textSecondary)
+                Spacer(minLength: 0)
+            }
+            Text(proposal.title.isEmpty ? "Untitled session" : proposal.title)
+                .font(.claude(.body, weight: .medium))
+                .foregroundStyle(ClaudeTheme.textPrimary)
+                .lineLimit(2)
+            if !proposal.brief.isEmpty {
+                Text(proposal.brief)
+                    .font(.claude(.footnote))
+                    .foregroundStyle(ClaudeTheme.textSecondary)
+                    .lineLimit(3)
+                    .textSelection(.enabled)
+            }
+            HStack(spacing: DT.L.cdsGapSm) {
+                if let sid = started {
+                    Button("Open") { state.openSessionById(sid) }
+                        .buttonStyle(ClaudeButtonStyle(.secondary))
+                } else if expired {
+                    Text("Expired")
                         .font(.claude(.footnote))
                         .foregroundStyle(ClaudeTheme.textSecondary)
-                        .lineLimit(3)
-                        .textSelection(.enabled)
-                }
-                HStack(spacing: DT.L.cdsGapSm) {
-                    if let sid = started {
-                        Button("Open") { state.openSessionById(sid) }
-                            .buttonStyle(ClaudeButtonStyle(.secondary))
-                    } else if let task = proposal.taskId {
-                        Button(starting ? "Starting..." : "Start") { state.startProposal(task, fromTab: tabId) }
-                            .buttonStyle(ClaudeButtonStyle(.primary))
-                            .disabled(starting)
-                        if !starting {
-                            Button("Dismiss") {
-                                withAnimation(ClaudeMotion.reveal) { dismissed = true }
-                                state.dismissProposal(task)
-                            }
-                            .buttonStyle(ClaudeButtonStyle(.secondary))
+                } else if let task = proposal.taskId {
+                    Button(starting ? "Starting..." : "Start") { state.startProposal(task, fromTab: tabId) }
+                        .buttonStyle(ClaudeButtonStyle(.primary))
+                        .disabled(starting)
+                    if !starting {
+                        Button("Dismiss") {
+                            withAnimation(ClaudeMotion.reveal) { dismissed = true }
+                            state.dismissProposal(task)
                         }
+                        .buttonStyle(ClaudeButtonStyle(.secondary))
                     }
                 }
             }
-            .padding(DT.L.cdsPadLg)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .overlay(RoundedRectangle(cornerRadius: DT.L.radiusCard, style: .continuous)
-                .strokeBorder(DT.C.cdsRingColor, lineWidth: 1))
-            .padding(.vertical, DT.L.cdsGapXs)
         }
+        .padding(DT.L.cdsPadLg)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .overlay(RoundedRectangle(cornerRadius: DT.L.radiusCard, style: .continuous)
+            .strokeBorder(DT.C.cdsRingColor, lineWidth: 1))
+        .padding(.vertical, DT.L.cdsGapXs)
     }
 }

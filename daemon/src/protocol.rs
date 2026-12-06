@@ -226,6 +226,11 @@ pub enum ClientRequest {
         #[serde(default)]
         parent_session_id: Option<String>,
     },
+    /// What a New task card shows: open, starting, started (with its session), withdrawn, expired.
+    ProposalState {
+        id: String,
+        task_id: String,
+    },
     /// The user dismissed a New task card: its brief is withdrawn (nothing can start it later).
     DismissProposal {
         id: String,
@@ -380,6 +385,11 @@ pub enum ServerMessage {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum DaemonEvent {
+    /// clauded titled a new session after its first turn (Claude.app's auto title).
+    SessionTitle {
+        session_id: String,
+        title: String,
+    },
     /// The CLI is (or stopped) compacting the conversation (`system` / `status`).
     CompactStatus {
         session_id: String,

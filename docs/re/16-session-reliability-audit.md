@@ -27,6 +27,10 @@ what waits.
 | `set_session_model {model:"sonnet-5"}` answered "Changed" and broke the session's next turn | no tool checked its value | the model must be one the picker offers (alias or full id), else the result lists them; an effort the model does not offer is lowered to the nearest one it does and the result says so; fast mode on a model without it, an unknown mode or output style are refused with the list; a mode that does more without asking, or any mode change of a session the caller did not start, waits for an Allow/Deny card in every mode |
 | A model, effort, mode or fast mode the CLI refused still showed as applied in the composer | the composer fired the control request and ignored the answer | composer changes go through `set_session_settings`, which awaits each control answer; a refusal puts the old value back and shows a toast. The value is stored only once the CLI accepted it |
 | The output style chosen for a session was lost when its process ended | it was set only on the live process | it is stored with the session's settings and passed in `--settings` when the process starts again |
+| `list_events` with `before_uuid` showed messages around the cursor, from it on | it reused read_session's "around" view | the last `limit` messages before the cursor (default 40, as Claude.app), most recent last, with the cursor for the next page back; when one page is too long the oldest go to the next page instead of the newest being cut; reading the calling session itself is refused |
+| A session held by another app counted as working forever when its CLI ran an MCP server from a shell script or had `ssh` open | any process below the CLI whose name ended in "sh" counted | only a direct child shell given a command (`-c`), which is how the CLI runs Bash tool commands and Monitor, counts (process arguments read with `KERN_PROCARGS2`) |
+| A card withdrawn with `dismiss_task` still offered Start; a dismissed card came back after a restart; proposals never expired | the card never asked clauded; nothing kept a proposal's age | the card asks clauded (`proposal_state`) when it appears and as the feed grows: withdrawn cards are hidden, a start by the model shows Open, a proposal older than a week shows Expired and cannot be started |
+| A session whose tab closed before its first turn ended, or one started while the app was quit, kept its first-message title | the auto title lived in the tab (an in-memory store keyed by tab) | clauded titles a new session after its first completed turn (`generate_session_title`, as Claude.app), stores it, renames the live process and tells the app; a title set meanwhile (rename, start_session) is kept |
 
 "At work" comes from the live process (`list_active_sessions` now carries `background_tasks`), not
 from the stored record.
@@ -51,7 +55,12 @@ from the stored record.
   and the CLI's `get_settings` reported Explanatory.
 - `set_session_settings` with an unknown model or mode on a live session returns the CLI's error
   and stores nothing; Plan picked in the composer reached the live process and was stored.
-- Daemon tests: 82 passed.
+- A new session sent with no tab open was titled "Capital of Kyrgyzstan" after its first turn.
+- `list_events` with limit 1 gave the last reply and a cursor; the cursor gave the message before
+  it and no further cursor.
+- A card withdrawn with `dismiss_task` was not shown; the open one showed Start and Dismiss; after
+  Dismiss and a restart of the copy it did not come back. Expiry is covered by a unit test.
+- Daemon tests: 83 passed.
 
 ## Later
 
@@ -59,7 +68,3 @@ from the stored record.
   apply, and the picker has no "Default" row.
 - Thinking display is not passed at spawn.
 - The model catalog is read once and ignores `disabledReason`; `[1m]` variants are not shown.
-- `list_events` pages around the cursor, not before it.
-- `dismiss_task` does not update the proposal card; proposals never expire.
-- `registry::working` treats any child process named `*sh` as work.
-- A session whose tab closes before its first turn ends gets no auto title.

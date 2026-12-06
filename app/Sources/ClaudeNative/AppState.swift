@@ -200,6 +200,8 @@ final class AppState {
     var remoteControl: [String: RemoteControlInfo] = [:]
     /// Proposed sessions the user started from their card: task id -> session id ("starting" while it starts).
     var proposalStarts: [String: String] = [:]
+    /// Proposals that can no longer start, as clauded keeps them: task id -> "withdrawn" or "expired".
+    var proposalClosed: [String: String] = [:]
     var selectedProjectFilter: String? = nil
     var searchQuery: String = ""
     var showArchived = false
@@ -1040,7 +1042,6 @@ final class AppState {
             return
         }
         updateMeta(sessionId: sid, projectId: renameTargetProjectId, title: trimmed)
-        TitleStore.shared.markUserNamed(sid)
         syncTitleToCLI(sessionId: sid, title: trimmed)
         renameTargetSessionId = nil
     }
@@ -1409,7 +1410,6 @@ final class AppState {
         tabs[idx].messages.append(localMsg)
         if tabs[idx].sessionId == nil && forkSource == nil {
             tabs[idx].title = String(text.prefix(48))
-            noteOpeningMessage(tabId: tabId, text: text)
         }
         tabs[idx].streamingBlocks = []
         tabs[idx].status = .running
@@ -1589,7 +1589,6 @@ final class AppState {
                     queuedMessages: updated.queuedMessages
                 )
                 DraftStore.shared.move(from: clientTabId, to: sessionId)
-                TitleStore.shared.rebind(from: clientTabId, to: sessionId)
                 tabs[idx] = rebound
                 if wasActive {
                     activeTabId = sessionId
@@ -1718,7 +1717,6 @@ final class AppState {
                 afterTurnRefresh(tabId: tabId)
                 if !isError {
                     AutoResumeStore.shared.clearRateLimit(sessionId: sid)
-                    autoTitleIfWanted(tabId: tabId)
                 }
                 Task {
                     await refreshGitStatus(tabId: tabId, cwd: cwd)
@@ -1764,6 +1762,10 @@ final class AppState {
             applySessionMoved(sessionId: sid, cwd: cwd, projectId: projectId, error: error)
         case .hostToolCall(let callId, let sid, let server, let tool, let args, let secs):
             handleHostToolCall(callId: callId, sessionId: sid, server: server, tool: tool, argsJSON: args, timeoutSecs: secs)
+        case .sessionTitle(let sid, let title):
+            guard !title.isEmpty else { break }
+            if let i = sessions.firstIndex(where: { $0.sessionId == sid }) { sessions[i].title = title }
+            for i in tabs.indices where tabs[i].sessionId == sid { tabs[i].title = title }
         case .sessionSettings(let sid, let model, let effort, let mode, let fast):
             // The tab shows and sends what the other session set, as Claude.app's composer does.
             for i in tabs.indices where tabs[i].sessionId == sid {

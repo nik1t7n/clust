@@ -706,6 +706,7 @@ async fn dispatch_request(
                 Err(e) => err_resp(id, e.to_string()),
             }
         }
+        ClientRequest::ProposalState { id, task_id } => ok_resp(id, host_mcp::proposal_state(&task_id)),
         ClientRequest::DismissProposal { id, task_id } => match host_mcp::dismiss_proposal(&task_id) {
             Ok(()) => ok_resp(id, json!({})),
             Err(e) => err_resp(id, e.to_string()),

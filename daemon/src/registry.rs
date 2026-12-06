@@ -162,6 +162,9 @@ pub fn working(h: &Holder) -> bool {
     h.busy || has_shell_below(h.pid) || recent_subagent_writes(h)
 }
 
+/// A Bash tool command or Monitor of the holder's CLI: the CLI runs each one as its own direct
+/// child, a shell given the command with `-c`. Other shells are not its work: an MCP server
+/// started from a shell script, an `ssh` a tool left open, or a shell an MCP server spawns.
 fn has_shell_below(root: u32) -> bool {
     // SAFETY: proc_listallpids fills at most `cap` pids into the buffer we own.
     let pids: Vec<i32> = unsafe {
@@ -174,23 +177,10 @@ fn has_shell_below(root: u32) -> bool {
         buf.truncate(n as usize);
         buf
     };
-    let mut below: HashSet<u32> = HashSet::from([root]);
-    // Parents come before children often but not always: repeat until nothing is added.
-    let parents: Vec<(u32, u32)> = pids.iter().filter_map(|&p| parent(p as u32).map(|pp| (p as u32, pp))).collect();
-    loop {
-        let before = below.len();
-        for (p, pp) in &parents {
-            if below.contains(pp) {
-                below.insert(*p);
-            }
-        }
-        if below.len() == before {
-            break;
-        }
-    }
-    below.remove(&root);
-    below.iter().any(|&p| is_shell(p))
+    pids.iter().map(|&p| p as u32).filter(|&p| parent(p) == Some(root)).any(|p| is_shell(p) && runs_command(p))
 }
+
+const SHELLS: &[&str] = &["sh", "bash", "zsh", "dash", "ksh", "fish", "tcsh", "csh"];
 
 fn is_shell(pid: u32) -> bool {
     let mut buf = [0u8; 64];
@@ -200,8 +190,38 @@ fn is_shell(pid: u32) -> bool {
         return false;
     }
     let name = String::from_utf8_lossy(&buf[..n as usize]);
-    // The CLI runs every Bash tool command and Monitor through the user's shell.
-    name.ends_with("sh")
+    SHELLS.contains(&name.trim_start_matches('-'))
+}
+
+/// The shell was given a command string (`-c`, also combined as `-lc`), as the CLI runs its tools.
+fn runs_command(pid: u32) -> bool {
+    proc_argv(pid).map_or(false, |argv| argv.iter().skip(1).take(3).any(|a| a.starts_with('-') && !a.starts_with("--") && a.contains('c')))
+}
+
+/// A process's arguments (`KERN_PROCARGS2`: argc, the executable path, padding, then argv).
+fn proc_argv(pid: u32) -> Option<Vec<String>> {
+    let mut mib = [libc::CTL_KERN, libc::KERN_PROCARGS2, pid as i32];
+    let mut size: libc::size_t = 0;
+    // SAFETY: the first call only asks for the size; the second fills a buffer of that size.
+    unsafe {
+        if libc::sysctl(mib.as_mut_ptr(), 3, std::ptr::null_mut(), &mut size, std::ptr::null_mut(), 0) != 0 || size < 4 {
+            return None;
+        }
+        let mut buf = vec![0u8; size];
+        if libc::sysctl(mib.as_mut_ptr(), 3, buf.as_mut_ptr() as *mut libc::c_void, &mut size, std::ptr::null_mut(), 0) != 0 {
+            return None;
+        }
+        buf.truncate(size);
+        let argc = i32::from_ne_bytes(buf[..4].try_into().ok()?) as usize;
+        let rest = &buf[4..];
+        let exe_end = rest.iter().position(|&b| b == 0)?;
+        let mut i = exe_end;
+        while i < rest.len() && rest[i] == 0 {
+            i += 1;
+        }
+        let argv: Vec<String> = rest[i..].split(|&b| b == 0).take(argc).map(|s| String::from_utf8_lossy(s).into_owned()).collect();
+        Some(argv)
+    }
 }
 
 fn recent_subagent_writes(h: &Holder) -> bool {
@@ -326,6 +346,24 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_tool_shell_is_work_and_others_are_not() {
+        let me = std::process::id();
+        let mut tool = std::process::Command::new("/bin/sh").args(["-c", "/bin/sleep 5; true"]).spawn().unwrap();
+        let script = std::env::temp_dir().join(format!("reg-test-{}.sh", me));
+        std::fs::write(&script, "/bin/sleep 5\n").unwrap();
+        let mut server = std::process::Command::new("/bin/sh").arg(&script).spawn().unwrap();
+        std::thread::sleep(Duration::from_millis(200));
+        assert!(has_shell_below(me), "a `sh -c` child is a tool command");
+        assert!(is_shell(tool.id()) && runs_command(tool.id()));
+        assert!(is_shell(server.id()) && !runs_command(server.id()), "a shell running a script (an MCP server) is not work");
+        for c in [&mut tool, &mut server] {
+            c.kill().ok();
+            c.wait().ok();
+        }
+        std::fs::remove_file(&script).ok();
+    }
+
+    #[test]
     fn parses_claude_app_entry() {
         let v = json!({"pid": 39445, "sessionId": "b3f3", "cwd": "/x", "entrypoint": "claude-desktop",
             "hostSessionId": "local_1", "status": "busy", "bridgeSessionId": "session_01A", "name": "CLUST"});
@@ -341,15 +379,6 @@ mod tests {
         let h = parse(&v).unwrap();
         assert_eq!(h.app, "terminal");
         assert!(!h.busy);
-    }
-
-    #[test]
-    fn shell_below_counts_as_work() {
-        let mut child = std::process::Command::new("/bin/sh").args(["-c", "/bin/sleep 3; true"]).spawn().unwrap();
-        std::thread::sleep(std::time::Duration::from_millis(200));
-        assert!(has_shell_below(std::process::id()));
-        let _ = child.kill();
-        let _ = child.wait();
     }
 
     #[test]
